@@ -45,13 +45,15 @@ A branch `main` é a referência estável. A branch `desenvolvimento` será usad
 
 ## Equipe
 
-- **Luca:** coordenação geral, escopo, integração e decisões transversais.
-- **Arthur:** liderança de Design, UI/UX, identidade visual e direção dos protótipos.
-- **Higor:** liderança de Backend/API; backend só será introduzido se o MVP justificar.
-- **Bianca:** colaboração multidisciplinar em frontend, backend e dados conforme as tarefas.
-- **Fred:** pesquisa, requisitos e documentação; apoio à pesquisa de UX.
+- **Luca:** direção geral, liderança estratégica, arquitetura transversal, integração, escopo e decisões estratégicas.
+- **Arthur:** liderança de Design, UI/UX, identidade visual, experiência do produto e direção dos protótipos.
+- **Higor:** liderança de Backend/API e coordenação das dependências técnicas; backend só será introduzido se o MVP justificar.
+- **Bianca:** desenvolvimento multidisciplinar, com foco em dados/schema, SQL e colaboração em frontend/backend conforme as tarefas.
+- **Fred:** pesquisa, requisitos, documentação e apoio multidisciplinar, inclusive pesquisa de UX.
 
 ## Documentação
+
+- [Matriz central de responsabilidades da equipe](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/equipe/matriz-de-responsabilidades.md) — referência de governança compartilhada entre NSA 2.0 e Portal CPS.
 
 - [Blueprint técnico, governança e escopo](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/projetos/portal-cps/README.md)
 - [Governança da equipe e responsabilidades](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/projetos/portal-cps/governanca/equipe-e-permissoes.md)
