@@ -2,7 +2,7 @@
 
 **Responsável pela frente:** Arthur (Chefe de Design)  
 **Coordenação geral:** Luca  
-**Estado:** brief inicial para exploração; não é uma identidade institucional oficial.
+**Estado:** checklist complementar de execução; o brief conceitual principal está em [docs/design/brief-inicial.md na branch design/brief-inicial](https://github.com/Lab-Tecnico-Etec/Portal-CPS-Web/blob/design/brief-inicial/docs/design/brief-inicial.md) e é acompanhado pela [Issue #1](https://github.com/Lab-Tecnico-Etec/Portal-CPS-Web/issues/1) e pelo [PR #2](https://github.com/Lab-Tecnico-Etec/Portal-CPS-Web/pull/2). Não é uma identidade institucional oficial.
 
 ## 1. Objetivo do trabalho
 
