@@ -9,9 +9,11 @@ from app.models import Event, Opportunity, Project, Unit
 from app.schemas import EventOut, OpportunityOut, ProjectOut, UnitOut
 from app.auth import router as auth_router
 from app.security import require_roles
+from app.editorial import router as editorial_router
 
 app = FastAPI(title="Portal CPS API", description="API pública e editorial do projeto acadêmico independente Portal CPS.", version="0.3.0")
 app.include_router(auth_router)
+app.include_router(editorial_router)
 
 allowed_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=[origin.strip() for origin in allowed_origins if origin.strip()], allow_credentials=False, allow_methods=["GET"], allow_headers=["*"])
@@ -45,17 +47,17 @@ def get_project(slug: str, db: Session = Depends(get_db)):
 
 @app.get("/api/v1/units", response_model=list[UnitOut], tags=["Units"])
 def list_units(db: Session = Depends(get_db)):
-    return db.scalars(select(Unit).order_by(Unit.name)).all()
+    return db.scalars(select(Unit).where(Unit.status == "published").order_by(Unit.name)).all()
 
 
 @app.get("/api/v1/events", response_model=list[EventOut], tags=["Events"])
 def list_events(db: Session = Depends(get_db)):
-    return db.scalars(select(Event).order_by(Event.id.desc())).all()
+    return db.scalars(select(Event).where(Event.status == "published").order_by(Event.id.desc())).all()
 
 
 @app.get("/api/v1/opportunities", response_model=list[OpportunityOut], tags=["Opportunities"])
 def list_opportunities(db: Session = Depends(get_db)):
-    return db.scalars(select(Opportunity).order_by(Opportunity.id.desc())).all()
+    return db.scalars(select(Opportunity).where(Opportunity.status == "published").order_by(Opportunity.id.desc())).all()
 
 
 @app.get("/api/v1", tags=["API"])
