@@ -50,6 +50,7 @@ def test_editor_can_create_all_public_content_types_as_drafts(monkeypatch):
     headers = {"Authorization": f"Bearer {token}"}
     cases = [
         ("units", {"slug": "etec-demonstracao", "name": "Etec demonstrativa", "city": "São Paulo"}),
+        ("courses", {"slug": "curso-demo", "name": "Curso demonstrativo", "area": "Tecnologia", "modality": "Presencial"}),
         ("events", {"slug": "feira-demonstrativa", "title": "Feira demonstrativa", "summary": "Evento fictício para teste editorial."}),
         ("opportunities", {"slug": "bolsa-demonstrativa", "title": "Bolsa demonstrativa", "summary": "Oportunidade fictícia para teste editorial."}),
     ]
