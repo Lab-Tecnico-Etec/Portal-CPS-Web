@@ -123,7 +123,9 @@ function AdminPanel() {
 
   const listPath = collection === "projects"
     ? "/api/v1/editorial/projects"
-    : "/api/v1/editorial/collections/" + collection;
+    : collection === "submissions"
+      ? "/api/v1/editorial/submissions"
+      : "/api/v1/editorial/collections/" + collection;
 
   const loadRecords = useCallback(async () => {
     try {
@@ -207,8 +209,11 @@ function AdminPanel() {
     try {
       const base = collection === "projects"
         ? "/api/v1/editorial/projects/"
-        : "/api/v1/editorial/collections/" + collection + "/";
-      await api(base + id + "/" + action, { method: "POST" });
+        : collection === "submissions"
+          ? "/api/v1/editorial/submissions/"
+          : "/api/v1/editorial/collections/" + collection + "/";
+      const endpoint = base + id + "/" + action + (collection === "submissions" && action === "reject" ? "?reason=Não aprovado na revisão editorial." : "");
+      await api(endpoint, { method: "POST" });
       setNotice(action === "publish" ? "Conteúdo publicado." : "Conteúdo enviado para revisão.");
       await loadRecords();
     } catch (error) {
@@ -247,7 +252,8 @@ function AdminPanel() {
         <option value="projects">Projetos</option>
         <option value="units">Unidades</option>
         <option value="events">Eventos</option>
-        <option value="opportunities">Oportunidades</option>\n        <option value="submissions">Submissões</option>
+        <option value="opportunities">Oportunidades</option>
+        <option value="submissions">Submissões</option>\n        <option value="submissions">Submissões</option>
       </select>
     </label>
     {collection !== "submissions" && <form className="admin-form" onSubmit={createRecord}>
@@ -275,7 +281,7 @@ function AdminPanel() {
       </>}
       <label>Descrição<textarea name="description" /></label>
       <button disabled={busy} type="submit">Salvar como rascunho</button>
-    </form>
+    </form>}
     {notice && <p className="admin-notice" role="status">{notice}</p>}
     <h2 className="admin-list-title">Conteúdos e status</h2>
     <div className="admin-records">
@@ -284,6 +290,7 @@ function AdminPanel() {
         <div className="admin-actions">
           {record.status === "draft" && <button disabled={busy} onClick={() => transition(record.id, "submit")}>Enviar para revisão</button>}
           {record.status === "in_review" && <button disabled={busy} onClick={() => transition(record.id, "publish")}>Publicar</button>}
+          {collection === "submissions" && record.status === "pending" && <><button disabled={busy} onClick={() => transition(record.id, "approve")}>Aceitar para edição</button><button disabled={busy} onClick={() => transition(record.id, "reject")}>Rejeitar</button></>}
         </div>
       </article>)}
       {records.length === 0 && <p className="meta">Nenhum conteúdo cadastrado nesta categoria.</p>}
