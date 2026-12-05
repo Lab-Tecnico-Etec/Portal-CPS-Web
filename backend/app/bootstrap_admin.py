@@ -3,7 +3,7 @@ import re
 
 from sqlalchemy import select
 
-from app.database import Base, SessionLocal, engine
+from app.database import SessionLocal
 from app.models import User
 from app.security import hash_password
 
@@ -11,7 +11,6 @@ EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
 
 def main() -> None:
-    Base.metadata.create_all(bind=engine)
     email = input("E-mail do primeiro administrador: ").strip().lower()
     if not EMAIL_PATTERN.match(email):
         raise SystemExit("E-mail inválido.")
