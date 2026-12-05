@@ -1,3 +1,4 @@
+import os
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
@@ -8,7 +9,8 @@ from app.models import Event, Opportunity, Project, Unit
 from app.schemas import EventOut, OpportunityOut, ProjectOut, UnitOut
 
 app = FastAPI(title="Portal CPS API", description="API pública do projeto acadêmico independente Portal CPS.", version="0.2.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=False, allow_methods=["GET"], allow_headers=["*"])
+allowed_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+app.add_middleware(CORSMiddleware, allow_origins=[origin.strip() for origin in allowed_origins if origin.strip()], allow_credentials=False, allow_methods=["GET"], allow_headers=["*"])
 
 
 @app.get("/health", tags=["Health"])
