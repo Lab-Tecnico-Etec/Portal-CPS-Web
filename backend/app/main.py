@@ -5,8 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import Event, Opportunity, Project, Unit
-from app.schemas import EventOut, OpportunityOut, ProjectOut, UnitOut
+from app.models import Course, Event, Opportunity, Project, Unit
+from app.schemas import CourseOut, EventOut, OpportunityOut, ProjectOut, UnitOut
 from app.auth import router as auth_router
 from app.security import require_roles
 from app.editorial import router as editorial_router
