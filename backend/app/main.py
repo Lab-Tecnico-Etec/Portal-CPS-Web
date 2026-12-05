@@ -7,10 +7,19 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Event, Opportunity, Project, Unit
 from app.schemas import EventOut, OpportunityOut, ProjectOut, UnitOut
+from app.auth import router as auth_router
+from app.security import require_roles
 
-app = FastAPI(title="Portal CPS API", description="API pública do projeto acadêmico independente Portal CPS.", version="0.2.0")
+app = FastAPI(title="Portal CPS API", description="API pública e editorial do projeto acadêmico independente Portal CPS.", version="0.3.0")
+app.include_router(auth_router)
+
 allowed_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=[origin.strip() for origin in allowed_origins if origin.strip()], allow_credentials=False, allow_methods=["GET"], allow_headers=["*"])
+
+
+@app.get("/api/v1/admin/health", tags=["Editorial"], dependencies=[Depends(require_roles("admin"))])
+def editorial_health() -> dict[str, str]:
+    return {"status": "ok", "scope": "admin"}
 
 
 @app.get("/health", tags=["Health"])
