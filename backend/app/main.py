@@ -10,12 +10,19 @@ from app.schemas import EventOut, OpportunityOut, ProjectOut, UnitOut
 from app.auth import router as auth_router
 from app.security import require_roles
 from app.editorial import router as editorial_router
-from app.editorial_collections import router as collections_router\nfrom app.submissions import router as submissions_router\nfrom app.rate_limit import limiter\nfrom slowapi import _rate_limit_exceeded_handler\nfrom slowapi.errors import RateLimitExceeded
+from app.editorial_collections import router as collections_router
+from app.submissions import router as submissions_router
+from app.rate_limit import limiter
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
 
 app = FastAPI(title="Portal CPS API", description="API pública e editorial do projeto acadêmico independente Portal CPS.", version="0.3.0")
 app.include_router(auth_router)
 app.include_router(editorial_router)
-app.include_router(collections_router)\napp.include_router(submissions_router)\napp.state.limiter = limiter\napp.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.include_router(collections_router)
+app.include_router(submissions_router)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 allowed_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=[origin.strip() for origin in allowed_origins if origin.strip()], allow_credentials=False, allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"], allow_headers=["*"])
