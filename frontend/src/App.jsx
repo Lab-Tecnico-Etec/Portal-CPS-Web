@@ -91,6 +91,83 @@ function Home({ projects }) {
 
 
 
+
+function PublicSubmissionForm({ kind }) {
+  const [message, setMessage] = useState("");
+  const [withdrawalToken, setWithdrawalToken] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const form = new FormData(element);
+    setBusy(true);
+    try {
+      const response = await fetch(API + "/api/v1/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind,
+          title: form.get("title"),
+          summary: form.get("summary"),
+          submitter_name: form.get("submitter_name"),
+          contact_email: form.get("contact_email"),
+          consent: form.get("consent") === "on",
+          consent_scope: form.get("consent_scope") || "",
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Não foi possível enviar.");
+      setWithdrawalToken(data.withdrawal_token);
+      setMessage("Recebemos sua proposta. Ela ficará privada até a moderação.");
+      element.reset();
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function withdraw(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const form = new FormData(element);
+    setBusy(true);
+    try {
+      const response = await fetch(API + "/api/v1/submissions/withdraw/" + encodeURIComponent(form.get("withdrawal_token")), { method: "DELETE" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Não foi possível retirar.");
+      setMessage("A submissão foi retirada e os dados identificáveis foram removidos.");
+      setWithdrawalToken("");
+      element.reset();
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <div className="submission-panel">
+    <h2>{kind === "memorial" ? "Propor registro para o Memorial" : "Enviar proposta para moderação"}</h2>
+    <p>O envio não publica conteúdo automaticamente. A equipe editorial analisará a proposta.</p>
+    <form className="admin-form" onSubmit={submit}>
+      <label>Título<input name="title" required minLength="4" maxLength="180" /></label>
+      <label>Descrição<textarea name="summary" required minLength="20" maxLength="5000" /></label>
+      <label>Seu nome<input name="submitter_name" required minLength="2" maxLength="160" /></label>
+      <label>E-mail para contato<input name="contact_email" required type="email" /></label>
+      {kind === "memorial" && <label>Escopo do consentimento<textarea name="consent_scope" required minLength="12" placeholder="Explique quais nomes, imagens, relatos ou contribuições você autoriza analisar." /></label>}
+      <label className="consent-label"><input name="consent" type="checkbox" required /> Autorizo o tratamento dos dados enviados para análise desta proposta e li as orientações de privacidade.</label>
+      <button disabled={busy} type="submit">Enviar para moderação</button>
+    </form>
+    {message && <p className="admin-notice" role="status">{message}</p>}
+    {withdrawalToken && <div className="withdrawal-token"><strong>Token de retirada — guarde em local seguro:</strong><code>{withdrawalToken}</code><p>Ele é exibido uma única vez e permite solicitar a retirada da submissão.</p></div>}
+    <form className="withdraw-form" onSubmit={withdraw}>
+      <label>Solicitar retirada com token<input name="withdrawal_token" required /></label>
+      <button disabled={busy} className="secondary-button" type="submit">Retirar minha submissão</button>
+    </form>
+  </div>;
+}
+
 function AdminPanel() {
   const [token, setToken] = useState(() => sessionStorage.getItem("portal-editor-token") || "");
   const [email, setEmail] = useState("");
@@ -314,8 +391,8 @@ export default function App() {
     if (path === "/descubra") return <CollectionPage title="Descubra unidades" eyebrow="UNIDADES" description="Uma visão demonstrativa de unidades e seus contextos." items={data.units}/>;
     if (path === "/eventos") return <CollectionPage title="Eventos" eyebrow="AGENDA" description="Exemplos de atividades e encontros para a comunidade." items={data.events}/>;
     if (path === "/oportunidades") return <CollectionPage title="Oportunidades" eyebrow="CONEXÕES" description="Exemplos de chamadas e oportunidades. Confirme sempre a fonte oficial." items={data.opportunities}/>;
-    if (path === "/conecta") return <section className="content-section"><p className="eyebrow">COMUNIDADE</p><h1 className="page-title">Conecta</h1><p className="hero-copy">Um espaço para aproximar projetos, pessoas e iniciativas de colaboração.</p><div className="detail-panel"><h2>Como participar</h2><p>Explore o Showcase, identifique projetos de interesse e procure os canais oficiais das respectivas unidades para propor uma colaboração.</p><p>O envio de propostas diretamente pela plataforma será implementado depois da definição do fluxo editorial, autenticação e regras de privacidade.</p></div></section>;
-    if (path === "/memorial") return <section className="content-section"><p className="eyebrow">MEMÓRIA E TRAJETÓRIA</p><h1 className="page-title">Memorial</h1><p className="hero-copy">Um registro curado de contribuições, projetos e histórias que marcaram a comunidade.</p><div className="detail-panel"><h2>Critérios de publicação</h2><ul><li>Consentimento e autorização para uso de nomes, imagens e depoimentos.</li><li>Contexto verificável e créditos corretos.</li><li>Direito de correção, resposta e solicitação de retirada.</li><li>Valorização de contribuições, sem transformar pessoas em ranking.</li></ul><p>Esta área ainda não publica perfis ou dados pessoais. O conteúdo será habilitado após aprovação das regras editoriais e de privacidade.</p></div></section>;
+    if (path === "/conecta") return <section className="content-section"><p className="eyebrow">COMUNIDADE</p><h1 className="page-title">Conecta</h1><p className="hero-copy">Um espaço para aproximar projetos, pessoas e iniciativas de colaboração.</p><div className="detail-panel"><h2>Como participar</h2><p>Envie uma proposta para análise editorial. Não inclua dados sensíveis ou informações de terceiros sem autorização.</p></div><PublicSubmissionForm kind="connect"/></section>;
+    if (path === "/memorial") return <section className="content-section"><p className="eyebrow">MEMÓRIA E TRAJETÓRIA</p><h1 className="page-title">Memorial</h1><p className="hero-copy">Um registro curado de contribuições, projetos e histórias que marcaram a comunidade.</p><div className="detail-panel"><h2>Critérios de publicação</h2><ul><li>Consentimento e autorização para uso de nomes, imagens e depoimentos.</li><li>Contexto verificável e créditos corretos.</li><li>Direito de correção, resposta e solicitação de retirada.</li><li>Valorização de contribuições, sem transformar pessoas em ranking.</li></ul><p>As propostas permanecem privadas até a análise e nunca são publicadas automaticamente.</p></div><PublicSubmissionForm kind="memorial"/></section>;
     return <Home projects={data.projects}/>;
   }, [path, slug, data]);
   return <main className="page-shell"><Header/>{page}<footer>Projeto acadêmico independente. Não é um serviço oficial do Centro Paula Souza. Dados demonstrativos; não representam chamadas ou eventos reais.</footer></main>;
