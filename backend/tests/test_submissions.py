@@ -7,7 +7,7 @@ from sqlalchemy.pool import StaticPool
 from app.auth import router as auth_router
 from app.database import Base, get_db
 from app.models import User
-from app.security import hash_password
+from app.security import hash_password\nfrom app.rate_limit import limiter
 from app.submissions import router as submissions_router
 
 engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
@@ -21,7 +21,7 @@ def override_get_db():
     finally:
         db.close()
 
-test_app = FastAPI()
+test_app = FastAPI()\ntest_app.state.limiter = limiter
 test_app.include_router(auth_router)
 test_app.include_router(submissions_router)
 test_app.dependency_overrides[get_db] = override_get_db
