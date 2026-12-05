@@ -13,9 +13,9 @@ python -c "from app.database import SessionLocal; from app.seed import seed_demo
 uvicorn app.main:app --reload
 ```
 
-Endpoints somente leitura: `GET /health`, `/api/v1/projects`, `/api/v1/projects/{slug}`, `/api/v1/units`, `/api/v1/events`, `/api/v1/opportunities`.
+Endpoints públicos de consulta: `GET /health`, `/api/v1/projects`, `/api/v1/projects/{slug}`, `/api/v1/units`, `/api/v1/events`, `/api/v1/opportunities` e `/api/v1/courses`. A API também possui rotas editoriais de escrita protegidas por autenticação e papéis; consulte as seções abaixo.
 
-Não há painel administrativo nem autenticação editorial nesta etapa. Não criar rotas de escrita sem autenticação, autorização, auditoria e proteção contra abuso.
+O painel editorial inicial está disponível no frontend em `/admin`. Esta implementação é uma etapa de MVP em desenvolvimento, não uma solução pronta para produção. Não habilite dados reais antes do hardening, da revisão de segurança/privacidade e da autorização institucional aplicável.
 
 
 ## Autenticação editorial (primeira etapa)
@@ -43,7 +43,7 @@ Não use senhas padrão nem compartilhe JWT_SECRET_KEY. O token de acesso é cur
 - `DELETE /api/v1/editorial/projects/{id}`: exclui somente rascunho/rejeitado (admin).
 - `GET /api/v1/editorial/audit`: consulta auditoria (admin).
 
-Estados: `draft` → `in_review` → `published` ou `rejected`. O conteúdo público deve permanecer restrito ao estado `published`. Nesta entrega o CRUD editorial cobre projetos; demais tipos de conteúdo e o painel web serão ampliados nas próximas etapas.
+Estados: `draft` → `in_review` → `published` ou `rejected`. O conteúdo público deve permanecer restrito ao estado `published`. O CRUD editorial inicial cobre projetos e coleções de unidades, cursos, eventos e oportunidades; o painel web em `/admin` oferece a interface inicial para autenticação e gestão. A cobertura de testes E2E e a validação manual da interface ainda estão pendentes.
 
 
 ## Diretório e conteúdo editorial
