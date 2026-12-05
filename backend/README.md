@@ -16,3 +16,17 @@ uvicorn app.main:app --reload
 Endpoints somente leitura: `GET /health`, `/api/v1/projects`, `/api/v1/projects/{slug}`, `/api/v1/units`, `/api/v1/events`, `/api/v1/opportunities`.
 
 Não há painel administrativo nem autenticação editorial nesta etapa. Não criar rotas de escrita sem autenticação, autorização, auditoria e proteção contra abuso.
+
+
+## Autenticação editorial (primeira etapa)
+
+A API inclui autenticação por e-mail/senha, hash de senha Argon2id via pwdlib, JWT de acesso com validade curta (20 minutos por padrão) e verificação de papel no backend. Papéis previstos: `admin`, `editor`, `reviewer` e `reader`.
+
+1. Aplique as migrações: `alembic upgrade head`.
+2. Configure `JWT_SECRET_KEY` com pelo menos 32 caracteres aleatórios. Exemplo para gerar localmente: `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+3. Crie o primeiro administrador com `python -m app.bootstrap_admin`; a senha é solicitada sem eco no terminal.
+4. Inicie a API.
+
+Login: `POST /api/v1/auth/login` com JSON `{"email":"...","password":"..."}`. Perfil autenticado: `GET /api/v1/auth/me`. Endpoint de verificação administrativa: `GET /api/v1/admin/health`.
+
+Não use senhas padrão nem compartilhe JWT_SECRET_KEY. O token de acesso é curto; renovação/rotação de sessão, rate limiting, recuperação de conta e trilha completa de auditoria ainda são etapas pendentes antes de produção. O bootstrap administrativo deve ser executado somente por operador autorizado, em ambiente controlado.
