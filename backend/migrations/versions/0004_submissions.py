@@ -22,7 +22,8 @@ def upgrade():
         sa.Column("withdrawal_token_hash", sa.String(length=64), nullable=False),
         sa.Column("status", sa.String(length=40), nullable=False, server_default="pending"),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
-        sa.Column("reviewed_at", sa.DateTime(timezone=True), nullable=True),\n        sa.Column("review_note", sa.Text(), nullable=False, server_default=""),
+        sa.Column("reviewed_at", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("review_note", sa.Text(), nullable=False, server_default=""),
     )
     op.create_index("ix_submissions_kind", "submissions", ["kind"])
     op.create_index("ix_submissions_withdrawal_token_hash", "submissions", ["withdrawal_token_hash"], unique=True)
