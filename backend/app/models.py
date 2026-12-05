@@ -3,7 +3,6 @@ from sqlalchemy import Boolean, DateTime, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
 
-
 class Project(Base):
     __tablename__ = "projects"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -19,7 +18,6 @@ class Project(Base):
     is_demo: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
-
 class Unit(Base):
     __tablename__ = "units"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -28,7 +26,6 @@ class Unit(Base):
     city: Mapped[str] = mapped_column(String(120), default="")
     description: Mapped[str] = mapped_column(Text, default="")
     is_demo: Mapped[bool] = mapped_column(Boolean, default=True)
-
 
 class Event(Base):
     __tablename__ = "events"
@@ -39,7 +36,6 @@ class Event(Base):
     starts_at: Mapped[str] = mapped_column(String(40), default="")
     location: Mapped[str] = mapped_column(String(180), default="A definir")
     is_demo: Mapped[bool] = mapped_column(Boolean, default=True)
-
 
 class Opportunity(Base):
     __tablename__ = "opportunities"
