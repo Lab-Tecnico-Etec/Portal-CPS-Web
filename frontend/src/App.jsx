@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const demoProjects = [
@@ -97,7 +97,7 @@ function AdminPanel() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function api(path, options = {}) {
+  const api = useCallback(async (path, options = {}) => {
     const response = await fetch(`${API}${path}`, {
       ...options,
       headers: {
@@ -156,7 +156,7 @@ function AdminPanel() {
 
   async function createProject(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;\n    const form = new FormData(formElement);
     setBusy(true);
     try {
       await api("/api/v1/editorial/projects", {
@@ -172,7 +172,7 @@ function AdminPanel() {
           is_demo: true,
         }),
       });
-      event.currentTarget.reset();
+      formElement.reset();
       setNotice("Projeto criado como rascunho.");
       await loadRecords();
     } catch (error) {
