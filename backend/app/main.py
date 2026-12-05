@@ -1,19 +1,14 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-app = FastAPI(
-    title="Portal CPS API",
-    description="API do protótipo acadêmico independente Portal CPS.",
-    version="0.1.0",
-)
+from app.database import get_db
+from app.models import Event, Opportunity, Project, Unit
+from app.schemas import EventOut, OpportunityOut, ProjectOut, UnitOut
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_credentials=False,
-    allow_methods=["GET"],
-    allow_headers=["*"],
-)
+app = FastAPI(title="Portal CPS API", description="API pública do projeto acadêmico independente Portal CPS.", version="0.2.0")
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=False, allow_methods=["GET"], allow_headers=["*"])
 
 
 @app.get("/health", tags=["Health"])
@@ -21,6 +16,37 @@ def health_check() -> dict[str, str]:
     return {"status": "ok", "service": "portal-cps-api"}
 
 
+@app.get("/api/v1/projects", response_model=list[ProjectOut], tags=["Projects"])
+def list_projects(q: str | None = None, db: Session = Depends(get_db)):
+    statement = select(Project).where(Project.status == "published").order_by(Project.id.desc())
+    if q:
+        statement = statement.where(Project.title.ilike(f"%{q}%"))
+    return db.scalars(statement).all()
+
+
+@app.get("/api/v1/projects/{slug}", response_model=ProjectOut, tags=["Projects"])
+def get_project(slug: str, db: Session = Depends(get_db)):
+    project = db.scalar(select(Project).where(Project.slug == slug, Project.status == "published"))
+    if project is None:
+        raise HTTPException(status_code=404, detail="Projeto não encontrado")
+    return project
+
+
+@app.get("/api/v1/units", response_model=list[UnitOut], tags=["Units"])
+def list_units(db: Session = Depends(get_db)):
+    return db.scalars(select(Unit).order_by(Unit.name)).all()
+
+
+@app.get("/api/v1/events", response_model=list[EventOut], tags=["Events"])
+def list_events(db: Session = Depends(get_db)):
+    return db.scalars(select(Event).order_by(Event.id.desc())).all()
+
+
+@app.get("/api/v1/opportunities", response_model=list[OpportunityOut], tags=["Opportunities"])
+def list_opportunities(db: Session = Depends(get_db)):
+    return db.scalars(select(Opportunity).order_by(Opportunity.id.desc())).all()
+
+
 @app.get("/api/v1", tags=["API"])
 def api_root() -> dict[str, str]:
-    return {"message": "Portal CPS API — versão inicial"}
+    return {"message": "Portal CPS API — v1"}
