@@ -22,12 +22,12 @@ def override_get_db():
     finally:
         db.close()
 
-test_app = FastAPI()
-test_app.state.limiter = limiter
-test_app.include_router(auth_router)
-test_app.include_router(submissions_router)
-test_app.dependency_overrides[get_db] = override_get_db
-client = TestClient(test_app)
+app_under_test = FastAPI()
+app_under_test.state.limiter = limiter
+app_under_test.include_router(auth_router)
+app_under_test.include_router(submissions_router)
+app_under_test.dependency_overrides[get_db] = override_get_db
+client = TestClient(app_under_test)
 
 def setup_function():
     Base.metadata.drop_all(bind=engine)
