@@ -253,7 +253,8 @@ function AdminPanel() {
         <option value="units">Unidades</option>
         <option value="events">Eventos</option>
         <option value="opportunities">Oportunidades</option>
-        <option value="submissions">Submissões</option>\n        <option value="submissions">Submissões</option>
+        <option value="submissions">Submissões</option>
+        <option value="submissions">Submissões</option>
       </select>
     </label>
     {collection !== "submissions" && <form className="admin-form" onSubmit={createRecord}>
@@ -307,7 +308,8 @@ export default function App() {
   const path = window.location.pathname;
   const slug = path.startsWith("/showcase/") ? decodeURIComponent(path.slice("/showcase/".length)) : "";
   const page = useMemo(() => {
-    if (slug) return <ProjectDetail slug={slug} projects={data.projects}/>;\n    if (path === "/admin") return <AdminPanel/>;
+    if (slug) return <ProjectDetail slug={slug} projects={data.projects}/>;
+    if (path === "/admin") return <AdminPanel/>;
     if (path === "/showcase") return <CollectionPage title="Projetos em destaque" eyebrow="SHOWCASE" description="Conheça experiências e criações demonstrativas do ensino técnico." items={data.projects} type="projects"/>;
     if (path === "/descubra") return <CollectionPage title="Descubra unidades" eyebrow="UNIDADES" description="Uma visão demonstrativa de unidades e seus contextos." items={data.units}/>;
     if (path === "/eventos") return <CollectionPage title="Eventos" eyebrow="AGENDA" description="Exemplos de atividades e encontros para a comunidade." items={data.events}/>;
