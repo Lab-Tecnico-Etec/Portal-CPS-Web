@@ -1,46 +1,110 @@
-const highlights = [
-  { number: "01", title: "Projetos", description: "Conheça criações, pesquisas e soluções desenvolvidas no ensino técnico." },
-  { number: "02", title: "Pessoas", description: "Descubra trajetórias e competências por meio de trabalhos autorizados." },
-  { number: "03", title: "Iniciativas", description: "Acompanhe ideias, eventos e experiências de inovação." },
+import { useEffect, useMemo, useState } from "react";
+
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const demoProjects = [
+  { slug: "horta-inteligente", title: "Horta inteligente", summary: "Monitoramento experimental de umidade para cultivo escolar.", category: "Tecnologia e sustentabilidade", unit_name: "Unidade demonstrativa", authors: "Equipe fictícia A", description: "Projeto demonstrativo fictício para validar a experiência.", is_demo: true },
+  { slug: "mobilidade-acessivel", title: "Mobilidade acessível", summary: "Estudo de protótipo para orientação em espaços públicos.", category: "Design e impacto social", unit_name: "Unidade demonstrativa", authors: "Equipe fictícia B", description: "Estudo demonstrativo; não representa solução homologada.", is_demo: true },
+  { slug: "laboratorio-criativo", title: "Laboratório criativo", summary: "Experimentos de fabricação digital e prototipagem.", category: "Computação gráfica", unit_name: "Unidade demonstrativa", authors: "Equipe fictícia C", description: "Conteúdo fictício de demonstração.", is_demo: true },
 ];
+const fallback = {
+  projects: demoProjects,
+  units: [{ slug: "unidade-demonstrativa", name: "Unidade demonstrativa", city: "São Paulo", description: "Cadastro fictício.", is_demo: true }],
+  events: [{ slug: "mostra-projetos-demo", title: "Mostra de projetos (demonstração)", summary: "Exemplo de evento, não é chamada real.", starts_at: "Data a definir", location: "Local demonstrativo", is_demo: true }],
+  opportunities: [{ slug: "desafio-inovacao-demo", title: "Desafio de inovação (demonstração)", summary: "Exemplo de oportunidade, não é chamada real.", organization: "Organização demonstrativa", deadline: "Prazo a definir", is_demo: true }],
+};
+
+async function loadCollection(name) {
+  try {
+    const response = await fetch(`${API}/api/v1/${name}`);
+    if (!response.ok) throw new Error("API indisponível");
+    return await response.json();
+  } catch {
+    return fallback[name] || [];
+  }
+}
+
+function Header() {
+  return <header className="topbar">
+    <a className="brand" href="/" aria-label="Portal CPS início"><span className="brand-mark">P</span><span>PORTAL<span className="brand-muted"> CPS</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="/showcase">Projetos</a><a href="/descubra">Unidades</a><a href="/eventos">Eventos</a><a href="/oportunidades">Oportunidades</a>
+    </nav>
+    <span className="prototype-label">Protótipo acadêmico independente</span>
+  </header>;
+}
+
+function ProjectCard({ project }) {
+  return <article className="feature-card">
+    <span className="card-number">{project.category || "PROJETO"}</span>
+    <h3>{project.title}</h3><p>{project.summary}</p>
+    <p className="meta">{project.unit_name} · {project.authors}</p>
+    <a className="text-link" href={`/showcase/${project.slug}`}>Ver projeto <span aria-hidden="true">↗</span></a>
+  </article>;
+}
+
+function CollectionPage({ title, eyebrow, description, items, type }) {
+  const [query, setQuery] = useState("");
+  const filtered = items.filter((item) => `${item.title || item.name} ${item.summary || ""} ${item.city || ""}`.toLowerCase().includes(query.toLowerCase()));
+  return <section className="content-section">
+    <p className="eyebrow">{eyebrow}</p><h1 className="page-title">{title}</h1><p className="hero-copy">{description}</p>
+    <label className="search-label" htmlFor="collection-search">Buscar</label>
+    <input id="collection-search" className="search-input" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Digite para filtrar..." />
+    <div className="card-grid">{filtered.map((item) => type === "projects" ? <ProjectCard key={item.slug} project={item}/> : <article className="feature-card" key={item.slug}>
+      <span className="card-number">{item.city || item.starts_at || item.deadline || item.organization || "INFORMAÇÃO"}</span>
+      <h3>{item.title || item.name}</h3><p>{item.summary || item.description}</p>
+      <p className="meta">{item.location || item.city || item.organization || ""}</p>
+      {item.is_demo && <span className="demo-tag">Conteúdo demonstrativo</span>}
+    </article>)}</div>
+    {filtered.length === 0 && <p>Nenhum resultado encontrado.</p>}
+  </section>;
+}
+
+function ProjectDetail({ slug, projects }) {
+  const [project, setProject] = useState(() => projects.find((item) => item.slug === slug) || null);
+  useEffect(() => {
+    fetch(`${API}/api/v1/projects/${encodeURIComponent(slug)}`).then((r) => r.ok ? r.json() : null).then((data) => { if (data) setProject(data); }).catch(() => {});
+  }, [slug]);
+  if (!project) return <section className="content-section"><h1 className="page-title">Projeto não encontrado</h1><a className="text-link" href="/showcase">Voltar ao Showcase</a></section>;
+  return <article className="content-section detail">
+    <a className="text-link" href="/showcase">← Voltar ao Showcase</a>
+    <p className="eyebrow">{project.category}</p><h1 className="page-title">{project.title}</h1>
+    <p className="hero-copy">{project.summary}</p><div className="detail-panel"><p>{project.description}</p><dl><dt>Unidade</dt><dd>{project.unit_name}</dd><dt>Autoria</dt><dd>{project.authors}</dd></dl></div>
+    {project.is_demo && <p className="notice">Este conteúdo é fictício e serve apenas para demonstrar o funcionamento do protótipo.</p>}
+  </article>;
+}
+
+function Home({ projects }) {
+  return <>
+    <section className="hero">
+      <p className="eyebrow">CONHECIMENTO • CRIAÇÃO • CONEXÃO</p>
+      <h1>Ideias que saem da sala de aula e ganham o mundo.</h1>
+      <p className="hero-copy">Uma vitrine experimental para descobrir projetos, portfólios e iniciativas criadas no universo do ensino técnico.</p>
+      <a className="primary-link" href="/showcase">Explorar projetos <span aria-hidden="true">↗</span></a>
+    </section>
+    <section className="highlights"><div className="section-heading"><p className="eyebrow">UM ECOSSISTEMA DE POSSIBILIDADES</p><h2>Descubra o que está sendo criado</h2></div>
+      <div className="card-grid">{projects.slice(0, 3).map((project) => <ProjectCard key={project.slug} project={project}/>)}</div>
+      <div className="quick-links"><a href="/descubra">Descobrir unidades →</a><a href="/eventos">Ver eventos →</a><a href="/oportunidades">Explorar oportunidades →</a></div>
+    </section>
+  </>;
+}
 
 export default function App() {
-  return (
-    <main className="page-shell">
-      <nav className="topbar" aria-label="Navegação principal">
-        <a className="brand" href="/" aria-label="Portal CPS início">
-          <span className="brand-mark">P</span>
-          <span>PORTAL<span className="brand-muted"> CPS</span></span>
-        </a>
-        <span className="prototype-label">Protótipo acadêmico independente</span>
-      </nav>
-
-      <section className="hero">
-        <p className="eyebrow">CONHECIMENTO • CRIAÇÃO • CONEXÃO</p>
-        <h1>Ideias que saem da sala de aula e ganham o mundo.</h1>
-        <p className="hero-copy">
-          Uma vitrine experimental para descobrir projetos, portfólios e iniciativas
-          criadas no universo do ensino técnico.
-        </p>
-        <a className="primary-link" href="#destaques">Explorar a proposta <span aria-hidden="true">↗</span></a>
-      </section>
-
-      <section className="highlights" id="destaques" aria-labelledby="highlights-title">
-        <div className="section-heading">
-          <p className="eyebrow">UM ECOSSISTEMA DE POSSIBILIDADES</p>
-          <h2 id="highlights-title">O que você pode encontrar</h2>
-        </div>
-        <div className="card-grid">
-          {highlights.map((item) => (
-            <article className="feature-card" key={item.number}>
-              <span className="card-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <footer>Projeto acadêmico independente. Não é um serviço oficial do Centro Paula Souza.</footer>
-    </main>
-  );
+  const [data, setData] = useState(fallback);
+  useEffect(() => {
+    Promise.all(["projects", "units", "events", "opportunities"].map(async (name) => [name, await loadCollection(name)]))
+      .then((entries) => setData(Object.fromEntries(entries)));
+  }, []);
+  const path = window.location.pathname;
+  const slug = path.startsWith("/showcase/") ? decodeURIComponent(path.slice("/showcase/".length)) : "";
+  const page = useMemo(() => {
+    if (slug) return <ProjectDetail slug={slug} projects={data.projects}/>;
+    if (path === "/showcase") return <CollectionPage title="Projetos em destaque" eyebrow="SHOWCASE" description="Conheça experiências e criações demonstrativas do ensino técnico." items={data.projects} type="projects"/>;
+    if (path === "/descubra") return <CollectionPage title="Descubra unidades" eyebrow="UNIDADES" description="Uma visão demonstrativa de unidades e seus contextos." items={data.units}/>;
+    if (path === "/eventos") return <CollectionPage title="Eventos" eyebrow="AGENDA" description="Exemplos de atividades e encontros para a comunidade." items={data.events}/>;
+    if (path === "/oportunidades") return <CollectionPage title="Oportunidades" eyebrow="CONEXÕES" description="Exemplos de chamadas e oportunidades. Confirme sempre a fonte oficial." items={data.opportunities}/>;
+    if (path === "/conecta") return <section className="content-section"><p className="eyebrow">COMUNIDADE</p><h1 className="page-title">Conecta</h1><p className="hero-copy">Um espaço para aproximar projetos, pessoas e iniciativas de colaboração.</p><div className="detail-panel"><h2>Como participar</h2><p>Explore o Showcase, identifique projetos de interesse e procure os canais oficiais das respectivas unidades para propor uma colaboração.</p><p>O envio de propostas diretamente pela plataforma será implementado depois da definição do fluxo editorial, autenticação e regras de privacidade.</p></div></section>;
+    if (path === "/memorial") return <section className="content-section"><p className="eyebrow">MEMÓRIA E TRAJETÓRIA</p><h1 className="page-title">Memorial</h1><p className="hero-copy">Um registro curado de contribuições, projetos e histórias que marcaram a comunidade.</p><div className="detail-panel"><h2>Critérios de publicação</h2><ul><li>Consentimento e autorização para uso de nomes, imagens e depoimentos.</li><li>Contexto verificável e créditos corretos.</li><li>Direito de correção, resposta e solicitação de retirada.</li><li>Valorização de contribuições, sem transformar pessoas em ranking.</li></ul><p>Esta área ainda não publica perfis ou dados pessoais. O conteúdo será habilitado após aprovação das regras editoriais e de privacidade.</p></div></section>;
+    return <Home projects={data.projects}/>;
+  }, [path, slug, data]);
+  return <main className="page-shell"><Header/>{page}<footer>Projeto acadêmico independente. Não é um serviço oficial do Centro Paula Souza. Dados demonstrativos; não representam chamadas ou eventos reais.</footer></main>;
 }

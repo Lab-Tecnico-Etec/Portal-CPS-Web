@@ -1,0 +1,18 @@
+# Portal CPS API
+
+FastAPI + SQLAlchemy + Alembic. SQLite é o padrão local; em hospedagem, configure `DATABASE_URL` para PostgreSQL (use `postgresql+psycopg://...`).
+
+## Instalação
+
+```bash
+python -m venv .venv
+# Ative o ambiente virtual
+pip install -r requirements.txt
+alembic upgrade head
+python -c "from app.database import SessionLocal; from app.seed import seed_demo_data; db=SessionLocal(); seed_demo_data(db); db.close()"
+uvicorn app.main:app --reload
+```
+
+Endpoints somente leitura: `GET /health`, `/api/v1/projects`, `/api/v1/projects/{slug}`, `/api/v1/units`, `/api/v1/events`, `/api/v1/opportunities`.
+
+Não há painel administrativo nem autenticação editorial nesta etapa. Não criar rotas de escrita sem autenticação, autorização, auditoria e proteção contra abuso.
