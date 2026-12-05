@@ -89,6 +89,7 @@ function Home({ projects }) {
 }
 
 
+
 function AdminPanel() {
   const [token, setToken] = useState(() => sessionStorage.getItem("portal-editor-token") || "");
   const [email, setEmail] = useState("");
@@ -98,11 +99,11 @@ function AdminPanel() {
   const [busy, setBusy] = useState(false);
 
   const api = useCallback(async (path, options = {}) => {
-    const response = await fetch(`${API}${path}`, {
+    const response = await fetch(API + path, {
       ...options,
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(token ? { Authorization: "Bearer " + token } : {}),
         ...(options.headers || {}),
       },
     });
@@ -116,9 +117,9 @@ function AdminPanel() {
       throw new Error(body.detail || "Não foi possível concluir a operação.");
     }
     return response.status === 204 ? null : response.json();
-  }
+  }, [token]);
 
-  async function loadRecords() {
+  const loadRecords = useCallback(async () => {
     try {
       const data = await api("/api/v1/editorial/projects");
       setRecords(data);
@@ -126,17 +127,17 @@ function AdminPanel() {
     } catch (error) {
       setNotice(error.message);
     }
-  }
+  }, [api]);
 
   useEffect(() => {
     if (token) loadRecords();
-  }, [token]);
+  }, [token, loadRecords]);
 
   async function login(event) {
     event.preventDefault();
     setBusy(true);
     try {
-      const response = await fetch(`${API}/api/v1/auth/login`, {
+      const response = await fetch(API + "/api/v1/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -156,7 +157,8 @@ function AdminPanel() {
 
   async function createProject(event) {
     event.preventDefault();
-    const formElement = event.currentTarget;\n    const form = new FormData(formElement);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     setBusy(true);
     try {
       await api("/api/v1/editorial/projects", {
@@ -185,10 +187,7 @@ function AdminPanel() {
   async function transition(id, action) {
     setBusy(true);
     try {
-      await api(`/api/v1/editorial/projects/${id}/${action}`, {
-        method: "POST",
-        ...(action === "reject" ? { body: null } : {}),
-      });
+      await api("/api/v1/editorial/projects/" + id + "/" + action, { method: "POST" });
       setNotice(action === "publish" ? "Projeto publicado." : "Projeto enviado para revisão.");
       await loadRecords();
     } catch (error) {
@@ -249,7 +248,8 @@ function AdminPanel() {
     </div>
   </section>;
 }
-\nexport default function App() {
+
+export default function App() {
   const [data, setData] = useState(fallback);
   useEffect(() => {
     Promise.all(["projects", "units", "events", "opportunities"].map(async (name) => [name, await loadCollection(name)]))
