@@ -28,7 +28,7 @@ function Header() {
   return <header className="topbar">
     <a className="brand" href="/" aria-label="Portal CPS início"><span className="brand-mark">P</span><span>PORTAL<span className="brand-muted"> CPS</span></span></a>
     <nav aria-label="Navegação principal">
-      <a href="/showcase">Projetos</a><a href="/descubra">Unidades</a><a href="/eventos">Eventos</a><a href="/oportunidades">Oportunidades</a><a href="/cursos">Cursos</a><a href="/admin">Painel</a>
+      <a href="/showcase">Projetos</a><a href="/descubra">Unidades</a><a href="/eventos">Eventos</a><a href="/oportunidades">Oportunidades</a><a href="/cursos">Cursos</a><a href="/conecta">Conecta</a><a href="/memorial">Memorial</a><a href="/admin">Painel</a>
     </nav>
     <span className="prototype-label">Protótipo acadêmico independente</span>
   </header>;
@@ -334,7 +334,6 @@ function AdminPanel() {
         <option value="courses">Cursos</option>
         <option value="events">Eventos</option>
         <option value="opportunities">Oportunidades</option>
-        <option value="submissions">Submissões</option>
         <option value="submissions">Submissões</option>
       </select>
     </label>
