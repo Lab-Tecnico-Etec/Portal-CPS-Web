@@ -264,6 +264,8 @@ function AdminPanel() {
       };
     } else if (collection === "units") {
       payload = { ...common, name: form.get("name"), city: form.get("city") || "" };
+    } else if (collection === "courses") {
+      payload = { ...common, name: form.get("name"), area: form.get("area") || "", modality: form.get("modality") || "", level: form.get("level") || "", unit_id: form.get("unit_id") ? Number(form.get("unit_id")) : null };
     } else if (collection === "events") {
       payload = { ...common, title: form.get("title"), summary: form.get("summary"), starts_at: form.get("starts_at") || "", location: form.get("location") || "A definir" };
     } else {
@@ -328,7 +330,8 @@ function AdminPanel() {
     <label className="collection-picker">Tipo de conteúdo
       <select value={collection} onChange={(event) => setCollection(event.target.value)}>
         <option value="projects">Projetos</option>
-        <option value="units">Unidades</option>\n        <option value="courses">Cursos</option>
+        <option value="units">Unidades</option>
+        <option value="courses">Cursos</option>
         <option value="events">Eventos</option>
         <option value="opportunities">Oportunidades</option>
         <option value="submissions">Submissões</option>
@@ -338,9 +341,9 @@ function AdminPanel() {
     {collection !== "submissions" && <form className="admin-form" onSubmit={createRecord}>
       <h2>Novo conteúdo</h2>
       <label>Slug<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" minLength="3" /></label>
-      {collection === "units" ? <>
-        <label>Nome da unidade<input name="name" required minLength="3" /></label>
-        <label>Cidade<input name="city" /></label>
+      {(collection === "units" || collection === "courses") ? <>
+        <label>{collection === "units" ? "Nome da unidade" : "Nome do curso"}<input name="name" required minLength="3" /></label>
+        {collection === "units" ? <label>Cidade<input name="city" /></label> : <><label>Área<input name="area" /></label><label>Modalidade<input name="modality" /></label><label>Nível<input name="level" /></label><label>ID da unidade (opcional)<input name="unit_id" type="number" min="1" /></label></>}
       </> : <>
         <label>Título<input name="title" required minLength="3" /></label>
         <label>Resumo<textarea name="summary" required minLength="10" maxLength="320" /></label>
