@@ -107,6 +107,7 @@ def update_project(
     if project.status not in {"draft", "rejected"}:
         raise HTTPException(status_code=409, detail="Somente rascunhos ou itens rejeitados podem ser editados.")
     changes = payload.model_dump(exclude_unset=True)
+    changes = {key: value for key, value in changes.items() if value is not None or key == "image_url"}
     if "slug" in changes and db.scalar(
         select(Project.id).where(Project.slug == changes["slug"], Project.id != project.id)
     ):
