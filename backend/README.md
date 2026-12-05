@@ -30,3 +30,17 @@ A API inclui autenticação por e-mail/senha, hash de senha Argon2id via pwdlib,
 Login: `POST /api/v1/auth/login` com JSON `{"email":"...","password":"..."}`. Perfil autenticado: `GET /api/v1/auth/me`. Endpoint de verificação administrativa: `GET /api/v1/admin/health`.
 
 Não use senhas padrão nem compartilhe JWT_SECRET_KEY. O token de acesso é curto; renovação/rotação de sessão, rate limiting, recuperação de conta e trilha completa de auditoria ainda são etapas pendentes antes de produção. O bootstrap administrativo deve ser executado somente por operador autorizado, em ambiente controlado.
+
+
+## Fluxo editorial de projetos (em desenvolvimento)
+
+- `GET /api/v1/editorial/projects`: lista registros e estados para equipe autorizada.
+- `POST /api/v1/editorial/projects`: cria um projeto como `draft` (admin/editor).
+- `PATCH /api/v1/editorial/projects/{id}`: edita rascunho ou item rejeitado (admin/editor).
+- `POST /api/v1/editorial/projects/{id}/submit`: envia para `in_review` (admin/editor).
+- `POST /api/v1/editorial/projects/{id}/publish`: publica após revisão (admin/reviewer).
+- `POST /api/v1/editorial/projects/{id}/reject?reason=...`: rejeita com justificativa (admin/reviewer).
+- `DELETE /api/v1/editorial/projects/{id}`: exclui somente rascunho/rejeitado (admin).
+- `GET /api/v1/editorial/audit`: consulta auditoria (admin).
+
+Estados: `draft` → `in_review` → `published` ou `rejected`. O conteúdo público deve permanecer restrito ao estado `published`. Nesta entrega o CRUD editorial cobre projetos; demais tipos de conteúdo e o painel web serão ampliados nas próximas etapas.
