@@ -26,18 +26,18 @@ def override_get_db():
         db.close()
 
 
-test_app = FastAPI()
-test_app.include_router(auth_router)
-test_app.include_router(editorial_router)
+app_under_test = FastAPI()
+app_under_test.include_router(auth_router)
+app_under_test.include_router(editorial_router)
 
 
-@test_app.get("/public/projects")
+@app_under_test.get("/public/projects")
 def public_projects(db=Depends(get_db)):
     return db.scalars(select(Project).where(Project.status == "published")).all()
 
 
-test_app.dependency_overrides[get_db] = override_get_db
-client = TestClient(test_app)
+app_under_test.dependency_overrides[get_db] = override_get_db
+client = TestClient(app_under_test)
 
 
 def setup_function():
