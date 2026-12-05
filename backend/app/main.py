@@ -10,13 +10,15 @@ from app.schemas import EventOut, OpportunityOut, ProjectOut, UnitOut
 from app.auth import router as auth_router
 from app.security import require_roles
 from app.editorial import router as editorial_router
+from app.editorial_collections import router as collections_router
 
 app = FastAPI(title="Portal CPS API", description="API pública e editorial do projeto acadêmico independente Portal CPS.", version="0.3.0")
 app.include_router(auth_router)
 app.include_router(editorial_router)
+app.include_router(collections_router)
 
 allowed_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
-app.add_middleware(CORSMiddleware, allow_origins=[origin.strip() for origin in allowed_origins if origin.strip()], allow_credentials=False, allow_methods=["GET"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=[origin.strip() for origin in allowed_origins if origin.strip()], allow_credentials=False, allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"], allow_headers=["*"])
 
 
 @app.get("/api/v1/admin/health", tags=["Editorial"], dependencies=[Depends(require_roles("admin"))])
