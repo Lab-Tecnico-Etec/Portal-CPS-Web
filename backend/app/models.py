@@ -48,6 +48,7 @@ class Opportunity(Base):
     organization: Mapped[str] = mapped_column(String(180), default="Organização demonstrativa")
     deadline: Mapped[str] = mapped_column(String(40), default="")
     is_demo: Mapped[bool] = mapped_column(Boolean, default=True)
+    status: Mapped[str] = mapped_column(String(30), default="published", index=True)
 
 
 class User(Base):
