@@ -96,7 +96,7 @@ GitHub Actions executa:
 
 PR #5 passou na execução de CI consultada, mas ainda precisa de revisão e merge. Instalação nos computadores dos integrantes e testes manuais de navegação permanecem necessários.
 
-## Organização de trabalho
+## Proteção da branch principal\n\nA proteção automática de main ainda precisa ser ativada nas configurações do GitHub. O script [scripts/protect-main.ps1](scripts/protect-main.ps1) configura PR obrigatório, uma aprovação, resolução de conversas, checks obrigatórios, bloqueio de force push e exclusão. Execute em PowerShell com GitHub CLI autenticado como administrador:\n\n```powershell\n./scripts/protect-main.ps1\n```\n\nDepois confirme que a API de branches retorna protected=true.\n\n## Organização de trabalho
 
 - main: referência estável.
 - desenvolvimento: integração da equipe.
