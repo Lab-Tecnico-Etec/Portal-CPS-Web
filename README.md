@@ -1,9 +1,10 @@
 # Portal CPS Web
 
-> Projeto acadêmico independente: plataforma pública para descoberta e apresentação de projetos, portfólios e iniciativas de inovação relacionadas ao ensino técnico.
+> Projeto acadêmico independente: plataforma pública experimental para descoberta e apresentação de projetos, portfólios, unidades, eventos e oportunidades relacionadas ao ensino técnico.
 
-**Status:** fundação técnica do monorepo em preparação.  
-**Repositório:** https://github.com/Lab-Tecnico-Etec/Portal-CPS-Web
+**Repositório:** https://github.com/Lab-Tecnico-Etec/Portal-CPS-Web  
+**Branch de integração:** desenvolvimento  
+**PR da primeira fatia funcional:** https://github.com/Lab-Tecnico-Etec/Portal-CPS-Web/pull/5
 
 ## Natureza e limites
 
@@ -11,21 +12,19 @@ Este projeto não representa produto oficial, parceria, integração ou aprovaç
 
 ## Monorepo
 
-O repositório reúne duas aplicações independentes no mesmo ciclo de desenvolvimento:
+- frontend/: React + Vite + JavaScript + CSS.
+- backend/: Python + FastAPI + SQLAlchemy + Alembic.
+- docs/: arquitetura, decisões, governança e documentos comerciais.
 
-- `frontend/`: React + Vite + JavaScript + CSS.
-- `backend/`: Python + FastAPI.
-- `docs/`: arquitetura, governança, decisões e documentação funcional.
-
-O frontend não acessa banco de dados diretamente. Quando necessário, consome a API HTTP do backend.
+O frontend consome a API HTTP. Nunca conecta diretamente ao banco de dados. SQLite é o padrão local; PostgreSQL pode ser configurado por DATABASE_URL.
 
 ## Requisitos
 
-- Node.js 20 ou superior e npm.
-- Python 3.11 ou superior.
 - Git.
+- Node.js 20+ e npm.
+- Python 3.11+.
 
-## Executar localmente
+## Instalação local
 
 ### Frontend
 
@@ -35,61 +34,88 @@ npm install
 npm run dev
 ```
 
-### Backend
+Aplicação: http://localhost:5173
 
-Windows PowerShell:
+Validação:
+
+```bash
+npm run lint
+npm run build
+```
+
+### Backend — Windows PowerShell
 
 ```powershell
 cd backend
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+alembic upgrade head
+python -c "from app.database import SessionLocal; from app.seed import seed_demo_data; db=SessionLocal(); seed_demo_data(db); db.close()"
 uvicorn app.main:app --reload
 ```
 
-Linux/macOS:
+### Backend — Linux/macOS
 
 ```bash
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+alembic upgrade head
+python -c "from app.database import SessionLocal; from app.seed import seed_demo_data; db=SessionLocal(); seed_demo_data(db); db.close()"
 uvicorn app.main:app --reload
 ```
 
-API: `http://127.0.0.1:8000`  
-Documentação OpenAPI: `http://127.0.0.1:8000/docs`  
-Health check: `http://127.0.0.1:8000/health`
+API: http://127.0.0.1:8000  
+OpenAPI: http://127.0.0.1:8000/docs  
+Health: http://127.0.0.1:8000/health
 
-## Scripts do frontend
+Para PostgreSQL, defina DATABASE_URL com driver psycopg, por exemplo: postgresql+psycopg://usuario:senha@host:5432/portal_cps. Nunca comite credenciais.
 
-- `npm run dev`: servidor de desenvolvimento.
-- `npm run build`: build de produção.
-- `npm run preview`: pré-visualização do build.
-- `npm run lint`: ESLint.
+## Funcionalidades públicas atuais
+
+- Home responsiva.
+- Showcase de projetos com filtro textual.
+- Página de detalhe por slug.
+- Descoberta de unidades demonstrativas.
+- Listagem de eventos demonstrativos.
+- Listagem de oportunidades demonstrativas.
+- Área Conecta com orientação de participação.
+- Área Memorial com regras de consentimento, curadoria, correção e retirada.
+- API pública somente leitura para projetos, unidades, eventos e oportunidades.
+- Dados fictícios para demonstração.
+
+## Qualidade e CI
+
+GitHub Actions executa:
+- ESLint e build do frontend.
+- Instalação de dependências Python.
+- Migração Alembic em banco SQLite de CI.
+- Testes Pytest do backend.
+
+PR #5 passou na execução de CI consultada, mas ainda precisa de revisão e merge. Instalação nos computadores dos integrantes e testes manuais de navegação permanecem necessários.
 
 ## Organização de trabalho
 
-- `main`: referência estável.
-- `desenvolvimento`: integração da equipe.
-- `team/arthur-design`: espaço inicial de trabalho do Arthur.
-- `team/higor-backend`: espaço inicial de trabalho do Higor.
-- `team/luca-integration`: espaço inicial de trabalho do Luca.
+- main: referência estável.
+- desenvolvimento: integração da equipe.
+- team/arthur-design: branch inicial do Arthur.
+- team/higor-backend: branch inicial do Higor.
+- team/luca-integration: branch inicial do Luca.
 
-As branches individuais são pontos de partida compartilhados, não substituem branches curtas por tarefa. Para cada Issue, criar uma branch própria a partir de `desenvolvimento`, abrir PR para `desenvolvimento` e aguardar revisão. Não fazer push direto em `main`. Até configurar regras no GitHub, isso é convenção, não proteção automática.
+As branches individuais são pontos de partida, não substituem branches curtas por tarefa. Para cada Issue, criar uma branch própria a partir de desenvolvimento, abrir PR para desenvolvimento e aguardar revisão. Não fazer push direto em main. Até configurar regras no GitHub, isso é convenção, não proteção automática.
 
-## Qualidade
+## O que ainda não está pronto
 
-A fundação inclui lint no frontend e testes básicos do backend. CI e testes de interface serão ampliados conforme as primeiras funcionalidades forem implementadas. Não considerar o projeto pronto apenas porque a estrutura inicial existe.
-
-## MVP atual
-
-1. Home pública e responsiva.
-2. Showcase com projetos demonstrativos.
-3. Página de detalhes com autoria e créditos fictícios ou autorizados.
-4. Conteúdo editorial revisado antes de publicação.
-
-Autenticação institucional, integrações oficiais, ranking, Memorial, oportunidades reais, CMS multiusuário e banco de dados ficam fora do MVP inicial, até decisão e autorização específicas.
+- Painel editorial e autenticação de equipe.
+- RBAC, moderação, auditoria e histórico editorial.
+- Submissão de projetos, eventos e oportunidades.
+- Cadastro real de unidades/cursos e filtros avançados.
+- Memorial com fluxo de autorização e gestão de consentimento.
+- Testes automatizados de frontend e Playwright.
+- Acessibilidade auditada, SEO, monitoramento, backup e implantação de produção.
+- Aprovação institucional e autorizações para conteúdo real.
 
 ## Documentação
 
@@ -97,3 +123,4 @@ Autenticação institucional, integrações oficiais, ranking, Memorial, oportun
 - [Governança da equipe](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/projetos/portal-cps/governanca/equipe-e-permissoes.md)
 - [Fluxo operacional](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/projetos/portal-cps/governanca/fluxo-operacional.md)
 - [Manual da equipe](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/projetos/portal-cps/governanca/manual-da-equipe.md)
+- [Modelo de licenciamento e serviço continuado](docs/commercial/licensing-model.md)
