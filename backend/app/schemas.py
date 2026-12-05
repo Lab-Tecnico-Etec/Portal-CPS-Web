@@ -12,3 +12,15 @@ class EventOut(BaseModel):
 class OpportunityOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int; slug: str; title: str; summary: str; organization: str; deadline: str; is_demo: bool
+
+class CourseOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    unit_id: int | None
+    slug: str
+    name: str
+    area: str
+    modality: str
+    level: str
+    description: str
+    is_demo: bool
