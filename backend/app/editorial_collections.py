@@ -20,7 +20,11 @@ class CollectionInput(BaseModel):
     name: str | None = Field(default=None, min_length=3, max_length=180)
     summary: str | None = Field(default=None, min_length=10, max_length=320)
     description: str | None = Field(default="", max_length=10000)
-    city: str | None = Field(default="", max_length=120)\n    unit_id: int | None = None\n    area: str | None = Field(default="", max_length=120)\n    modality: str | None = Field(default="", max_length=80)\n    level: str | None = Field(default="", max_length=80)
+    city: str | None = Field(default="", max_length=120)
+    unit_id: int | None = None
+    area: str | None = Field(default="", max_length=120)
+    modality: str | None = Field(default="", max_length=80)
+    level: str | None = Field(default="", max_length=80)
     starts_at: str | None = Field(default="", max_length=40)
     location: str | None = Field(default="A definir", max_length=180)
     organization: str | None = Field(default="Organização demonstrativa", max_length=180)
@@ -49,7 +53,8 @@ def _validate_required(collection: str, values: dict):
     required = {
         "units": ("slug", "name"),
         "events": ("slug", "title", "summary"),
-        "opportunities": ("slug", "title", "summary"),\n        "courses": ("slug", "name"),
+        "opportunities": ("slug", "title", "summary"),
+        "courses": ("slug", "name"),
     }[collection]
     missing = [field for field in required if not values.get(field)]
     if missing:
