@@ -7,6 +7,7 @@ from app.database import Base, get_db
 from app.main import app
 from app.models import User
 from app.security import hash_password
+from app.seed import seed_demo_data
 
 engine = create_engine(
     "sqlite://",
@@ -20,6 +21,7 @@ Base.metadata.create_all(bind=engine)
 def override_get_db():
     db = TestingSession()
     try:
+        seed_demo_data(db)
         yield db
     finally:
         db.close()
@@ -33,13 +35,10 @@ def setup_function():
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
     with TestingSession() as db:
-        db.add(
-            User(
-                email="admin@example.test",
-                password_hash=hash_password("Senha-de-teste-123"),
-                role="admin",
-            )
-        )
+        db.add_all([
+            User(email="admin@example.test", password_hash=hash_password("Senha-de-teste-123"), role="admin"),
+            User(email="reader@example.test", password_hash=hash_password("Senha-de-teste-123"), role="reader"),
+        ])
         db.commit()
 
 
@@ -79,3 +78,17 @@ def test_me_returns_current_user(monkeypatch):
     )
     assert response.status_code == 200
     assert response.json()["role"] == "admin"
+
+
+
+def test_reader_cannot_access_admin_endpoint(monkeypatch):
+    monkeypatch.setenv("JWT_SECRET_KEY", "test-secret-that-is-long-enough-for-hs256")
+    login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "reader@example.test", "password": "Senha-de-teste-123"},
+    )
+    token = login.json()["access_token"]
+    response = client.get(
+        "/api/v1/admin/health", headers={"Authorization": f"Bearer {token}"}
+    )
+    assert response.status_code == 403
