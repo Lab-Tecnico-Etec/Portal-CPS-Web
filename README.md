@@ -81,8 +81,10 @@ Para PostgreSQL, defina DATABASE_URL com driver psycopg, por exemplo: postgresql
 - Descoberta de unidades demonstrativas.
 - Listagem de eventos demonstrativos.
 - Listagem de oportunidades demonstrativas.
-- Área Conecta com orientação de participação.
-- Área Memorial com regras de consentimento, curadoria, correção e retirada.\n- Página pública de cursos com filtros e paginação na API.\n- Formulários de Conecta e Memorial com consentimento obrigatório, moderação privada e solicitação de retirada por token.
+- Área Conecta com formulário de propostas e fila de moderação privada.\n- Área Memorial com formulário, consentimento explícito e retirada por token.\n- Painel editorial em /admin para gestão autenticada de projetos, unidades, cursos, eventos, oportunidades e submissões.
+- Área Memorial com regras de consentimento, curadoria, correção e retirada.
+- Página pública de cursos com filtros e paginação na API.
+- Formulários de Conecta e Memorial com consentimento obrigatório, moderação privada e solicitação de retirada por token.
 - API pública somente leitura para projetos, unidades, eventos e oportunidades.
 - Dados fictícios para demonstração.
 
@@ -96,7 +98,17 @@ GitHub Actions executa:
 
 PR #5 passou na execução de CI consultada, mas ainda precisa de revisão e merge. Instalação nos computadores dos integrantes e testes manuais de navegação permanecem necessários.
 
-## Proteção da branch principal\n\nA proteção automática de main ainda precisa ser ativada nas configurações do GitHub. O script [scripts/protect-main.ps1](scripts/protect-main.ps1) configura PR obrigatório, uma aprovação, resolução de conversas, checks obrigatórios, bloqueio de force push e exclusão. Execute em PowerShell com GitHub CLI autenticado como administrador:\n\n```powershell\n./scripts/protect-main.ps1\n```\n\nDepois confirme que a API de branches retorna protected=true.\n\n## Organização de trabalho
+## Proteção da branch principal
+
+A proteção automática de main ainda precisa ser ativada nas configurações do GitHub. O script [scripts/protect-main.ps1](scripts/protect-main.ps1) configura PR obrigatório, uma aprovação, resolução de conversas, checks obrigatórios, bloqueio de force push e exclusão. Execute em PowerShell com GitHub CLI autenticado como administrador:
+
+```powershell
+./scripts/protect-main.ps1
+```
+
+Depois confirme que a API de branches retorna protected=true.
+
+## Organização de trabalho
 
 - main: referência estável.
 - desenvolvimento: integração da equipe.
