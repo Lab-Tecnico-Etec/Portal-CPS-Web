@@ -88,7 +88,168 @@ function Home({ projects }) {
   </>;
 }
 
-export default function App() {
+
+function AdminPanel() {
+  const [token, setToken] = useState(() => sessionStorage.getItem("portal-editor-token") || "");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [records, setRecords] = useState([]);
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function api(path, options = {}) {
+    const response = await fetch(`${API}${path}`, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(options.headers || {}),
+      },
+    });
+    if (response.status === 401) {
+      sessionStorage.removeItem("portal-editor-token");
+      setToken("");
+      throw new Error("Sessão expirada. Entre novamente.");
+    }
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error(body.detail || "Não foi possível concluir a operação.");
+    }
+    return response.status === 204 ? null : response.json();
+  }
+
+  async function loadRecords() {
+    try {
+      const data = await api("/api/v1/editorial/projects");
+      setRecords(data);
+      setNotice("");
+    } catch (error) {
+      setNotice(error.message);
+    }
+  }
+
+  useEffect(() => {
+    if (token) loadRecords();
+  }, [token]);
+
+  async function login(event) {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      const response = await fetch(`${API}/api/v1/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Falha no login.");
+      sessionStorage.setItem("portal-editor-token", data.access_token);
+      setToken(data.access_token);
+      setPassword("");
+      setNotice("");
+    } catch (error) {
+      setNotice(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function createProject(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setBusy(true);
+    try {
+      await api("/api/v1/editorial/projects", {
+        method: "POST",
+        body: JSON.stringify({
+          slug: form.get("slug"),
+          title: form.get("title"),
+          summary: form.get("summary"),
+          description: form.get("description"),
+          category: form.get("category") || "Projeto",
+          unit_name: form.get("unit_name") || "Unidade demonstrativa",
+          authors: form.get("authors") || "Autoria a confirmar",
+          is_demo: true,
+        }),
+      });
+      event.currentTarget.reset();
+      setNotice("Projeto criado como rascunho.");
+      await loadRecords();
+    } catch (error) {
+      setNotice(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function transition(id, action) {
+    setBusy(true);
+    try {
+      await api(`/api/v1/editorial/projects/${id}/${action}`, {
+        method: "POST",
+        ...(action === "reject" ? { body: null } : {}),
+      });
+      setNotice(action === "publish" ? "Projeto publicado." : "Projeto enviado para revisão.");
+      await loadRecords();
+    } catch (error) {
+      setNotice(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem("portal-editor-token");
+    setToken("");
+    setRecords([]);
+  }
+
+  if (!token) return <section className="content-section admin-section">
+    <p className="eyebrow">ÁREA RESTRITA</p>
+    <h1 className="page-title">Painel editorial</h1>
+    <p className="hero-copy">Entre com uma conta editorial autorizada. Não há credenciais padrão no protótipo.</p>
+    <form className="admin-form login-form" onSubmit={login}>
+      <label>E-mail<input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+      <label>Senha<input required type="password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+      <button disabled={busy} type="submit">{busy ? "Entrando..." : "Entrar"}</button>
+    </form>
+    {notice && <p className="admin-notice" role="status">{notice}</p>}
+  </section>;
+
+  return <section className="content-section admin-section">
+    <div className="admin-heading">
+      <div><p className="eyebrow">GESTÃO DE CONTEÚDO</p><h1 className="page-title">Painel editorial</h1></div>
+      <button className="secondary-button" onClick={logout}>Sair</button>
+    </div>
+    <p className="hero-copy">Projetos são criados como rascunhos. Somente revisores e administradores podem publicar após a revisão.</p>
+    <form className="admin-form" onSubmit={createProject}>
+      <h2>Novo projeto</h2>
+      <label>Slug<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" minLength="3" /></label>
+      <label>Título<input name="title" required minLength="3" /></label>
+      <label>Resumo<textarea name="summary" required minLength="10" maxLength="320" /></label>
+      <label>Descrição<textarea name="description" /></label>
+      <div className="admin-form-grid">
+        <label>Categoria<input name="category" /></label>
+        <label>Unidade<input name="unit_name" /></label>
+        <label>Autoria<input name="authors" /></label>
+      </div>
+      <button disabled={busy} type="submit">Salvar como rascunho</button>
+    </form>
+    {notice && <p className="admin-notice" role="status">{notice}</p>}
+    <h2 className="admin-list-title">Projetos e status</h2>
+    <div className="admin-records">
+      {records.map((record) => <article className="admin-record" key={record.id}>
+        <div><strong>{record.title}</strong><span>{record.slug} · {record.status}</span></div>
+        <div className="admin-actions">
+          {record.status === "draft" && <button disabled={busy} onClick={() => transition(record.id, "submit")}>Enviar para revisão</button>}
+          {record.status === "in_review" && <button disabled={busy} onClick={() => transition(record.id, "publish")}>Publicar</button>}
+        </div>
+      </article>)}
+      {records.length === 0 && <p className="meta">Nenhum projeto editorial cadastrado.</p>}
+    </div>
+  </section>;
+}
+\nexport default function App() {
   const [data, setData] = useState(fallback);
   useEffect(() => {
     Promise.all(["projects", "units", "events", "opportunities"].map(async (name) => [name, await loadCollection(name)]))
@@ -97,7 +258,7 @@ export default function App() {
   const path = window.location.pathname;
   const slug = path.startsWith("/showcase/") ? decodeURIComponent(path.slice("/showcase/".length)) : "";
   const page = useMemo(() => {
-    if (slug) return <ProjectDetail slug={slug} projects={data.projects}/>;
+    if (slug) return <ProjectDetail slug={slug} projects={data.projects}/>;\n    if (path === "/admin") return <AdminPanel/>;
     if (path === "/showcase") return <CollectionPage title="Projetos em destaque" eyebrow="SHOWCASE" description="Conheça experiências e criações demonstrativas do ensino técnico." items={data.projects} type="projects"/>;
     if (path === "/descubra") return <CollectionPage title="Descubra unidades" eyebrow="UNIDADES" description="Uma visão demonstrativa de unidades e seus contextos." items={data.units}/>;
     if (path === "/eventos") return <CollectionPage title="Eventos" eyebrow="AGENDA" description="Exemplos de atividades e encontros para a comunidade." items={data.events}/>;
