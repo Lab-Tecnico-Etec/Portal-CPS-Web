@@ -44,3 +44,27 @@ Não use senhas padrão nem compartilhe JWT_SECRET_KEY. O token de acesso é cur
 - `GET /api/v1/editorial/audit`: consulta auditoria (admin).
 
 Estados: `draft` → `in_review` → `published` ou `rejected`. O conteúdo público deve permanecer restrito ao estado `published`. Nesta entrega o CRUD editorial cobre projetos; demais tipos de conteúdo e o painel web serão ampliados nas próximas etapas.
+
+
+## Diretório e conteúdo editorial
+
+O endpoint público `GET /api/v1/courses` aceita `q`, `area`, `modality`, `unit_id`, `limit` (1–100) e `offset`. Somente cursos publicados são retornados.
+
+Coleções editoriais protegidas:
+- `/api/v1/editorial/projects`
+- `/api/v1/editorial/collections/units`
+- `/api/v1/editorial/collections/courses`
+- `/api/v1/editorial/collections/events`
+- `/api/v1/editorial/collections/opportunities`
+
+As coleções usam estados de rascunho, revisão, publicado e rejeitado, com permissões verificadas no backend.
+
+## Submissões e consentimento
+
+- `POST /api/v1/submissions`: recebe propostas de projeto, evento, oportunidade, Conecta ou Memorial; exige consentimento e aplica limite inicial de 5 requisições por minuto por IP.
+- `GET /api/v1/editorial/submissions`: lista a fila para admin/editor/reviewer.
+- `POST /api/v1/editorial/submissions/{id}/approve`: aceita para preparação editorial, sem publicar automaticamente.
+- `POST /api/v1/editorial/submissions/{id}/reject?reason=...`: rejeita com motivo.
+- `DELETE /api/v1/submissions/withdraw/{token}`: permite retirada usando token único apresentado ao remetente.
+
+O rate limit atual é em memória por processo e não substitui WAF/rate limiting distribuído. O token de retirada deve ser guardado pelo remetente; o hash é armazenado no banco. Antes de produção, definir retenção, base legal, aviso de privacidade, política de backups e processo de atendimento a solicitações de titulares.
