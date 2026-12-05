@@ -69,6 +69,31 @@ def list_opportunities(db: Session = Depends(get_db)):
     return db.scalars(select(Opportunity).where(Opportunity.status == "published").order_by(Opportunity.id.desc())).all()
 
 
+
+@app.get("/api/v1/courses", response_model=list[CourseOut], tags=["Courses"])
+def list_courses(
+    q: str | None = None,
+    area: str | None = None,
+    modality: str | None = None,
+    unit_id: int | None = None,
+    limit: int = 50,
+    offset: int = 0,
+    db: Session = Depends(get_db),
+):
+    if limit < 1 or limit > 100 or offset < 0:
+        raise HTTPException(status_code=422, detail="Paginação inválida.")
+    statement = select(Course).where(Course.status == "published").order_by(Course.name)
+    if q:
+        statement = statement.where(Course.name.ilike(f"%{q}%"))
+    if area:
+        statement = statement.where(Course.area.ilike(f"%{area}%"))
+    if modality:
+        statement = statement.where(Course.modality == modality)
+    if unit_id:
+        statement = statement.where(Course.unit_id == unit_id)
+    return db.scalars(statement.offset(offset).limit(limit)).all()
+
+
 @app.get("/api/v1", tags=["API"])
 def api_root() -> dict[str, str]:
     return {"message": "Portal CPS API — v1"}
