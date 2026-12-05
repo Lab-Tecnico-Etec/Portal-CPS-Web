@@ -15,7 +15,7 @@ MODELS = {"units": Unit, "events": Event, "opportunities": Opportunity}
 
 class CollectionInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    slug: str = Field(min_length=3, max_length=120, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    slug: str | None = Field(default=None, min_length=3, max_length=120, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
     title: str | None = Field(default=None, min_length=3, max_length=180)
     name: str | None = Field(default=None, min_length=3, max_length=180)
     summary: str | None = Field(default=None, min_length=10, max_length=320)
