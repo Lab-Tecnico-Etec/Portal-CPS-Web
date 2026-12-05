@@ -247,10 +247,10 @@ function AdminPanel() {
         <option value="projects">Projetos</option>
         <option value="units">Unidades</option>
         <option value="events">Eventos</option>
-        <option value="opportunities">Oportunidades</option>
+        <option value="opportunities">Oportunidades</option>\n        <option value="submissions">Submissões</option>
       </select>
     </label>
-    <form className="admin-form" onSubmit={createRecord}>
+    {collection !== "submissions" && <form className="admin-form" onSubmit={createRecord}>
       <h2>Novo conteúdo</h2>
       <label>Slug<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" minLength="3" /></label>
       {collection === "units" ? <>
@@ -280,7 +280,7 @@ function AdminPanel() {
     <h2 className="admin-list-title">Conteúdos e status</h2>
     <div className="admin-records">
       {records.map((record) => <article className="admin-record" key={record.id}>
-        <div><strong>{record.title || record.name}</strong><span>{record.slug} · {record.status}</span></div>
+        <div><strong>{record.title || record.name}</strong><span>{record.slug || ("Submissão #" + record.id)} · {record.status}</span></div>
         <div className="admin-actions">
           {record.status === "draft" && <button disabled={busy} onClick={() => transition(record.id, "submit")}>Enviar para revisão</button>}
           {record.status === "in_review" && <button disabled={busy} onClick={() => transition(record.id, "publish")}>Publicar</button>}
