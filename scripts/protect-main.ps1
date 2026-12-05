@@ -60,4 +60,8 @@ if ($LASTEXITCODE -ne 0 -or $verified -ne "true") {
 }
 
 Write-Host "Proteção da branch main confirmada em $Repository." -ForegroundColor Green
-Write-Host "Regras: PR obrigatório, 1 aprovação, conversas resolvidas, CI obrigatória, sem force push e sem exclusão."
+if ($RequireCiChecks) {
+    Write-Host "Regras: PR obrigatório, 1 aprovação, conversas resolvidas, checks CI obrigatórios, sem force push e sem exclusão."
+} else {
+    Write-Host "Regras: PR obrigatório, 1 aprovação, conversas resolvidas, sem force push e sem exclusão. Checks CI ainda não exigidos."
+}
