@@ -10,7 +10,7 @@ const fallback = {
   projects: demoProjects,
   units: [{ slug: "unidade-demonstrativa", name: "Unidade demonstrativa", city: "São Paulo", description: "Cadastro fictício.", is_demo: true }],
   events: [{ slug: "mostra-projetos-demo", title: "Mostra de projetos (demonstração)", summary: "Exemplo de evento, não é chamada real.", starts_at: "Data a definir", location: "Local demonstrativo", is_demo: true }],
-  opportunities: [{ slug: "desafio-inovacao-demo", title: "Desafio de inovação (demonstração)", summary: "Exemplo de oportunidade, não é chamada real.", organization: "Organização demonstrativa", deadline: "Prazo a definir", is_demo: true }],
+  opportunities: [{ slug: "desafio-inovacao-demo", title: "Desafio de inovação (demonstração)", summary: "Exemplo de oportunidade, não é chamada real.", organization: "Organização demonstrativa", deadline: "Prazo a definir", is_demo: true }],\n  courses: [{ slug: "desenvolvimento-sistemas-demo", name: "Desenvolvimento de Sistemas (demonstração)", area: "Tecnologia", modality: "Presencial", level: "Técnico", description: "Registro fictício para demonstração.", is_demo: true }],
 };
 
 async function loadCollection(name) {
@@ -44,7 +44,7 @@ function ProjectCard({ project }) {
 
 function CollectionPage({ title, eyebrow, description, items, type }) {
   const [query, setQuery] = useState("");
-  const filtered = items.filter((item) => `${item.title || item.name} ${item.summary || ""} ${item.city || ""}`.toLowerCase().includes(query.toLowerCase()));
+  const filtered = items.filter((item) => `${item.title || item.name} ${item.summary || ""} ${item.city || ""} ${item.area || ""} ${item.modality || ""} ${item.description || ""}`.toLowerCase().includes(query.toLowerCase()));
   return <section className="content-section">
     <p className="eyebrow">{eyebrow}</p><h1 className="page-title">{title}</h1><p className="hero-copy">{description}</p>
     <label className="search-label" htmlFor="collection-search">Buscar</label>
@@ -83,7 +83,7 @@ function Home({ projects }) {
     </section>
     <section className="highlights"><div className="section-heading"><p className="eyebrow">UM ECOSSISTEMA DE POSSIBILIDADES</p><h2>Descubra o que está sendo criado</h2></div>
       <div className="card-grid">{projects.slice(0, 3).map((project) => <ProjectCard key={project.slug} project={project}/>)}</div>
-      <div className="quick-links"><a href="/descubra">Descobrir unidades →</a><a href="/eventos">Ver eventos →</a><a href="/oportunidades">Explorar oportunidades →</a></div>
+      <div className="quick-links"><a href="/descubra">Descobrir unidades →</a><a href="/eventos">Ver eventos →</a><a href="/oportunidades">Explorar oportunidades →</a><a href="/cursos">Descobrir cursos →</a></div>
     </section>
   </>;
 }
@@ -379,7 +379,7 @@ function AdminPanel() {
 export default function App() {
   const [data, setData] = useState(fallback);
   useEffect(() => {
-    Promise.all(["projects", "units", "events", "opportunities"].map(async (name) => [name, await loadCollection(name)]))
+    Promise.all(["projects", "units", "events", "opportunities", "courses"].map(async (name) => [name, await loadCollection(name)]))
       .then((entries) => setData(Object.fromEntries(entries)));
   }, []);
   const path = window.location.pathname;
@@ -390,7 +390,7 @@ export default function App() {
     if (path === "/showcase") return <CollectionPage title="Projetos em destaque" eyebrow="SHOWCASE" description="Conheça experiências e criações demonstrativas do ensino técnico." items={data.projects} type="projects"/>;
     if (path === "/descubra") return <CollectionPage title="Descubra unidades" eyebrow="UNIDADES" description="Uma visão demonstrativa de unidades e seus contextos." items={data.units}/>;
     if (path === "/eventos") return <CollectionPage title="Eventos" eyebrow="AGENDA" description="Exemplos de atividades e encontros para a comunidade." items={data.events}/>;
-    if (path === "/oportunidades") return <CollectionPage title="Oportunidades" eyebrow="CONEXÕES" description="Exemplos de chamadas e oportunidades. Confirme sempre a fonte oficial." items={data.opportunities}/>;
+    if (path === "/cursos") return <CollectionPage title="Cursos" eyebrow="FORMAÇÃO" description="Consulte cursos demonstrativos. Confirme sempre a oferta e as informações nos canais oficiais." items={data.courses}/>;\n    if (path === "/oportunidades") return <CollectionPage title="Oportunidades" eyebrow="CONEXÕES" description="Exemplos de chamadas e oportunidades. Confirme sempre a fonte oficial." items={data.opportunities}/>;
     if (path === "/conecta") return <section className="content-section"><p className="eyebrow">COMUNIDADE</p><h1 className="page-title">Conecta</h1><p className="hero-copy">Um espaço para aproximar projetos, pessoas e iniciativas de colaboração.</p><div className="detail-panel"><h2>Como participar</h2><p>Envie uma proposta para análise editorial. Não inclua dados sensíveis ou informações de terceiros sem autorização.</p></div><PublicSubmissionForm kind="connect"/></section>;
     if (path === "/memorial") return <section className="content-section"><p className="eyebrow">MEMÓRIA E TRAJETÓRIA</p><h1 className="page-title">Memorial</h1><p className="hero-copy">Um registro curado de contribuições, projetos e histórias que marcaram a comunidade.</p><div className="detail-panel"><h2>Critérios de publicação</h2><ul><li>Consentimento e autorização para uso de nomes, imagens e depoimentos.</li><li>Contexto verificável e créditos corretos.</li><li>Direito de correção, resposta e solicitação de retirada.</li><li>Valorização de contribuições, sem transformar pessoas em ranking.</li></ul><p>As propostas permanecem privadas até a análise e nunca são publicadas automaticamente.</p></div><PublicSubmissionForm kind="memorial"/></section>;
     return <Home projects={data.projects}/>;
