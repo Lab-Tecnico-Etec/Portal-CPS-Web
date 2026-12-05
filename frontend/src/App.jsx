@@ -328,7 +328,7 @@ function AdminPanel() {
     <label className="collection-picker">Tipo de conteúdo
       <select value={collection} onChange={(event) => setCollection(event.target.value)}>
         <option value="projects">Projetos</option>
-        <option value="units">Unidades</option>
+        <option value="units">Unidades</option>\n        <option value="courses">Cursos</option>
         <option value="events">Eventos</option>
         <option value="opportunities">Oportunidades</option>
         <option value="submissions">Submissões</option>
