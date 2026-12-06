@@ -26,7 +26,7 @@ const quickLinks = [
   ["Perguntas frequentes", "Encontre respostas rápidas.", "?"],
 ];
 
-const desktopNav = [["home","Home"],["vestibulinho","Vestibulinho"],["cursos","Cursos"],["eventos","Eventos"],["servicos","Serviços"],["contato","Contato"]];
+const desktopNav = [["home","Home"],["vestibulinho","Vestibulinho"],["eventos","Eventos"],["servicos","Serviços"],["contato","Contato"],["cursos","Cursos"]];
 const mobileNav = [["home","Home","⌂"],["cursos","Cursos","▤"],["eventos","Eventos","▦"],["conta","Conta","◉"]];
 
 function CourseCard({ course, onOpen }) {
