@@ -1,46 +1,74 @@
-const highlights = [
-  { number: "01", title: "Projetos", description: "Conheça criações, pesquisas e soluções desenvolvidas no ensino técnico." },
-  { number: "02", title: "Pessoas", description: "Descubra trajetórias e competências por meio de trabalhos autorizados." },
-  { number: "03", title: "Iniciativas", description: "Acompanhe ideias, eventos e experiências de inovação." },
+import { useState } from "react";
+import Home from "./pages/Home.jsx";
+import Courses from "./pages/Courses.jsx";
+import Vestibulinho from "./pages/Vestibulinho.jsx";
+import Events from "./pages/Events.jsx";
+import Services from "./pages/Services.jsx";
+import Contact from "./pages/Contact.jsx";
+import Account from "./pages/Account.jsx";
+import QuickAccess from "./pages/QuickAccess.jsx";
+
+const pages = [
+  ["home", "Início", Home],
+  ["cursos", "Cursos", Courses],
+  ["vestibulinho", "Vestibulinho", Vestibulinho],
+  ["eventos", "Eventos", Events],
+  ["servicos", "Serviços", Services],
+  ["contato", "Contato", Contact],
+  ["conta", "Conta", Account],
+  ["acesso-rapido", "Acesso rápido", QuickAccess],
 ];
 
 export default function App() {
+  const [currentPage, setCurrentPage] = useState("home");
+  const ActivePage = pages.find(([id]) => id === currentPage)?.[2] ?? Home;
+
+  function navigate(event, pageId) {
+    event.preventDefault();
+    setCurrentPage(pageId);
+  }
+
   return (
-    <main className="page-shell">
-      <nav className="topbar" aria-label="Navegação principal">
-        <a className="brand" href="/" aria-label="Portal CPS início">
-          <span className="brand-mark">P</span>
-          <span>PORTAL<span className="brand-muted"> CPS</span></span>
-        </a>
-        <span className="prototype-label">Protótipo acadêmico independente</span>
-      </nav>
-
-      <section className="hero">
-        <p className="eyebrow">CONHECIMENTO • CRIAÇÃO • CONEXÃO</p>
-        <h1>Ideias que saem da sala de aula e ganham o mundo.</h1>
-        <p className="hero-copy">
-          Uma vitrine experimental para descobrir projetos, portfólios e iniciativas
-          criadas no universo do ensino técnico.
-        </p>
-        <a className="primary-link" href="#destaques">Explorar a proposta <span aria-hidden="true">↗</span></a>
-      </section>
-
-      <section className="highlights" id="destaques" aria-labelledby="highlights-title">
-        <div className="section-heading">
-          <p className="eyebrow">UM ECOSSISTEMA DE POSSIBILIDADES</p>
-          <h2 id="highlights-title">O que você pode encontrar</h2>
+    <>
+      <a href="#conteudo">Pular para o conteúdo</a>
+      <header>
+        <div>
+          <a href="#home" onClick={(event) => navigate(event, "home")}>
+            Portal CPS
+          </a>
         </div>
-        <div className="card-grid">
-          {highlights.map((item) => (
-            <article className="feature-card" key={item.number}>
-              <span className="card-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <footer>Projeto acadêmico independente. Não é um serviço oficial do Centro Paula Souza.</footer>
-    </main>
+        <nav aria-label="Navegação principal">
+          <ul>
+            {pages.map(([id, label]) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={currentPage === id ? "page" : undefined}
+                  onClick={(event) => navigate(event, id)}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      <ActivePage />
+
+      <footer>
+        <nav aria-label="Navegação do rodapé">
+          <ul>
+            {pages.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} onClick={(event) => navigate(event, id)}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </footer>
+    </>
   );
 }
