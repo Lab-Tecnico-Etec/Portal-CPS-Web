@@ -1,97 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
-const demoProjects = [
-  { slug: "horta-inteligente", title: "Horta inteligente", summary: "Monitoramento experimental de umidade para cultivo escolar.", category: "Tecnologia e sustentabilidade", unit_name: "Unidade demonstrativa", authors: "Equipe fictícia A", description: "Projeto demonstrativo fictício para validar a experiência.", is_demo: true },
-  { slug: "mobilidade-acessivel", title: "Mobilidade acessível", summary: "Estudo de protótipo para orientação em espaços públicos.", category: "Design e impacto social", unit_name: "Unidade demonstrativa", authors: "Equipe fictícia B", description: "Estudo demonstrativo; não representa solução homologada.", is_demo: true },
-  { slug: "laboratorio-criativo", title: "Laboratório criativo", summary: "Experimentos de fabricação digital e prototipagem.", category: "Computação gráfica", unit_name: "Unidade demonstrativa", authors: "Equipe fictícia C", description: "Conteúdo fictício de demonstração.", is_demo: true },
-];
-const fallback = {
-  projects: demoProjects,
-  units: [{ slug: "unidade-demonstrativa", name: "Unidade demonstrativa", city: "São Paulo", description: "Cadastro fictício.", is_demo: true }],
-  events: [{ slug: "mostra-projetos-demo", title: "Mostra de projetos (demonstração)", summary: "Exemplo de evento, não é chamada real.", starts_at: "Data a definir", location: "Local demonstrativo", is_demo: true }],
-  opportunities: [{ slug: "desafio-inovacao-demo", title: "Desafio de inovação (demonstração)", summary: "Exemplo de oportunidade, não é chamada real.", organization: "Organização demonstrativa", deadline: "Prazo a definir", is_demo: true }],
-  courses: [{ slug: "desenvolvimento-sistemas-demo", name: "Desenvolvimento de Sistemas (demonstração)", area: "Tecnologia", modality: "Presencial", level: "Técnico", description: "Registro fictício para demonstração.", is_demo: true }],
-};
-
-async function loadCollection(name) {
-  try {
-    const response = await fetch(`${API}/api/v1/${name}`);
-    if (!response.ok) throw new Error("API indisponível");
-    return await response.json();
-  } catch {
-    return fallback[name] || [];
-  }
-}
-
-function Header() {
-  return <header className="topbar">
-    <a className="brand" href="/" aria-label="Portal CPS início"><span className="brand-mark">P</span><span>PORTAL<span className="brand-muted"> CPS</span></span></a>
-    <nav aria-label="Navegação principal">
-      <a href="/showcase">Projetos</a><a href="/descubra">Unidades</a><a href="/eventos">Eventos</a><a href="/oportunidades">Oportunidades</a><a href="/cursos">Cursos</a><a href="/conecta">Conecta</a><a href="/memorial">Memorial</a><a href="/admin">Painel</a>
-    </nav>
-    <span className="prototype-label">Protótipo acadêmico independente</span>
-  </header>;
-}
-
-function ProjectCard({ project }) {
-  return <article className="feature-card">
-    <span className="card-number">{project.category || "PROJETO"}</span>
-    <h3>{project.title}</h3><p>{project.summary}</p>
-    <p className="meta">{project.unit_name} · {project.authors}</p>
-    <a className="text-link" href={`/showcase/${project.slug}`}>Ver projeto <span aria-hidden="true">↗</span></a>
-  </article>;
-}
-
-function CollectionPage({ title, eyebrow, description, items, type }) {
-  const [query, setQuery] = useState("");
-  const filtered = items.filter((item) => `${item.title || item.name} ${item.summary || ""} ${item.city || ""} ${item.area || ""} ${item.modality || ""} ${item.description || ""}`.toLowerCase().includes(query.toLowerCase()));
-  return <section className="content-section">
-    <p className="eyebrow">{eyebrow}</p><h1 className="page-title">{title}</h1><p className="hero-copy">{description}</p>
-    <label className="search-label" htmlFor="collection-search">Buscar</label>
-    <input id="collection-search" className="search-input" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Digite para filtrar..." />
-    <div className="card-grid">{filtered.map((item) => type === "projects" ? <ProjectCard key={item.slug} project={item}/> : <article className="feature-card" key={item.slug}>
-      <span className="card-number">{item.city || item.starts_at || item.deadline || item.organization || "INFORMAÇÃO"}</span>
-      <h3>{item.title || item.name}</h3><p>{item.summary || item.description}</p>
-      <p className="meta">{item.location || item.city || item.organization || ""}</p>
-      {item.is_demo && <span className="demo-tag">Conteúdo demonstrativo</span>}
-    </article>)}</div>
-    {filtered.length === 0 && <p>Nenhum resultado encontrado.</p>}
-  </section>;
-}
-
-function ProjectDetail({ slug, projects }) {
-  const [project, setProject] = useState(() => projects.find((item) => item.slug === slug) || null);
-  useEffect(() => {
-    fetch(`${API}/api/v1/projects/${encodeURIComponent(slug)}`).then((r) => r.ok ? r.json() : null).then((data) => { if (data) setProject(data); }).catch(() => {});
-  }, [slug]);
-  if (!project) return <section className="content-section"><h1 className="page-title">Projeto não encontrado</h1><a className="text-link" href="/showcase">Voltar ao Showcase</a></section>;
-  return <article className="content-section detail">
-    <a className="text-link" href="/showcase">← Voltar ao Showcase</a>
-    <p className="eyebrow">{project.category}</p><h1 className="page-title">{project.title}</h1>
-    <p className="hero-copy">{project.summary}</p><div className="detail-panel"><p>{project.description}</p><dl><dt>Unidade</dt><dd>{project.unit_name}</dd><dt>Autoria</dt><dd>{project.authors}</dd></dl></div>
-    {project.is_demo && <p className="notice">Este conteúdo é fictício e serve apenas para demonstrar o funcionamento do protótipo.</p>}
-  </article>;
-}
-
-function Home({ projects }) {
-  return <>
-    <section className="hero">
-      <p className="eyebrow">CONHECIMENTO • CRIAÇÃO • CONEXÃO</p>
-      <h1>Ideias que saem da sala de aula e ganham o mundo.</h1>
-      <p className="hero-copy">Uma vitrine experimental para descobrir projetos, portfólios e iniciativas criadas no universo do ensino técnico.</p>
-      <a className="primary-link" href="/showcase">Explorar projetos <span aria-hidden="true">↗</span></a>
-    </section>
-    <section className="highlights"><div className="section-heading"><p className="eyebrow">UM ECOSSISTEMA DE POSSIBILIDADES</p><h2>Descubra o que está sendo criado</h2></div>
-      <div className="card-grid">{projects.slice(0, 3).map((project) => <ProjectCard key={project.slug} project={project}/>)}</div>
-      <div className="quick-links"><a href="/descubra">Descobrir unidades →</a><a href="/eventos">Ver eventos →</a><a href="/oportunidades">Explorar oportunidades →</a><a href="/cursos">Descobrir cursos →</a></div>
-    </section>
-  </>;
-}
-
-
-
-
+import { API_BASE_URL as API } from "./config/api";
+import { fallbackData } from "./data/fallbackData";
+import { loadCollection } from "./services/portalApi";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
+import HomePage from "./pages/HomePage";
+import CollectionPage from "./pages/CollectionPage";
+import ProjectDetailPage from "./pages/ProjectDetailPage";
 
 function PublicSubmissionForm({ kind }) {
   const [message, setMessage] = useState("");
@@ -380,24 +295,42 @@ function AdminPanel() {
 }
 
 export default function App() {
-  const [data, setData] = useState(fallback);
+  const [data, setData] = useState(fallbackData);
+
   useEffect(() => {
+    let active = true;
     Promise.all(["projects", "units", "events", "opportunities", "courses"].map(async (name) => [name, await loadCollection(name)]))
-      .then((entries) => setData(Object.fromEntries(entries)));
+      .then((entries) => {
+        if (active) setData(Object.fromEntries(entries));
+      });
+    return () => {
+      active = false;
+    };
   }, []);
+
   const path = window.location.pathname;
-  const slug = path.startsWith("/showcase/") ? decodeURIComponent(path.slice("/showcase/".length)) : "";
+  const slug = path.startsWith("/showcase/")
+    ? decodeURIComponent(path.slice("/showcase/".length))
+    : "";
+
   const page = useMemo(() => {
-    if (slug) return <ProjectDetail slug={slug} projects={data.projects}/>;
-    if (path === "/admin") return <AdminPanel/>;
-    if (path === "/showcase") return <CollectionPage title="Projetos em destaque" eyebrow="SHOWCASE" description="Conheça experiências e criações demonstrativas do ensino técnico." items={data.projects} type="projects"/>;
-    if (path === "/descubra") return <CollectionPage title="Descubra unidades" eyebrow="UNIDADES" description="Uma visão demonstrativa de unidades e seus contextos." items={data.units}/>;
-    if (path === "/eventos") return <CollectionPage title="Eventos" eyebrow="AGENDA" description="Exemplos de atividades e encontros para a comunidade." items={data.events}/>;
-    if (path === "/cursos") return <CollectionPage title="Cursos" eyebrow="FORMAÇÃO" description="Consulte cursos demonstrativos. Confirme sempre a oferta e as informações nos canais oficiais." items={data.courses}/>;
-    if (path === "/oportunidades") return <CollectionPage title="Oportunidades" eyebrow="CONEXÕES" description="Exemplos de chamadas e oportunidades. Confirme sempre a fonte oficial." items={data.opportunities}/>;
-    if (path === "/conecta") return <section className="content-section"><p className="eyebrow">COMUNIDADE</p><h1 className="page-title">Conecta</h1><p className="hero-copy">Um espaço para aproximar projetos, pessoas e iniciativas de colaboração.</p><div className="detail-panel"><h2>Como participar</h2><p>Envie uma proposta para análise editorial. Não inclua dados sensíveis ou informações de terceiros sem autorização.</p></div><PublicSubmissionForm kind="connect"/></section>;
-    if (path === "/memorial") return <section className="content-section"><p className="eyebrow">MEMÓRIA E TRAJETÓRIA</p><h1 className="page-title">Memorial</h1><p className="hero-copy">Um registro curado de contribuições, projetos e histórias que marcaram a comunidade.</p><div className="detail-panel"><h2>Critérios de publicação</h2><ul><li>Consentimento e autorização para uso de nomes, imagens e depoimentos.</li><li>Contexto verificável e créditos corretos.</li><li>Direito de correção, resposta e solicitação de retirada.</li><li>Valorização de contribuições, sem transformar pessoas em ranking.</li></ul><p>As propostas permanecem privadas até a análise e nunca são publicadas automaticamente.</p></div><PublicSubmissionForm kind="memorial"/></section>;
-    return <Home projects={data.projects}/>;
+    if (slug) return <ProjectDetailPage slug={slug} projects={data.projects} />;
+    if (path === "/admin") return <AdminPanel />;
+    if (path === "/showcase") return <CollectionPage title="Projetos em destaque" eyebrow="SHOWCASE" description="Conheça experiências e criações demonstrativas do ensino técnico." items={data.projects} type="projects" />;
+    if (path === "/descubra") return <CollectionPage title="Descubra unidades" eyebrow="UNIDADES" description="Uma visão demonstrativa de unidades e seus contextos." items={data.units} />;
+    if (path === "/eventos") return <CollectionPage title="Eventos" eyebrow="AGENDA" description="Exemplos de atividades e encontros para a comunidade." items={data.events} />;
+    if (path === "/cursos") return <CollectionPage title="Cursos" eyebrow="FORMAÇÃO" description="Consulte cursos demonstrativos. Confirme sempre a oferta e as informações nos canais oficiais." items={data.courses} />;
+    if (path === "/oportunidades") return <CollectionPage title="Oportunidades" eyebrow="CONEXÕES" description="Exemplos de chamadas e oportunidades. Confirme sempre a fonte oficial." items={data.opportunities} />;
+    if (path === "/conecta") return <section className="content-section"><p className="eyebrow">COMUNIDADE</p><h1 className="page-title">Conecta</h1><p className="hero-copy">Um espaço para aproximar projetos, pessoas e iniciativas de colaboração.</p><div className="detail-panel"><h2>Como participar</h2><p>Envie uma proposta para análise editorial. Não inclua dados sensíveis ou informações de terceiros sem autorização.</p></div><PublicSubmissionForm kind="connect" /></section>;
+    if (path === "/memorial") return <section className="content-section"><p className="eyebrow">MEMÓRIA E TRAJETÓRIA</p><h1 className="page-title">Memorial</h1><p className="hero-copy">Um registro curado de contribuições, projetos e histórias que marcaram a comunidade.</p><div className="detail-panel"><h2>Critérios de publicação</h2><ul><li>Consentimento e autorização para uso de nomes, imagens e depoimentos.</li><li>Contexto verificável e créditos corretos.</li><li>Direito de correção, resposta e solicitação de retirada.</li><li>Valorização de contribuições, sem transformar pessoas em ranking.</li></ul><p>As propostas permanecem privadas até a análise e nunca são publicadas automaticamente.</p></div><PublicSubmissionForm kind="memorial" /></section>;
+    return <HomePage projects={data.projects} />;
   }, [path, slug, data]);
-  return <main className="page-shell"><Header/>{page}<footer>Projeto acadêmico independente. Não é um serviço oficial do Centro Paula Souza. Dados demonstrativos; não representam chamadas ou eventos reais.</footer></main>;
+
+  return (
+    <main className="page-shell">
+      <SiteHeader />
+      {page}
+      <SiteFooter />
+    </main>
+  );
 }
