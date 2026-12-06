@@ -4,13 +4,13 @@ const courses = [
   ["01","Desenvolvimento de Sistemas","Ensino Médio com Habilitação Profissional de Técnico em Informática","Informática","https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"],
   ["02","Mecânica","Ensino Médio com Habilitação Profissional de Técnico em Mecânica","Indústria","https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900"],
   ["03","Eletrotécnica","Ensino Médio com Habilitação Profissional de Técnico em Eletrotécnica","Indústria","https://images.unsplash.com/photo-1473341304170-9718692c9a7e?w=900"],
-  ["04","Logística","Ensino Médio com Habilitação Profissional de Técnico em Logística","Gestão","https://images.unsplash.com/photo-158652개0f?auto=format&w=900"],
+  ["04","Logística","Ensino Médio com Habilitação Profissional de Técnico em Logística","Gestão","https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900"],
   ["05","Administração","Ensino Médio com Habilitação Profissional de Técnico em Administração","Gestão","https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"],
 ];
 const events = [
   ["24 MAI","Mostra de Robótica","Tecnologia e inovação em ação.","https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900"],
   ["31 MAI","Feira de Profissões","Explore possibilidades de futuro.","https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=900"],
-  ["07 JUN","Palestra: Carreiras Tech","Tendências e oportunidades no setor.","https://images.unsplash.com/photo-150 speaker?auto=format&w=900"],
+  ["07 JUN","Palestra: Carreiras Tech","Tendências e oportunidades no setor.","https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900"],
   ["14 JUN","Workshop de Programação","Mão na massa com projetos reais.","https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"],
   ["21 JUN","Sustentabilidade na Prática","Ideias que transformam o amanhã.","https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900"],
   ["28 JUN","Semana de Tecnologia","Palestras, oficinas e desafios.","https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"],
