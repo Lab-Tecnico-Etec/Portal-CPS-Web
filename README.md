@@ -18,6 +18,8 @@ Este projeto não representa produto oficial, parceria, integração ou aprovaç
 
 O frontend consome a API HTTP. Nunca conecta diretamente ao banco de dados. SQLite é o padrão local; PostgreSQL pode ser configurado por DATABASE_URL.
 
+A estrutura modular do frontend, suas responsabilidades e o fluxo de dados estão descritos em [docs/architecture/frontend-structure.md](docs/architecture/frontend-structure.md). A refatoração modular está em branch/PR próprio e depende da integração da cadeia de PRs do MVP.
+
 ## Requisitos
 
 - Git.
@@ -84,10 +86,8 @@ Para PostgreSQL, defina DATABASE_URL com driver psycopg, por exemplo: postgresql
 - Área Conecta com formulário de propostas e fila de moderação privada.
 - Área Memorial com formulário, consentimento explícito e retirada por token.
 - Painel editorial em /admin para gestão autenticada de projetos, unidades, cursos, eventos, oportunidades e submissões.
-- Área Memorial com regras de consentimento, curadoria, correção e retirada.
 - Página pública de cursos com filtros e paginação na API.
-- Formulários de Conecta e Memorial com consentimento obrigatório, moderação privada e solicitação de retirada por token.
-- API pública somente leitura para projetos, unidades, eventos e oportunidades.
+- API pública somente leitura para conteúdo publicado.
 - Dados fictícios para demonstração.
 
 ## Qualidade e CI
@@ -98,7 +98,7 @@ GitHub Actions executa:
 - Migração Alembic em banco SQLite de CI.
 - Testes Pytest do backend.
 
-PR #5 passou na execução de CI consultada, mas ainda precisa de revisão e merge. Instalação nos computadores dos integrantes e testes manuais de navegação permanecem necessários.
+A CI aprovada anteriormente cobre o commit validado naquela execução. Cada PR posterior deve ter sua própria validação. Instalação nos computadores dos integrantes e testes manuais de navegação permanecem necessários.
 
 ## Proteção da branch principal
 
@@ -122,18 +122,17 @@ As branches individuais são pontos de partida, não substituem branches curtas 
 
 ## O que ainda não está pronto
 
-- Painel editorial e autenticação de equipe.
-- RBAC, moderação, auditoria e histórico editorial.
-- Submissão de projetos, eventos e oportunidades.
-- Cadastro real de unidades/cursos e filtros avançados.
-- Memorial com fluxo de autorização e gestão de consentimento.
 - Testes automatizados de frontend e Playwright.
 - Acessibilidade auditada, SEO, monitoramento, backup e implantação de produção.
+- Revisão de segurança e privacidade para ambiente real.
+- Homologação com PostgreSQL e validação nos computadores dos integrantes.
 - Aprovação institucional e autorizações para conteúdo real.
+- Revisão técnica e integração dos PRs ainda abertos.
 
 ## Documentação
 
 - [Blueprint e arquitetura](https://github.com/Lab-Tecnico-Etec/lab-central/tree/main/projetos/portal-cps)
+- [Arquitetura modular do frontend](docs/architecture/frontend-structure.md)
 - [Governança da equipe](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/projetos/portal-cps/governanca/equipe-e-permissoes.md)
 - [Fluxo operacional](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/projetos/portal-cps/governanca/fluxo-operacional.md)
 - [Manual da equipe](https://github.com/Lab-Tecnico-Etec/lab-central/blob/main/projetos/portal-cps/governanca/manual-da-equipe.md)
