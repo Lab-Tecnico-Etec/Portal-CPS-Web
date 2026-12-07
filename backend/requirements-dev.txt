@@ -1,0 +1,4 @@
+# Dependências de desenvolvimento e testes. Instalar após requirements.txt.
+-r requirements.txt
+pytest>=8.0,<9.0
+httpx>=0.27,<1.0

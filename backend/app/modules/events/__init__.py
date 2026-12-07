@@ -1,0 +1,1 @@
+"""Domínio de eventos: adicionar router, schemas, service e repository."""
