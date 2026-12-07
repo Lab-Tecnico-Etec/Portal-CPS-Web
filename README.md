@@ -65,3 +65,8 @@ A branch `main` é a referência estável. A branch `desenvolvimento` será usad
 - Usar dados fictícios ou autorizados e respeitar licenças e créditos.
 - Não publicar conteúdo real de estudantes sem consentimento e validação.
 - Documentar limitações e decisões relevantes.
+
+
+## Documentação do projeto
+
+A documentação consolidada está em [docs/README.md](docs/README.md). Comece pelo [Documento Mestre](docs/product/MASTER-PLAN.md) e pelo [Roadmap](docs/product/ROADMAP.md). As definições ainda são propostas para revisão da equipe.
