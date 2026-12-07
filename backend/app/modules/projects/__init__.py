@@ -1,0 +1,1 @@
+"""Domínio Showcase: prever submissão, revisão e moderação de projetos."""
