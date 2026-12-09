@@ -1,0 +1,30 @@
+name: Propor melhoria para o Portal CPS
+description: Sugira uma melhoria compatível com o escopo aprovado do MVP.
+title: "[FEATURE] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [Experiência pública, Showcase, Página de projeto, Acessibilidade, Responsividade, Conteúdo editorial, Outra]
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Necessidade e público beneficiado
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta e critérios de aceite
+    validations:
+      required: true
+  - type: checkboxes
+    id: safeguards
+    attributes:
+      label: Cuidados
+      options:
+        - label: Não depende de integração institucional ou uso de dados reais sem autorização.
+        - label: Considera acessibilidade, privacidade, autoria e direitos de imagem.
