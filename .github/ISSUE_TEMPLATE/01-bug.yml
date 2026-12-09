@@ -1,0 +1,30 @@
+name: Reportar problema no Portal CPS
+description: Relate falhas de interface, conteúdo, acessibilidade ou funcionamento.
+title: "[BUG] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afetada
+      options: [Home, Showcase, Detalhe de projeto, Responsividade, Acessibilidade, Conteúdo, Build/Deploy, Outra]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema e passos para reproduzir
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidências e ambiente
+      description: Inclua navegador, dispositivo e capturas sem dados pessoais.
+    validations:
+      required: false
