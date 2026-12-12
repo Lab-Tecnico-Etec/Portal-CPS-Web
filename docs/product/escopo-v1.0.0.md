@@ -66,6 +66,7 @@ Esses conceitos podem ser preparados na arquitetura e evoluir em versões poster
 - [x] CI executando build do frontend e testes do backend.
 - [x] Build frontend, cinco testes backend e migração inicial aprovados na execução GitHub Actions #148.
 - [x] Modelos SQLAlchemy iniciais para Cursos, Unidades e Eventos e relações entre unidades e ofertas.
+- [x] Endpoints públicos paginados de leitura para Cursos, Unidades e Eventos, com filtros e ocultação de conteúdo não publicado.
 - [ ] Capturas da implementação comparadas com o Canva.
 - [ ] Aprovação visual de Design.
 - [ ] Decisão editorial sobre Portal da rede versus foco Etec Itaquera.
