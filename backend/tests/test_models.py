@@ -18,12 +18,8 @@ def test_initial_content_models_create_expected_tables():
 
 
 def test_course_and_event_relations_reference_units():
-    course_unit_columns = {
-        column["name"] for column in inspect(Base.metadata.tables["course_units"]).columns
-    }
-    event_unit_columns = {
-        column["name"] for column in inspect(Base.metadata.tables["event_units"]).columns
-    }
+    course_unit_columns = set(Base.metadata.tables["course_units"].columns.keys())
+    event_unit_columns = set(Base.metadata.tables["event_units"].columns.keys())
 
     assert course_unit_columns == {"course_id", "unit_id"}
     assert event_unit_columns == {"event_id", "unit_id"}
