@@ -101,3 +101,25 @@ As referências abaixo foram indicadas para elevar a qualidade de interação de
 - Nenhum fluxo de autenticação pode ser apresentado como real enquanto não houver backend de autenticação integrado; demonstrações devem ser identificadas como protótipo.
 
 Estas referências complementam, mas não substituem, os critérios de aceite visual definidos neste documento.
+
+
+## Leitura específica da tela Conta / Login (Canva, página 2)
+
+A tela de conta deve seguir os elementos efetivamente presentes nos protótipos, sem importar a estrutura dos exemplos externos.
+
+### Desktop
+Textos/controles identificados: “Entre na sua conta”, “Digite seu usuário”, “Senha”, “Digite sua senha”, “Ainda não tem uma conta?”, “Cadastre-se”, “Informe seus dados para continuar.” e botão “LOGAR”.
+
+### Mobile
+Além da estrutura de acesso, a página apresenta navegação inferior Home, Cursos, Eventos e Conta; campos Usuário e Senha; ação “Mostrar”; “Esqueceu a senha?”; botão “LOGAR”; chamada “Ainda não tem uma conta? Cadastre-se”; identificação “Centro Paula Souza · Etec Itaquera”.
+
+### Regras de comportamento a detalhar na implementação
+- Campo Usuário: foco visível, indicação de obrigatório e mensagem contextual quando estiver vazio ou inválido.
+- Campo Senha: manter o controle “Mostrar” no padrão visual do protótipo mobile; no desktop, só acrescentar controle equivalente se isso não deslocar nem alterar a composição aprovada e após validação de Design.
+- “Esqueceu a senha?”: encaminhar para um fluxo de recuperação quando este existir; enquanto não houver serviço real, não simular envio de e-mail como se fosse funcional.
+- “Cadastre-se”: abrir fluxo de cadastro apenas quando houver regra de elegibilidade e serviço definidos; caso contrário, apresentar informação honesta sobre disponibilidade.
+- “LOGAR”: indicar carregamento, impedir duplo envio e exibir erro de autenticação sem apagar o que o usuário digitou indevidamente.
+- Mensagens de erro e sucesso devem ser associadas aos campos/ações e acessíveis por teclado e leitor de tela.
+- Não inserir passkey, “remember me”, login corporativo, OAuth, esferas animadas, painel de boas-vindas ou etapas que não existam no escopo aprovado do CPS.
+
+O protótipo Canva continua sendo a referência para dimensões, posição, espaçamento, cores, tipografia, hierarquia e navegação. A melhoria externa se limita aos estados e à resposta dos controles.
