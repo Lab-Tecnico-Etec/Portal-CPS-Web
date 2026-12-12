@@ -2,7 +2,7 @@
 
 from sqlalchemy.orm import Session
 
-from app.modules.units.repository import list_public_units
+from app.modules.units.repository import get_public_unit_by_slug, list_public_units
 
 
 def get_units(
@@ -24,3 +24,7 @@ def get_units(
         page=page,
         page_size=page_size,
     )
+
+
+def get_unit(db: Session, slug: str):
+    return get_public_unit_by_slug(db, slug)
