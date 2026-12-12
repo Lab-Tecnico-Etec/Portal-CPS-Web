@@ -64,7 +64,7 @@ Esses conceitos podem ser preparados na arquitetura e evoluir em versões poster
 - [x] Documentação de fidelidade visual e inventário de experiência.
 - [x] Modelo editorial e contrato de API documentados.
 - [x] CI executando build do frontend e testes do backend.
-- [x] Build frontend e testes backend aprovados na execução GitHub Actions #118.
+- [x] Build frontend e testes backend aprovados na execução GitHub Actions #120.
 - [ ] Capturas da implementação comparadas com o Canva.
 - [ ] Aprovação visual de Design.
 - [ ] Decisão editorial sobre Portal da rede versus foco Etec Itaquera.
