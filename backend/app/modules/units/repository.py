@@ -41,3 +41,12 @@ def list_public_units(
         .all()
     )
     return items, total
+
+
+def get_public_unit_by_slug(db: Session, slug: str):
+    return db.query(Unit).filter(
+        Unit.slug == slug,
+        Unit.status == "published",
+        Unit.published_at.is_not(None),
+        Unit.source_name.is_not(None),
+    ).first()
