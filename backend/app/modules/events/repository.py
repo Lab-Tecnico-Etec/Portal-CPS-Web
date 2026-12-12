@@ -46,3 +46,12 @@ def list_public_events(
         .all()
     )
     return items, total
+
+
+def get_public_event_by_slug(db: Session, slug: str):
+    return db.query(Event).filter(
+        Event.slug == slug,
+        Event.status == "published",
+        Event.published_at.is_not(None),
+        Event.source_name.is_not(None),
+    ).first()
