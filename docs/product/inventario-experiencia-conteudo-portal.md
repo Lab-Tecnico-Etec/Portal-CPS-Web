@@ -205,3 +205,10 @@ Os protótipos têm cinco telas cada. Esta conferência registra o conteúdo tex
 3. Criar rotas/telas faltantes de acordo com os protótipos e a navegação própria de cada viewport.
 4. Definir os destinos reais de Vestibulinho, Inscrever-se, Área do Candidato e demais atalhos antes de ativá-los.
 5. Só então substituir CSS provisório e ajustar componentes, sem criar uma nova identidade visual.
+
+
+## 10. Contrato editorial para a base de conteúdo
+
+Foi criado `docs/architecture/modelo-de-conteudo-portal.md` para estabelecer os campos e regras comuns e os modelos específicos de Cursos, Unidades, Eventos, Notícias, Serviços, Showcase, Conecta CPS, Memorial e Destaques da Rede. O documento também define estados editoriais, revisão de fontes, validade de eventos/oportunidades, direitos de mídia e requisitos para atualização de conteúdo sem deploy do frontend.
+
+Este contrato é uma especificação de produto/arquitetura, não uma implementação de banco, CMS ou API. A próxima implementação deve começar pelas entidades do núcleo informativo (Cursos, Unidades e Eventos), com dados demonstrativos identificados e sem publicação de informações institucionais não verificadas.
