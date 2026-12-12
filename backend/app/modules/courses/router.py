@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.pagination import paginated_response
-from app.modules.courses.service import get_courses
+from app.modules.courses.service import get_course, get_courses
 from app.schemas.common import PaginatedResponse
 from app.schemas.content import CourseRead
 
@@ -29,3 +29,11 @@ def list_courses(
         page_size=page_size,
     )
     return paginated_response(items, total, page, page_size)
+
+
+@router.get("/{slug}", response_model=CourseRead)
+def get_course_detail(slug: str, db: Session = Depends(get_db)):
+    course = get_course(db, slug)
+    if course is None:
+        raise HTTPException(status_code=404, detail="Curso não encontrado.")
+    return course
