@@ -4,7 +4,7 @@ from datetime import datetime
 
 from sqlalchemy.orm import Session
 
-from app.modules.events.repository import list_public_events
+from app.modules.events.repository import get_public_event_by_slug, list_public_events
 
 
 def get_events(
@@ -28,3 +28,7 @@ def get_events(
         page=page,
         page_size=page_size,
     )
+
+
+def get_event(db: Session, slug: str):
+    return get_public_event_by_slug(db, slug)
