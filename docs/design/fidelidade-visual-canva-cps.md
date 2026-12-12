@@ -60,3 +60,44 @@ Os textos identificados nos protótipos incluem, entre outros, “Seu futuro té
 A primeira versão técnica da PR #20 contém escolhas visuais provisórias (incluindo paleta verde/laranja, fontes Manrope/DM Mono, marca textual e formas geométricas). Essas escolhas não constituem aprovação de identidade visual e devem ser substituídas pela reprodução fiel das referências antes da aprovação visual ou integração da interface.
 
 A PR deve permanecer aberta e em revisão até que a comparação visual seja concluída.
+
+
+## Referências complementares de interação (sem redesign)
+
+As referências abaixo foram indicadas para elevar a qualidade de interação de componentes específicos. Elas não substituem os protótipos Canva nem autorizam alterar a identidade, as cores ou a composição do Portal CPS.
+
+- Orbis (Code and Chill): https://codeandchill.store/components/orbis
+- Login Page 9 / Monolith (Code & Craft): https://github.com/code-and-craft-dev/Login-Page-9
+
+### Princípios que podem ser aproveitados
+
+- Transições suaves e compreensíveis entre estados de login, cadastro e recuperação de acesso, quando esses fluxos forem implementados.
+- Feedback de validação junto ao campo correspondente, com mensagens claras e sem depender apenas de cor ou animação.
+- Alternância de visibilidade da senha e estados de foco/erro/sucesso bem comunicados.
+- Estados de carregamento nos botões, evitando submissões repetidas e deixando claro que uma ação está em andamento.
+- Labels que permaneçam legíveis durante preenchimento, autofill e navegação por teclado.
+- Adaptação mobile que preserve a hierarquia e a estrutura estabelecidas no Canva.
+- Animações discretas, funcionais e não obrigatórias, respeitando `prefers-reduced-motion`.
+
+### Limites obrigatórios
+
+- Não importar a paleta azul do Orbis, o painel escuro/obsidiana do Monolith, esferas, efeitos 3D, composição de três colunas ou qualquer outro elemento visual dessas referências como identidade do CPS.
+- Não alterar cores, tipografia, logotipo, imagens, proporções, ordem de conteúdo, navegação ou layout dos protótipos Canva.
+- Não transformar a tela de login do CPS em uma cópia dessas páginas. A estrutura visual deve continuar sendo a do protótipo Canva; as referências externas servem somente para estudar comportamento e acabamento dos controles.
+- Não adicionar animações decorativas que prejudiquem desempenho, acessibilidade ou leitura.
+
+### Aplicação prevista no Portal CPS
+
+1. **Conta / login:** aprimorar feedback de campos, visibilidade de senha, validação, carregamento e transições apenas dentro da estrutura visual existente no Canva.
+2. **Formulários futuros:** reutilizar o mesmo padrão de mensagens de validação, foco, sucesso e erro.
+3. **Mobile:** preservar a composição mobile do Canva e adaptar apenas o comportamento dos controles, sem reorganizar a página por inspiração externa.
+
+### Critérios de aceite
+
+- A captura da tela antes/depois deve manter a mesma identidade e composição do Canva.
+- A melhoria deve ser perceptível na usabilidade, acessibilidade ou clareza do estado, não em uma mudança de estilo.
+- Campos devem funcionar com teclado e leitores de tela, apresentar mensagens associadas e não depender exclusivamente de movimento.
+- Movimento reduzido deve ser respeitado.
+- Nenhum fluxo de autenticação pode ser apresentado como real enquanto não houver backend de autenticação integrado; demonstrações devem ser identificadas como protótipo.
+
+Estas referências complementam, mas não substituem, os critérios de aceite visual definidos neste documento.
