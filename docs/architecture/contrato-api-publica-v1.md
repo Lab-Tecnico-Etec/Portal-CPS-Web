@@ -118,3 +118,17 @@ Não diferenciar publicamente um rascunho de um registro inexistente.
 - [ ] Cache é invalidado quando o conteúdo muda.
 - [ ] Testes cobrem filtros, paginação, expiração e erros.
 - [ ] Nenhum endpoint proposto é anunciado como implementado antes de estar disponível.
+
+
+## 9. Estado da implementação (12/12/2026)
+
+Já estão implementados:
+- `GET /api/v1/courses`: busca textual, área, unidade, paginação e ordenação por título.
+- `GET /api/v1/units`: busca, tipo, cidade, região e paginação.
+- `GET /api/v1/events`: busca, intervalo de datas, unidade, região e paginação.
+- Schemas Pydantic de leitura com serialização camelCase.
+- Repositórios e serviços separados dos routers.
+- Filtro obrigatório de publicação, data de publicação e fonte; rascunhos e registros sem origem não aparecem nas rotas públicas.
+- Testes com SQLite em memória cobrindo filtros, paginação, datas e conteúdo não publicado.
+
+Os endpoints dependem de `DATABASE_URL`. Sem banco configurado, a dependência responde 503 de forma explícita. A CI usa SQLite para testes e validação da migração; a integração com PostgreSQL real ainda precisa ser executada.
