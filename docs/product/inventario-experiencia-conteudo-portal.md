@@ -170,3 +170,38 @@ Uma página não será considerada pronta apenas porque existe uma rota ou um la
 ## 7. Fora do escopo desta auditoria
 
 Este documento avalia experiência, conteúdo e estrutura visível do site. Não certifica implementação de backend, autenticação, banco de dados, integrações oficiais, segurança, disponibilidade ou deploy. Esses itens exigem verificações técnicas separadas.
+
+
+## 8. Conferência direta dos protótipos Canva — conteúdo por tela
+
+Os protótipos têm cinco telas cada. Esta conferência registra o conteúdo textual extraído em 12/12/2026; ela não substitui comparação visual por captura lado a lado.
+
+### Desktop — protótipo “Alta fidelidade”
+1. **Home:** navegação Home, Vestibulinho, Eventos, Serviços, Contato e Cursos; chamadas para inscrições abertas; calendário do Vestibulinho; manual do candidato; provas e gabaritos; perguntas frequentes; fale conosco; sobre a ETEC Itaquera; acesso rápido; unidades e cursos.
+2. **Conta:** “Entre na sua conta”, “Digite seu usuário”, “Senha”, “Digite sua senha”, “Ainda não tem uma conta?”, “Cadastre-se”, “Informe seus dados para continuar.” e “LOGAR”.
+3. **Cursos:** busca por nome/área, filtro “Todos os cursos”, cinco cursos/categorias demonstrados (Desenvolvimento de Sistemas, Administração, Eletrotécnica, Logística e Mecânica) e descrições de habilitações técnicas.
+4. **Eventos:** próximos eventos, cartões com data, título, resumo e “Saiba mais”; exemplos textuais incluem Mostra de Robótica, Feira de Profissões, Palestra: Carreiras Tech, Workshop de Programação, Encontro com Egressos, Semana de Tecnologia, Sustentabilidade na Prática e Maratona de Inovação.
+5. **Acesso rápido:** o texto extraído identifica calendário, Vestibulinho, inscrições abertas, manual do candidato, provas e gabaritos, perguntas frequentes, contato e unidades/cursos. Confirmar posição e ordem visual diretamente na arte.
+
+### Mobile — protótipo “Alta-fidelidade-mobile”
+1. **Home:** marca CPS; navegação inferior Home, Cursos, Eventos e Conta; chamada “Seu futuro técnico começa na Etec Itaquera”; cursos técnicos gratuitos; ações Inscrever-se e Ver cursos; cards de cursos e próximo evento.
+2. **Conta:** navegação inferior; “Entre na sua conta”; usuário e senha; controle “Mostrar”; “Esqueceu a senha?”; “LOGAR”; cadastro; identificação “Centro Paula Souza · Etec Itaquera”.
+3. **Acesso rápido:** inscrições abertas, “Garanta sua vaga”, iniciar inscrição, área do candidato, dúvidas frequentes, 2ª via do boleto, programação/calendário, provas e gabaritos, unidades/cursos e manual do candidato.
+4. **Cursos:** busca por curso ou unidade, botão Buscar, filtro Todos/Administração/Eletrotécnica e lista numerada de cursos.
+5. **Eventos:** próximos eventos, data, título, resumo, “Saiba mais” e “Ver todos os eventos”.
+
+### Decisões e pendências de produto reveladas pela conferência
+
+- Os protótipos desktop e mobile não apresentam a mesma arquitetura de navegação: desktop mostra Vestibulinho/Serviços/Contato, enquanto mobile mostra navegação inferior Home/Cursos/Eventos/Conta. Não uniformizar por conveniência técnica; reproduzir cada versão conforme o Canva e validar com Design.
+- Há conteúdo explicitamente orientado à Etec Itaquera (“Seu futuro técnico começa na Etec Itaquera”, “Sobre a ETEC Itaquera” e “Centro Paula Souza · Etec Itaquera”), enquanto a proposta estratégica do Portal CPS pretende dar visibilidade à rede inteira. É necessário decidir editorialmente se a Home é uma vitrine da rede com destaque local para Itaquera, ou uma página institucional de uma unidade. Não apagar nem generalizar essas chamadas sem decisão da liderança.
+- Cursos e eventos apresentados nos protótipos são exemplos de conteúdo e datas; validar vigência, disponibilidade, nomes oficiais e fontes antes de publicar.
+- “Inscrições abertas”, “Inscrever-se”, “Área do Candidato”, “2ª Via do Boleto” e “Manual do Candidato” devem apontar para canais oficiais válidos quando autorizados. Não deixar links fictícios nem reproduzir ações como se fossem funcionais.
+- A extração textual não revela com precisão cores, tipografia, margens, proporções de cards, imagens, ícones ou posicionamento. Esses atributos devem ser comparados visualmente com o Canva; não inferir valores a partir do texto.
+
+## 9. Próxima sequência de execução baseada no Canva
+
+1. Fechar com a liderança de produto/design a decisão de posicionamento “rede CPS” versus “ETEC Itaquera” na Home, preservando o conteúdo existente até a decisão.
+2. Validar cada tela desktop/mobile por captura visual, começando pela Home e Conta.
+3. Criar rotas/telas faltantes de acordo com os protótipos e a navegação própria de cada viewport.
+4. Definir os destinos reais de Vestibulinho, Inscrever-se, Área do Candidato e demais atalhos antes de ativá-los.
+5. Só então substituir CSS provisório e ajustar componentes, sem criar uma nova identidade visual.
