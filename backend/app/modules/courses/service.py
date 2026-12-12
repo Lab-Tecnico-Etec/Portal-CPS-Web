@@ -2,7 +2,7 @@
 
 from sqlalchemy.orm import Session
 
-from app.modules.courses.repository import list_public_courses
+from app.modules.courses.repository import get_public_course_by_slug, list_public_courses
 
 
 def get_courses(
@@ -22,3 +22,7 @@ def get_courses(
         page=page,
         page_size=page_size,
     )
+
+
+def get_course(db: Session, slug: str):
+    return get_public_course_by_slug(db, slug)
