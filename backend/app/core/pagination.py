@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from math import ceil
 from typing import Any
 
-from app.schemas.common import ApiMeta, PaginatedResponse, PaginationMeta
+from app.schemas.common import ApiMeta, PaginationMeta
 
 
 def paginated_response(
@@ -14,13 +14,17 @@ def paginated_response(
     page_size: int,
 ) -> dict[str, Any]:
     total_pages = ceil(total_items / page_size) if total_items else 0
-    return PaginatedResponse(
-        items=items,
-        pagination=PaginationMeta(
-            page=page,
-            pageSize=page_size,
-            totalItems=total_items,
-            totalPages=total_pages,
-        ),
-        meta=ApiMeta(generatedAt=datetime.now(timezone.utc).isoformat()),
-    ).model_dump(by_alias=True, mode="json")
+    pagination = PaginationMeta(
+        page=page,
+        pageSize=page_size,
+        totalItems=total_items,
+        totalPages=total_pages,
+    )
+    meta = ApiMeta(generatedAt=datetime.now(timezone.utc).isoformat())
+
+    # Deixar a conversão dos itens ORM para o response_model tipado do FastAPI.
+    return {
+        "items": items,
+        "pagination": pagination.model_dump(by_alias=True),
+        "meta": meta.model_dump(by_alias=True),
+    }
