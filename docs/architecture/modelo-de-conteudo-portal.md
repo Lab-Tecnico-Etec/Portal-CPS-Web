@@ -199,3 +199,12 @@ O exemplo é apenas um contrato ilustrativo; datas e totais devem ser produzidos
 ## 8. Fora do escopo deste documento
 
 Este modelo não implementa banco, CMS, autenticação, painel, integrações oficiais ou rotinas automáticas. Também não concede autorização para coletar ou republicar conteúdo institucional. Esses itens exigem desenho técnico, revisão de segurança e autorização dos responsáveis.
+
+
+## 9. Implementação técnica inicial
+
+A branch já contém modelos SQLAlchemy para `Course`, `Unit` e `Event`, relações N:N entre cursos/unidades e eventos/unidades, campos editoriais comuns, configuração opcional de sessão via `DATABASE_URL` e a migração Alembic `0001_initial_content`.
+
+A CI valida a criação do schema em SQLite em memória, sem exigir um servidor PostgreSQL no pipeline. A execução #148 aprovou build, cinco testes backend e aplicação da migração. Isso valida a estrutura/migração inicial; **não** significa que PostgreSQL esteja provisionado, que os endpoints de conteúdo estejam implementados ou que haja conteúdo persistido/publicado.
+
+Próximas etapas técnicas: validar a migração em PostgreSQL real, implementar repositórios/serviços e endpoints de leitura, adicionar testes de publicação e filtros, e só então integrar a interface.
