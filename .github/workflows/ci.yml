@@ -52,4 +52,6 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
       - name: Run tests
+        env:
+          PYTHONPATH: .
         run: pytest -q
