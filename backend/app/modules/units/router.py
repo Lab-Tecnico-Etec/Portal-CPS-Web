@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.pagination import paginated_response
-from app.modules.units.service import get_units
+from app.modules.units.service import get_unit, get_units
 from app.schemas.common import PaginatedResponse
 from app.schemas.content import UnitRead
 
@@ -31,3 +31,11 @@ def list_units(
         page_size=page_size,
     )
     return paginated_response(items, total, page, page_size)
+
+
+@router.get("/{slug}", response_model=UnitRead)
+def get_unit_detail(slug: str, db: Session = Depends(get_db)):
+    unit = get_unit(db, slug)
+    if unit is None:
+        raise HTTPException(status_code=404, detail="Unidade não encontrada.")
+    return unit
