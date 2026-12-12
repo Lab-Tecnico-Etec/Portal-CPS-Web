@@ -124,11 +124,11 @@ Não diferenciar publicamente um rascunho de um registro inexistente.
 
 Já estão implementados:
 - `GET /api/v1/courses`: busca textual, área, unidade, paginação e ordenação por título.
-- `GET /api/v1/units`: busca, tipo, cidade, região e paginação.
-- `GET /api/v1/events`: busca, intervalo de datas, unidade, região e paginação.
+- `GET /api/v1/units` e `GET /api/v1/units/{slug}`: busca, tipo, cidade, região, paginação e detalhe.
+- `GET /api/v1/events` e `GET /api/v1/events/{slug}`: busca, intervalo de datas, unidade, região, paginação e detalhe.
 - Schemas Pydantic de leitura com serialização camelCase.
 - Repositórios e serviços separados dos routers.
 - Filtro obrigatório de publicação, data de publicação e fonte; rascunhos e registros sem origem não aparecem nas rotas públicas.
-- Testes com SQLite em memória cobrindo filtros, paginação, datas e conteúdo não publicado.
+- Testes com SQLite em memória cobrindo filtros, paginação, datas, detalhes públicos, 404 para rascunhos e conteúdo não publicado.
 
 Os endpoints dependem de `DATABASE_URL`. Sem banco configurado, a dependência responde 503 de forma explícita. A CI usa SQLite para testes e validação da migração; a integração com PostgreSQL real ainda precisa ser executada.
