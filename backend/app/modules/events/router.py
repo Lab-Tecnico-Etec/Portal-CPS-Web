@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.pagination import paginated_response
-from app.modules.events.service import get_events
+from app.modules.events.service import get_event, get_events
 from app.schemas.common import PaginatedResponse
 from app.schemas.content import EventRead
 
@@ -41,3 +41,11 @@ def list_events(
         page_size=page_size,
     )
     return paginated_response(items, total, page, page_size)
+
+
+@router.get("/{slug}", response_model=EventRead)
+def get_event_detail(slug: str, db: Session = Depends(get_db)):
+    event = get_event(db, slug)
+    if event is None:
+        raise HTTPException(status_code=404, detail="Evento não encontrado.")
+    return event
