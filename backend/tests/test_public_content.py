@@ -152,3 +152,76 @@ def test_events_endpoint_rejects_inverted_date_range(client):
     )
 
     assert response.status_code == 422
+
+
+def test_public_detail_endpoints_return_published_content(client, db_session):
+    unit = make_unit()
+    course = Course(
+        slug="administracao",
+        title="Administração",
+        area="Gestão",
+        summary="Planejamento e gestão.",
+        status="published",
+        source_name="Fonte institucional verificada",
+        published_at=NOW,
+        enrollment_status="unknown",
+        units=[unit],
+    )
+    event = Event(
+        slug="feira-de-profissoes",
+        title="Feira de Profissões",
+        summary="Apresentação de cursos.",
+        starts_at=datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc),
+        timezone="UTC",
+        event_status="scheduled",
+        status="published",
+        source_name="Fonte institucional verificada",
+        published_at=NOW,
+        units=[unit],
+    )
+    db_session.add_all([course, event])
+    db_session.commit()
+
+    course_response = client.get("/api/v1/courses/administracao")
+    unit_response = client.get("/api/v1/units/etec-itaquera")
+    event_response = client.get("/api/v1/events/feira-de-profissoes")
+
+    assert course_response.status_code == 200
+    assert course_response.json()["slug"] == "administracao"
+    assert unit_response.status_code == 200
+    assert unit_response.json()["slug"] == "etec-itaquera"
+    assert event_response.status_code == 200
+    assert event_response.json()["slug"] == "feira-de-profissoes"
+
+
+def test_public_detail_endpoints_hide_drafts(client, db_session):
+    unit = make_unit(
+        slug="unidade-rascunho",
+        official_name="Unidade em revisão",
+        status="draft",
+        source_name=None,
+        published_at=None,
+    )
+    course = Course(
+        slug="curso-rascunho",
+        title="Curso em revisão",
+        area="Tecnologia",
+        summary="Ainda não publicado.",
+        status="draft",
+        enrollment_status="unknown",
+    )
+    event = Event(
+        slug="evento-rascunho",
+        title="Evento em revisão",
+        summary="Ainda não publicado.",
+        starts_at=datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc),
+        timezone="UTC",
+        event_status="scheduled",
+        status="draft",
+    )
+    db_session.add_all([unit, course, event])
+    db_session.commit()
+
+    assert client.get("/api/v1/courses/curso-rascunho").status_code == 404
+    assert client.get("/api/v1/units/unidade-rascunho").status_code == 404
+    assert client.get("/api/v1/events/evento-rascunho").status_code == 404
