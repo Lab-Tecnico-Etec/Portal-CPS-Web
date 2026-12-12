@@ -38,3 +38,12 @@ def list_public_courses(
         .all()
     )
     return items, total
+
+
+def get_public_course_by_slug(db: Session, slug: str):
+    return db.query(Course).filter(
+        Course.slug == slug,
+        Course.status == "published",
+        Course.published_at.is_not(None),
+        Course.source_name.is_not(None),
+    ).first()
