@@ -32,7 +32,7 @@ def list_public_events(
     if to_date:
         query = query.filter(Event.starts_at <= to_date)
     if unit_id or region:
-        query = query.join(Event.units)
+        query = query.join(Event.units).distinct()
         if unit_id:
             query = query.filter(Unit.id == unit_id)
         if region:
