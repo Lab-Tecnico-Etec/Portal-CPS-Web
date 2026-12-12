@@ -3,9 +3,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import ConfigDict, model_validator
-
-from app.schemas.common import BaseModel
+from pydantic import BaseModel, ConfigDict, model_validator
 
 
 class PublicContentRead(BaseModel):
