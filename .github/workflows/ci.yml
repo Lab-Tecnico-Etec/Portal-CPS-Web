@@ -55,3 +55,8 @@ jobs:
         env:
           PYTHONPATH: .
         run: pytest -q
+      - name: Validate migrations
+        env:
+          DATABASE_URL: sqlite+pysqlite:///:memory:
+          PYTHONPATH: .
+        run: alembic upgrade head
