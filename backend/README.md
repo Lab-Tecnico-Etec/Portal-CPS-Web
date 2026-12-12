@@ -68,7 +68,7 @@ pytest -q
 
 ## Estado real da implementação
 
-- FastAPI, health check e endpoints públicos de leitura para Cursos, Unidades e Eventos estão implementados.
+- FastAPI, health check e endpoints públicos de listagem e detalhe para Cursos, Unidades e Eventos estão implementados.
 - Modelos SQLAlchemy iniciais de Cursos, Unidades e Eventos estão criados.
 - Migração Alembic inicial está criada e validada na CI com SQLite em memória.
 - Schemas Pydantic públicos de leitura (camelCase) e paginação estão criados.
