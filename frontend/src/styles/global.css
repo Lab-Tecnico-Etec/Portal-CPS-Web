@@ -212,7 +212,7 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
  .account-submit{height:39px;border-radius:24px;font:700 10px Arimo,sans-serif;margin-top:3px}
  .account-footnote{font:10px Arimo,sans-serif;margin:22px 0 0;color:#596579}
  .account-footnote button{color:#a11d2b;font:700 10px Arimo}
- .account-brandline{display:block;border:0;padding:0;margin:100px 0 0;font:9px Arimo;color:#8b929c}
+ .account-brandline{display:block;border:0;padding:0;margin:24px 0 0;font:9px Arimo;color:#8b929c}
 }
 @media(max-width:380px){
  .cps-home{padding-inline:4%}
