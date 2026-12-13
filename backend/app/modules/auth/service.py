@@ -16,6 +16,7 @@ def _secret() -> str:
     return settings.jwt_secret_key
 
 def create_user(db: Session, *, name: str, email: str, password: str) -> User:
+    _secret()
     if db.scalar(select(User).where(User.email == email)):
         raise HTTPException(status_code=409, detail="Este e-mail já possui uma conta.")
     user = User(name=name, email=email, password_hash=password_hash.hash(password))
