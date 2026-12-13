@@ -8,8 +8,9 @@ export default function SiteLayout(){
       <Link className="brand" to="/" aria-label="Centro Paula Souza, início"><strong>CPS</strong></Link>
       <nav className="main-nav" aria-label="Navegação principal">
         {links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"}>{label}</NavLink>)}
+        <a href="#contato">Contato</a>
       </nav>
-      <Link className="header-action" to="/conta">Inscrever-se</Link>
+      <Link className="header-action" to="/acesso-rapido">Inscrever-se</Link>
     </header>
     <main><Outlet/></main>
     <footer className="site-footer" id="contato">
