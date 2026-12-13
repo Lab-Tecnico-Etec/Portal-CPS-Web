@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 import jwt
 from pwdlib import PasswordHash
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 from app.core.config import settings
@@ -21,7 +22,11 @@ def create_user(db: Session, *, name: str, email: str, password: str) -> User:
         raise HTTPException(status_code=409, detail="Este e-mail já possui uma conta.")
     user = User(name=name, email=email, password_hash=password_hash.hash(password))
     db.add(user)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Este e-mail já possui uma conta.")
     db.refresh(user)
     return user
 
