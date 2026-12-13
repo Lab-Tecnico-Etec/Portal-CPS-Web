@@ -26,12 +26,12 @@
 
 ### Navegação e comportamento
 - Menu hamburger mobile mantém abertura e fechamento reais.
-- Eventos mobile: botão “Ver todos os eventos” expande/recolhe a lista em vez de navegar para a própria página.
+- Eventos mobile: botão “Ver todos os eventos” expande/recolhe a lista; “Saiba mais” abre uma página de detalhe do evento, sem link circular.
 - Links de Acesso rápido que antes recarregavam a própria tela agora abrem uma página de destino explícita, informando quando o endereço oficial ainda não foi integrado. Os links para Cursos e Eventos continuam levando às respectivas páginas.
 - Rótulos “Saiba mais” dos eventos deixaram de ser links falsos para a própria página.
 - Catálogo: filtros incluem todas as áreas existentes; busca considera nome, descrição e área; botão “Todos os cursos” limpa a busca e os filtros; estado vazio foi adicionado.
 - Cursos e descrições reordenados conforme a prancha desktop do protótipo.
-- Home: removido array não utilizado e corrigida a associação de classe da imagem do card mobile; descrições de imagens ganharam semântica acessível.
+- Home: removido array não utilizado; setas passaram a controlar um carrossel real de cursos (mantendo os três primeiros cartões do protótipo no estado inicial); corrigida a associação de imagem mobile e adicionada semântica acessível.
 - Conta: rótulos visuais do protótipo restaurados (“Usuário” e “Digite seu usuário”); o campo continua validando e enviando e-mail porque o contrato atual da API usa e-mail.
 
 ### Backend e autenticação
@@ -39,7 +39,7 @@
 - Autenticação: OpenAPI passou a declarar HTTP Bearer, coerente com o endpoint de login JSON (em vez de anunciar OAuth2 password form).
 - Token ausente agora responde 401 com `WWW-Authenticate: Bearer`.
 - Tempo de vida JWT rejeita valores zero ou negativos.
-- Adicionado teste para ausência de credenciais Bearer.
+- Adicionado teste para ausência de credenciais Bearer.\n- Removidos dados/componentes frontend não utilizados que mantinham conteúdo demonstrativo legado; documentação de módulos backend atualizada para refletir o código real.
 
 ## Pendências reais — não declarar alta fidelidade concluída
 - O repositório ainda não contém arquivos de imagem (PNG/JPG/SVG/WebP). As fotografias e artes originais dos PDFs não foram integradas como assets permanentes.
