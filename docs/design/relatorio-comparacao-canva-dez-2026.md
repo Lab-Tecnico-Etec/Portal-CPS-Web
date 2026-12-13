@@ -65,3 +65,19 @@
 
 ## Critério de aceite
 A PR só deve sair de draft depois que: (1) assets originais forem integrados; (2) os destinos externos forem validados; (3) o preview for inspecionado em desktop e mobile; (4) a CI passar no HEAD final; e (5) as diferenças restantes forem aprovadas. Não fazer merge em `main` sem autorização explícita.
+
+
+## Integração de leitura com a API — implementação em andamento
+- Criado `frontend/src/services/api.js` como cliente HTTP comum, com cancelamento de requisições e mensagens de erro.
+- Catálogo agora consulta `GET /api/v1/courses?page=1&pageSize=100`; filtros e pesquisa operam sobre os cursos retornados pela API.
+- Detalhe de curso consulta `GET /api/v1/courses/{slug}`.
+- Eventos consultam `GET /api/v1/events?page=1&pageSize=100`; detalhe consulta `GET /api/v1/events/{slug}`.
+- Os dados locais demonstrativos foram retirados dessas quatro telas. Sem API configurada, o portal informa o erro em vez de apresentar eventos/cursos fictícios como oficiais.
+- Configuração: `VITE_API_BASE_URL`; exemplo disponível em `frontend/.env.example`.
+- Limitação de ambiente: GitHub Pages hospeda apenas o frontend estático. A URL HTTPS de uma API publicada, com CORS configurado para o domínio do portal, ainda precisa ser fornecida/configurada. A API atual também depende de registros publicados no banco para que o catálogo e a agenda exibam conteúdo.
+
+## Bloqueios externos para conclusão integral
+- O pacote de referências de alta fidelidade (PDF/ZIP) não está disponível no ambiente de trabalho desta execução; sem os arquivos de imagem originais não é possível integrar as fotografias exatas do protótipo nem fazer comparação pixel a pixel.
+- O endereço oficial de produção da API e os destinos externos oficiais de vestibulinho/serviços não estão definidos nos arquivos acessíveis.
+- A migração segura para cookie HttpOnly + CSRF e limitação de tentativas requer decisão de domínio/origem HTTPS de produção e configuração de deployment; não foi simulada com armazenamento inseguro ou rate limiter em memória.
+- A inspeção visual de navegador desktop/mobile ainda não foi executada nesta sessão; CI de build não equivale a inspeção visual.
