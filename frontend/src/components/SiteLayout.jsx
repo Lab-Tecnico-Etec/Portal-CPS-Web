@@ -1,22 +1,30 @@
-import {NavLink,Outlet,Link} from "react-router-dom";
+import {NavLink,Outlet,Link,useLocation} from "react-router-dom";
 
-const links=[["/","Home"],["/cursos","Cursos"],["/acesso-rapido","Vestibulinho"],["/eventos","Eventos"],["/servicos","Serviços"],["/conta","Conta"]];
+const links=[["/","Home"],["/cursos","Cursos"],["/acesso-rapido","Vestibulinho"],["/eventos","Eventos"],["/servicos","Serviços"],["/conta","Contato"]];
+const mobileLinks=[["/","Home","⌂"],["/cursos","Cursos","▦"],["/eventos","Eventos","▣"],["/conta","Conta","●"]];
 
 export default function SiteLayout(){
+  const location=useLocation();
+  const quick=location.pathname==="/acesso-rapido"||location.pathname==="/servicos";
   return <>
-    <header className="site-header">
-      <Link className="brand" to="/" aria-label="Centro Paula Souza, início"><strong>CPS</strong></Link>
-      <nav className="main-nav" aria-label="Navegação principal">
+    <header className={`site-header cps-header ${quick?"cps-header-quick":""}`}>
+      <Link className="cps-brand" to="/" aria-label="Centro Paula Souza">
+        <img src="https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2022/09/logo-cps-2022.svg" alt="Centro Paula Souza"/>
+        {quick&&<span><strong>ETEC</strong><small>ITAQUERA</small></span>}
+      </Link>
+      {quick&&<strong className="quick-header-title">Acesso rápido</strong>}
+      <nav className="main-nav cps-desktop-nav" aria-label="Navegação principal">
         {links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"}>{label}</NavLink>)}
-        <a href="#contato">Contato</a>
       </nav>
-      <Link className="header-action" to="/acesso-rapido">Inscrever-se</Link>
+      <button className="cps-menu-button" type="button" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     </header>
-    <main><Outlet/></main>
-    <footer className="site-footer" id="contato">
+    <main className={quick?"cps-main-quick":""}><Outlet/></main>
+    <nav className="cps-mobile-nav" aria-label="Navegação inferior">
+      {mobileLinks.map(([to,label,icon])=><NavLink key={to} to={to} end={to==="/"}><span aria-hidden="true">{icon}</span><small>{label}</small></NavLink>)}
+    </nav>
+    <footer className="site-footer cps-footer" id="contato">
       <strong>Centro Paula Souza · Etec Itaquera</strong>
-      <p>Educação, tecnologia e oportunidades.</p>
-      <small>Portal em desenvolvimento.</small>
+      <p>Centro Paula Souza</p>
     </footer>
   </>;
 }
