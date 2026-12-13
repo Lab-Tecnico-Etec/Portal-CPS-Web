@@ -1,16 +1,24 @@
+import {useState} from "react";
 import {Link} from "react-router-dom";
 
+const featuredCourses=[
+ {name:"Mecatrônica",description:"Tecnologia, automação e inovação para transformar o futuro.",image:"cps-photo-robot",label:"Projeto de robótica"},
+ {name:"Informática",description:"Desenvolva soluções digitais e construa o amanhã.",image:"cps-photo-informatica",label:"Estudante em ambiente de informática"},
+ {name:"Mecânica",description:"Precisão, tecnologia e prática para a indústria.",image:"cps-photo-mecanica",label:"Estudantes em laboratório técnico"},
+ {name:"Desenvolvimento de Sistemas",description:"Criação de aplicações e soluções digitais.",image:"cps-photo-informatica",label:"Ambiente de informática"},
+ {name:"Administração",description:"Planejamento, organização e gestão de negócios.",image:"cps-photo-admin",label:"Ambiente de administração"},
+];
 export default function HomePage(){
+  const [courseStart,setCourseStart]=useState(0);
+  const visibleCourses=[0,1,2].map(offset=>featuredCourses[(courseStart+offset)%featuredCourses.length]);
   return <section className="cps-home">
     <div className="cps-home-courses">
       <div className="cps-home-title"><h1>Cursos</h1><p>Encontre o curso ideal para o seu futuro.</p></div>
-      <Link className="cps-course-arrow cps-course-arrow-prev" to="/cursos" aria-label="Ver cursos anteriores">←</Link>
-      <div className="cps-home-course-track">
-        <article><div className="cps-course-photo cps-photo-robot" role="img" aria-label="Projeto de robótica"></div><small>TÉCNICO EM</small><h2>Mecatrônica</h2><p>Tecnologia, automação e inovação para transformar o futuro.</p></article>
-        <article><div className="cps-course-photo cps-photo-informatica" role="img" aria-label="Estudante em ambiente de informática"></div><small>TÉCNICO EM</small><h2>Informática</h2><p>Desenvolva soluções digitais e construa o amanhã.</p></article>
-        <article><div className="cps-course-photo cps-photo-mecanica" role="img" aria-label="Estudantes em laboratório técnico"></div><small>TÉCNICO EM</small><h2>Mecânica</h2><p>Precisão, tecnologia e prática para a indústria.</p></article>
+      <button className="cps-course-arrow cps-course-arrow-prev" type="button" onClick={()=>setCourseStart(index=>(index-1+featuredCourses.length)%featuredCourses.length)} aria-label="Cursos anteriores">←</button>
+      <div className="cps-home-course-track" aria-live="polite">
+        {visibleCourses.map(course=><article key={course.name}><div className={`cps-course-photo ${course.image}`} role="img" aria-label={course.label}></div><small>TÉCNICO EM</small><h2>{course.name}</h2><p>{course.description}</p></article>)}
       </div>
-      <Link className="cps-course-arrow cps-course-arrow-next" to="/cursos" aria-label="Ver mais cursos">→</Link>
+      <button className="cps-course-arrow cps-course-arrow-next" type="button" onClick={()=>setCourseStart(index=>(index+1)%featuredCourses.length)} aria-label="Próximos cursos">→</button>
       <Link className="cps-home-enroll" to="/acesso-rapido">INSCREVER-SE</Link>
     </div>
     <aside className="cps-home-feature">
