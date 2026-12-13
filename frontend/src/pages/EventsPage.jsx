@@ -1,11 +1,23 @@
+import {Link} from "react-router-dom";
+
+const events=[
+ ["24 MAI","Mostra de Robótica","Tecnologia e inovação em ação.","robot"],
+ ["31 MAI","Feira de Profissões","Explore possibilidades de futuro.","fair"],
+ ["07 JUN","Palestra: Carreiras Tech","Tendências e oportunidades no setor.","talk"],
+ ["14 JUN","Workshop de Programação","Mão na massa com projetos reais.","code"],
+ ["21 JUN","Sustentabilidade na Prática","Ideias que transformam o amanhã.","sustain"],
+ ["28 JUN","Encontro com Egressos","Histórias que inspiram trajetórias.","alumni"],
+ ["05 JUL","Semana de Tecnologia","Palestras, oficinas e desafios.","week"],
+ ["12 JUL","Maratona de Inovação","Crie soluções para o mundo real.","innovation"],
+];
 export default function EventsPage(){
-  return <section className="catalog-page section-wrap">
-    <p className="eyebrow">AGENDA · CENTRO PAULA SOUZA</p>
-    <h1>Eventos e<br/><em>atividades.</em></h1>
-    <p className="page-lead">Acompanhe encontros, feiras, palestras e atividades das unidades da rede.</p>
-    <div className="placeholder-note" role="status">
-      <strong>Agenda oficial em atualização</strong>
-      <p>Os eventos serão exibidos aqui após a confirmação da unidade responsável, da data, do local e do endereço oficial de inscrição. Nenhuma atividade demonstrativa será apresentada como evento confirmado.</p>
-    </div>
-  </section>;
+ return <section className="cps-events-page">
+  <div className="cps-events-heading"><h1>Próximos eventos</h1><p>Participe, aprenda e conecte-se com o que acontece na ETEC Itaquera.</p></div>
+  <div className="cps-events-grid">{events.map(([date,title,description,image])=><article key={title}>
+   <div className={`cps-event-image cps-event-${image}`}></div><div className="cps-event-copy"><span>{date}</span><h2>{title}</h2><p>{description}</p><Link to="/eventos">Saiba mais</Link></div>
+  </article>)}</div>
+  <div className="cps-events-mobile-list">{events.slice(0,4).map(([date,title,description,image])=><article key={title}><div className={`cps-event-image cps-event-${image}`}></div><div><span>{date}</span><h2>{title}</h2><p>{description}</p><Link to="/eventos">Saiba mais →</Link></div></article>)}</div>
+  <p className="cps-demo-note">As datas e atividades exibidas são conteúdo demonstrativo do protótipo, não uma agenda oficial confirmada.</p>
+  <Link className="cps-events-all" to="/eventos">Ver todos os eventos</Link>
+ </section>;
 }
