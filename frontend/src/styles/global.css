@@ -16,7 +16,7 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
 .cps-footer{background:#fff;color:var(--cps-navy);padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e4ded8}
 .cps-footer p{margin:0;color:#6d7785;font-size:12px}
 .cps-home{max-width:1920px;margin:auto;min-height:calc(100vh - 98px);padding:34px 4.7% 50px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(390px,1fr);gap:4.4%;background:#fff}
-.cps-home-courses{min-width:0;padding-top:20px;display:flex;flex-direction:column}
+.cps-home-courses{min-width:0;padding-top:20px;display:flex;flex-direction:column;position:relative}
 .cps-course-arrow{position:absolute;top:286px;color:#111;font:400 46px/1 Arial,sans-serif;text-decoration:none;z-index:2}
 .cps-course-arrow-prev{left:-43px}
 .cps-course-arrow-next{right:-42px}
