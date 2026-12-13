@@ -20,7 +20,7 @@ const mobileServices=[
  ["Unidades e Cursos","◇","/cursos"],
  ["Manual do Candidato","▣","/acesso-rapido"],
 ];
-function ServiceCard({item}){const [title,icon,to]=item;return <Link to={to} onClick={to==="#contato"?undefined:undefined}><span>{icon}</span><strong>{title}</strong></Link>;}
+function ServiceCard({item}){const [title,icon,to]=item;return <Link to={to}><span>{icon}</span><strong>{title}</strong></Link>;}
 export default function QuickAccessPage(){
  return <section className="cps-quick-page">
   <aside className="cps-quick-sidebar">
