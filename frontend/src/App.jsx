@@ -3,6 +3,8 @@ import SiteLayout from "./components/SiteLayout.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import CatalogPage from "./pages/CatalogPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
+import QuickAccessPage from "./pages/QuickAccessPage.jsx";
+import EventsPage from "./pages/EventsPage.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 
 export default function App(){
@@ -10,10 +12,11 @@ export default function App(){
     <Route index element={<HomePage/>}/>
     <Route path="/cursos" element={<CatalogPage/>}/>
     <Route path="/conta" element={<AuthPage/>}/>
+    <Route path="/acesso-rapido" element={<QuickAccessPage/>}/>
+    <Route path="/eventos" element={<EventsPage/>}/>
     <Route path="/unidades" element={<PlaceholderPage title="Unidades" eyebrow="A rede em todo lugar"/>}/>
-    <Route path="/eventos" element={<PlaceholderPage title="Eventos" eyebrow="Encontros e experiências"/>}/>
     <Route path="/noticias" element={<PlaceholderPage title="Notícias" eyebrow="O que acontece na rede"/>}/>
-    <Route path="/servicos" element={<PlaceholderPage title="Serviços" eyebrow="Acesso rápido"/>}/>
+    <Route path="/servicos" element={<QuickAccessPage/>}/>
     <Route path="*" element={<PlaceholderPage title="Página não encontrada" eyebrow="Erro 404"/>}/>
   </Route></Routes>;
 }
