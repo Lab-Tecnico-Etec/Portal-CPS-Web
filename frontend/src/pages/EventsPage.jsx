@@ -1,5 +1,4 @@
 import {useState} from "react";
-import {Link} from "react-router-dom";
 
 const events=[
  ["24 MAI","Mostra de Robótica","Tecnologia e inovação em ação.","robot"],
@@ -18,7 +17,7 @@ function EventCard({event,mobile=false}) {
   <div className={`cps-event-image cps-event-${image}`} role="img" aria-label={`Imagem ilustrativa: ${title}`}></div>
   <div className={mobile?"cps-event-mobile-copy":"cps-event-copy"}>
    <span>{date}</span><h2>{title}</h2><p>{description}</p>
-   <span className="cps-event-more">Detalhes em breve</span>
+   <span className="cps-event-more">Saiba mais</span>
   </div>
  </article>;
 }
