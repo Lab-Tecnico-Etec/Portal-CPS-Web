@@ -286,3 +286,8 @@ button,input{font:inherit}
 .cps-event-detail article>.cps-demo-note{color:#747e8b}
 .cps-event-back{display:inline-block;color:#fff;font-weight:700;margin-bottom:20px}
 @media(max-width:900px){.cps-event-detail{padding:20px 5% 95px}.cps-event-detail article .cps-event-image{height:200px}.cps-event-detail article>h1{font-size:28px}}
+
+/* Correção de identidade: o logotipo CPS permanece visível no cabeçalho mobile. */
+@media(max-width:900px){
+  .site-header.cps-header.cps-header-quick .cps-brand img{display:block;width:104px;height:54px}
+}
