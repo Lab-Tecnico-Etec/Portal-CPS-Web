@@ -53,7 +53,7 @@ export default function AuthPage() {
       setError("As senhas não coincidem.");
       return;
     }
-    if (!API_BASE_URL) {
+    if (!getApiBaseUrl()) {
       setError("O serviço de contas não está configurado para este ambiente.");
       return;
     }
