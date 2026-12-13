@@ -23,8 +23,8 @@ class RegisterInput(BaseModel):
         return value
 
 class LoginInput(BaseModel):
-    email: str
-    password: str
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=1, max_length=128)
 
     @field_validator("email")
     @classmethod
