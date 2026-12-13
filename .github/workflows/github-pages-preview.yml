@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/base-frontend-backend
+      - feature/canva-fidelity-auth
   workflow_dispatch:
 
 permissions:
