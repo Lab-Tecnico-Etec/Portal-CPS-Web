@@ -64,7 +64,7 @@ export default function AuthPage() {
     try {
       const endpoint = mode === "register" ? "/auth/register" : "/auth/login";
       const payload = mode === "register"
-        ? {name: name.trim().replace(/\\s+/g, " "), email: email.trim().toLowerCase(), password}
+        ? {name: name.trim().replace(/\s+/g, " "), email: email.trim().toLowerCase(), password}
         : {email: email.trim().toLowerCase(), password};
       const response = await fetch(API_BASE_URL + endpoint, {
         method:"POST",
