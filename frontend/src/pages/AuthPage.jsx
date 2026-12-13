@@ -33,7 +33,7 @@ export default function AuthPage() {
         if (active) setUser(currentUser);
       })
       .catch(err => {
-        if (err.message?.includes("401")) {
+        if (err.status === 401) {
           localStorage.removeItem("portalCpsToken");
           localStorage.removeItem("portalCpsUser");
           if (active) setUser(null);
