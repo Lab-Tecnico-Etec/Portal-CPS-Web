@@ -1,7 +1,6 @@
 import {useEffect, useState} from "react";
 import {Link} from "react-router-dom";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://localhost:8000/api/v1" : "");
+import {apiRequest, getApiBaseUrl} from "../services/api.js";
 
 export default function AuthPage() {
   const [mode,setMode] = useState("login");
@@ -23,25 +22,23 @@ export default function AuthPage() {
       setLoadingSession(false);
       return () => { active = false; };
     }
-    if (!API_BASE_URL) {
+    if (!getApiBaseUrl()) {
       setError("O serviço de contas ainda não foi configurado neste ambiente.");
       setLoadingSession(false);
       return () => { active = false; };
     }
-    fetch(API_BASE_URL + "/auth/me", { headers: { Authorization: `Bearer ${token}` } })
-      .then(async response => {
-        if (response.status === 401) {
+    apiRequest("/auth/me", { headers: { Authorization: `Bearer ${token}` } })
+      .then(currentUser => {
+        localStorage.setItem("portalCpsUser", JSON.stringify(currentUser));
+        if (active) setUser(currentUser);
+      })
+      .catch(err => {
+        if (err.message?.includes("401")) {
           localStorage.removeItem("portalCpsToken");
           localStorage.removeItem("portalCpsUser");
           if (active) setUser(null);
           return;
         }
-        if (!response.ok) throw new Error("Não foi possível validar sua sessão.");
-        const currentUser = await response.json();
-        localStorage.setItem("portalCpsUser", JSON.stringify(currentUser));
-        if (active) setUser(currentUser);
-      })
-      .catch(() => {
         if (active) setError("Não foi possível validar sua sessão. Verifique a conexão com o Portal CPS.");
       })
       .finally(() => { if (active) setLoadingSession(false); });
@@ -66,16 +63,10 @@ export default function AuthPage() {
       const payload = mode === "register"
         ? {name: name.trim().replace(/\s+/g, " "), email: email.trim().toLowerCase(), password}
         : {email: email.trim().toLowerCase(), password};
-      const response = await fetch(API_BASE_URL + endpoint, {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(payload)
+      const data = await apiRequest(endpoint, {
+        method: "POST",
+        body: JSON.stringify(payload),
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const detail = data.detail;
-        throw new Error(typeof detail === "string" ? detail : "Não foi possível concluir o acesso. Confira os dados e tente novamente.");
-      }
       localStorage.setItem("portalCpsToken", data.access_token);
       localStorage.setItem("portalCpsUser", JSON.stringify(data.user));
       setUser(data.user);
