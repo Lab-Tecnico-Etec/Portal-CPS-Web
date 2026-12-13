@@ -88,3 +88,10 @@ A PR só deve sair de draft depois que: (1) assets originais forem integrados; (
 - Corrigida a expressão regular de remoção da barra final em `frontend/src/services/api.js`, que impedia a compilação do frontend.
 - CI #435 para o commit `dd1de84d5263debb94278aebe9289af74865535c`: Backend tests + migrações **success**; Frontend build **success**.
 - `frontend/.env.example` está presente e documenta `VITE_API_BASE_URL` para desenvolvimento local. O valor de produção ainda depende da URL HTTPS real da API.
+
+## Cliente HTTP compartilhado e autenticação — 13/12/2026
+- O cliente `frontend/src/services/api.js` agora centraliza URL base, cabeçalhos JSON, leitura de respostas e mensagens de erro da API; erros carregam o status HTTP para tratamento de sessão expirada.
+- A tela de Conta usa o mesmo cliente para login, cadastro e validação de `/auth/me`, evitando uma segunda implementação de URL e parsing de respostas.
+- Sessões com HTTP 401 são invalidadas no navegador e o usuário retorna ao formulário de acesso. Erros de conexão permanecem visíveis sem apagar automaticamente o token, evitando desconectar durante uma indisponibilidade temporária.
+- A autenticação continua usando JWT em `localStorage`; isso é apenas a implementação atual do protótipo, não um padrão adequado para disponibilizar contas reais em produção. Cookie HttpOnly/Secure/SameSite, CSRF, rate limiting persistente, recuperação de senha e revisão de domínio/origem ainda são requisitos antes de habilitar contas reais.
+- A validação da CI para o commit `027a8f7c8894978e62a239e4162ea16050dee2e4` está em andamento no momento desta atualização; não declarar aprovação até o resultado final.
