@@ -1,0 +1,1 @@
+"""Domínio de cursos: adicionar router, schemas, service e repository."""

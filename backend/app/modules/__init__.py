@@ -1,0 +1,1 @@
+"""Módulos de negócio isolados por domínio."""
