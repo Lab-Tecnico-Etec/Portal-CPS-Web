@@ -64,10 +64,12 @@ Esses conceitos podem ser preparados na arquitetura e evoluir em versões poster
 - [x] Documentação de fidelidade visual e inventário de experiência.
 - [x] Modelo editorial e contrato de API documentados.
 - [x] CI executando build do frontend e testes do backend.
-- [x] Build frontend, cinco testes backend e migração inicial aprovados na execução GitHub Actions #148.
+- [x] Build do frontend, 11 testes backend e migração Alembic em SQLite aprovados na execução GitHub Actions #214 (commit `941b60e1274c512ce121c7b595e6b18ee4691e17`).
 - [x] Modelos SQLAlchemy iniciais para Cursos, Unidades e Eventos e relações entre unidades e ofertas.
-- [x] Endpoints públicos paginados de leitura para Cursos, Unidades e Eventos, com filtros e ocultação de conteúdo não publicado.
+- [x] Endpoints públicos paginados de leitura e detalhe por slug para Cursos, Unidades e Eventos, com filtros e ocultação de conteúdo não publicado.
+- [x] Testes para detalhes públicos e resposta 404 para conteúdo em rascunho.
 - [ ] Capturas da implementação comparadas com o Canva.
+- [ ] Configurar integração GitHub no Vercel para habilitar preview isolado da branch; tentativa automatizada bloqueada porque a integração GitHub ainda não está instalada na equipe Vercel.
 - [ ] Aprovação visual de Design.
 - [ ] Decisão editorial sobre Portal da rede versus foco Etec Itaquera.
 
