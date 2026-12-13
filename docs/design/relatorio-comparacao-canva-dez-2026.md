@@ -81,3 +81,10 @@ A PR só deve sair de draft depois que: (1) assets originais forem integrados; (
 - O endereço oficial de produção da API e os destinos externos oficiais de vestibulinho/serviços não estão definidos nos arquivos acessíveis.
 - A migração segura para cookie HttpOnly + CSRF e limitação de tentativas requer decisão de domínio/origem HTTPS de produção e configuração de deployment; não foi simulada com armazenamento inseguro ou rate limiter em memória.
 - A inspeção visual de navegador desktop/mobile ainda não foi executada nesta sessão; CI de build não equivale a inspeção visual.
+
+## Validação da integração de leitura — 13/12/2026
+- O contrato foi conferido em `backend/app/schemas/content.py`: `CourseRead` e `EventRead` usam alias camelCase; os campos consumidos pelas telas correspondem ao schema (`startsAt`, `venueName`, `onlineUrl`, `enrollmentUrl`, `duration`, `modality`, `area`, `summary`).
+- Os routers confirmam `GET /courses`, `GET /courses/{slug}`, `GET /events` e `GET /events/{slug}`. As listas aceitam `pageSize` até 100 e retornam envelope paginado com `items`.
+- Corrigida a expressão regular de remoção da barra final em `frontend/src/services/api.js`, que impedia a compilação do frontend.
+- CI #435 para o commit `dd1de84d5263debb94278aebe9289af74865535c`: Backend tests + migrações **success**; Frontend build **success**.
+- `frontend/.env.example` está presente e documenta `VITE_API_BASE_URL` para desenvolvimento local. O valor de produção ainda depende da URL HTTPS real da API.
