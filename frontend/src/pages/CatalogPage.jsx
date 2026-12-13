@@ -1,90 +1,23 @@
 import {useEffect,useMemo,useState} from "react";
+import {Link} from "react-router-dom";
+import {apiGet} from "../services/api.js";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+const normalizeText = value => (value || "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR").trim();
+const slugify = value => normalizeText(value).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-async function loadPublishedCourses(signal) {
-  const items = [];
-  let page = 1;
-  let totalPages = 1;
-
-  do {
-    const params = new URLSearchParams({page: String(page), pageSize: "100"});
-    const response = await fetch(`${API_BASE_URL}/courses?${params}`, {signal});
-
-    if (!response.ok) {
-      throw new Error("O catálogo de cursos está temporariamente indisponível.");
-    }
-
-    const payload = await response.json();
-    items.push(...(payload.items || []));
-    totalPages = payload.pagination?.totalPages || 0;
-    page += 1;
-  } while (page <= totalPages && !signal.aborted);
-
-  return items;
-}
-
-export default function CatalogPage() {
-  const [courses,setCourses] = useState([]);
-  const [query,setQuery] = useState("");
-  const [area,setArea] = useState("Todas");
-  const [loading,setLoading] = useState(true);
-  const [error,setError] = useState("");
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function load() {
-      setLoading(true);
-      setError("");
-      try {
-        const items = await loadPublishedCourses(controller.signal);
-        if (!controller.signal.aborted) setCourses(items);
-      } catch {
-        if (!controller.signal.aborted) {
-          setCourses([]);
-          setError("Não foi possível carregar os cursos publicados. Tente novamente mais tarde.");
-        }
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    load();
-    return () => controller.abort();
-  }, []);
-
-  const areas = useMemo(
-    () => ["Todas",...new Set(courses.map(course=>course.area).filter(Boolean))],
-    [courses]
-  );
-  const filtered = useMemo(
-    () => courses.filter(course =>
-      (area === "Todas" || course.area === area) &&
-      (course.title.toLowerCase().includes(query.toLowerCase()) ||
-       course.summary.toLowerCase().includes(query.toLowerCase()))
-    ),
-    [courses,area,query]
-  );
-
-  return <section className="catalog-page section-wrap">
-    <p className="eyebrow">DESCUBRA POSSIBILIDADES</p>
-    <h1>Conhecimento<br/><em>para construir</em> o futuro.</h1>
-    <p className="page-lead">Consulte cursos publicados com fonte identificada. A oferta e a disponibilidade devem ser confirmadas com a unidade responsável.</p>
-    <div className="catalog-tools">
-      <input aria-label="Buscar curso" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Buscar por curso ou área..."/>
-      <label>Área <select value={area} onChange={event=>setArea(event.target.value)}>{areas.map(option=><option key={option}>{option}</option>)}</select></label>
-    </div>
-    {loading && <p className="result-count" role="status">Carregando cursos publicados...</p>}
-    {!loading && error && <p className="result-count" role="alert">{error}</p>}
-    {!loading && !error && <p className="result-count" aria-live="polite">{filtered.length} curso(s) publicado(s)</p>}
-    {!loading && !error && <div className="course-grid">
-      {filtered.map((course,index)=><article className="course-card" key={course.id}>
-        <span className="course-index">{String(index+1).padStart(2,"0")} / {course.area}</span>
-        <h2>{course.title}</h2>
-        <p>{course.summary}</p>
-      </article>)}
-    </div>}
-    {!loading && !error && !filtered.length && <p role="status">Nenhum curso publicado encontrado para os filtros selecionados.</p>}
-  </section>;
+export default function CatalogPage(){
+ const [query,setQuery]=useState("");const [area,setArea]=useState("Todos");
+ const [courses,setCourses]=useState([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");
+ useEffect(()=>{const controller=new AbortController();apiGet("/courses?page=1&pageSize=100",{signal:controller.signal}).then(data=>setCourses(data.items||[])).catch(err=>{if(err.name!=="AbortError")setError(err.message);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});return()=>controller.abort();},[]);
+ const areas=["Todos",...new Set(courses.map(course=>course.area).filter(Boolean))];
+ const filtered=useMemo(()=>courses.filter(course=>(area==="Todos"||course.area===area)&&normalizeText([course.title,course.summary,course.area].join(" ")).includes(normalizeText(query))),[courses,query,area]);
+ return <section className="cps-catalog-page">
+  <h1>Cursos</h1><i></i><p>Encontre o curso técnico ideal para o seu futuro.</p>
+  <div className="cps-catalog-search"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Digite o nome do curso ou área" aria-label="Buscar curso"/><button type="button" onClick={()=>{setQuery("");setArea("Todos");}}>Todos os cursos</button></div>
+  <div className="cps-catalog-filters">{areas.map(item=><button key={item} className={area===item?"active":""} onClick={()=>setArea(item)}>{item}</button>)}</div>
+  {loading&&<p className="cps-catalog-empty" role="status">Carregando cursos publicados…</p>}
+  {error&&<p className="cps-catalog-empty" role="alert">{error}</p>}
+  {!loading&&!error&&<div className="cps-catalog-results" aria-live="polite">{filtered.map((course,i)=><Link to={`/cursos/${course.slug||slugify(course.title)}`} key={course.id||course.slug}><span>{String(i+1).padStart(2,"0")}</span><div><strong>{course.title}</strong><small>{course.summary}</small></div><b>→</b></Link>)}</div>}
+  {!loading&&!error&&filtered.length===0&&<p className="cps-catalog-empty" role="status">{courses.length?"Nenhum curso encontrado. Tente outro termo ou área.":"Ainda não há cursos publicados na API."}</p>}
+ </section>;
 }

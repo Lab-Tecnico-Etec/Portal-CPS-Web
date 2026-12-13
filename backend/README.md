@@ -73,7 +73,8 @@ pytest -q
 - Migração Alembic inicial está criada e validada na CI com SQLite em memória.
 - Schemas Pydantic públicos de leitura (camelCase) e paginação estão criados.
 - A CI executa build do frontend, testes backend e aplicação das migrações.
-- **Ainda não há** conexão PostgreSQL de produção, endpoints de conteúdo, repositórios/serviços, painel editorial, autenticação, autorização ou conteúdo persistido.
+- Autenticação inicial adicionada: cadastro, login, consulta da conta autenticada e tokens JWT com hash Argon2 das senhas. Requer `DATABASE_URL` e `JWT_SECRET_KEY` configuradas no ambiente.
+- **Ainda não há** conexão PostgreSQL de produção, painel editorial, recuperação de senha por e-mail ou configuração de sessão por cookie HttpOnly.
 - Não inserir dados institucionais sem fonte, revisão e autorização.
 
 A validação SQLite da CI verifica a estrutura e a migração; não substitui um teste de integração com servidor PostgreSQL real.

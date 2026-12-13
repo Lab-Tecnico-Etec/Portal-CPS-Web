@@ -4,7 +4,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from app.core.config import settings
-from app.models import Course, Event, Unit  # noqa: F401
+from app.models import Course, Event, Unit, User  # noqa: F401
 from app.models.base import Base
 
 

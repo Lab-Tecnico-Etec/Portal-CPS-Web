@@ -1,4 +1,47 @@
+import {useState} from "react";
 import {Link} from "react-router-dom";
-import SectionHeading from "../components/SectionHeading.jsx";
-import {highlights,projects} from "../data/portalData.js";
-export default function HomePage(){return <><section className="hero"><div className="hero-copy"><p className="eyebrow light">EDUCAÇÃO · TECNOLOGIA · FUTURO</p><h1>O conhecimento<br/><em>transforma</em> realidades.</h1><p className="hero-description">Um espaço para descobrir cursos, acompanhar iniciativas e conhecer projetos que movimentam a educação técnica.</p><div className="hero-actions"><Link className="button button-light" to="/cursos">Explorar cursos ↗</Link><a className="button button-outline" href="#showcase">Conhecer projetos</a></div></div>{/* Formas geométricas são uma direção visual inicial para revisão do time de Design. */}<div className="hero-art" aria-hidden="true"><div className="art-ring"/><div className="art-block"/><div className="art-disc"/><span className="art-index">IDEIAS<br/>EM REDE<br/>— 2026</span></div><div className="hero-bottom">01 / UMA REDE DE POSSIBILIDADES</div></section><section className="intro-section section-wrap"><div className="intro-label">■ UM ECOSSISTEMA EM MOVIMENTO</div><div className="intro-content"><h2>Talentos, projetos e oportunidades conectados em um só lugar.</h2><p>O Portal CPS nasce como uma proposta de vitrine e descoberta: valorizar a diversidade de conhecimentos, dar visibilidade às iniciativas e aproximar quem aprende, ensina, pesquisa e transforma.</p></div></section><section className="section-wrap"><SectionHeading eyebrow="NOSSA PROPOSTA" title="Mais do que um portal." description="Uma experiência para explorar o que a rede produz e compartilha."/><div className="highlight-grid">{highlights.map(item=><article className="highlight-card" key={item.number}><span className="card-number">{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section><section className="showcase-section" id="showcase"><div className="section-wrap"><SectionHeading eyebrow="SHOWCASE · PROJETOS" title="Ideias que ganham forma." description="Amostra demonstrativa de projetos que poderão compor a vitrine colaborativa."/><div className="project-grid">{projects.map((p,i)=><article className={"project-card project-"+(i+1)} key={p.title}><div className="project-visual"><span>{String(i+1).padStart(2,"0")}</span><div className="project-shape"/></div><small>{p.category} · {p.tag}</small><h3>{p.title}</h3><p>{p.description}</p></article>)}</div></div></section><section className="quick-access section-wrap" id="acesso-rapido"><div><p className="eyebrow">COMECE POR AQUI</p><h2>Explore a rede<br/>do seu jeito.</h2></div><div className="quick-links"><Link to="/cursos">01　Cursos　↗</Link><Link to="/unidades">02　Unidades　↗</Link><Link to="/eventos">03　Eventos　↗</Link><Link to="/noticias">04　Notícias　↗</Link></div></section></>}
+
+const featuredCourses=[
+ {name:"Mecatrônica",description:"Tecnologia, automação e inovação para transformar o futuro.",image:"cps-photo-robot",label:"Projeto de robótica"},
+ {name:"Informática",description:"Desenvolva soluções digitais e construa o amanhã.",image:"cps-photo-informatica",label:"Estudante em ambiente de informática"},
+ {name:"Mecânica",description:"Precisão, tecnologia e prática para a indústria.",image:"cps-photo-mecanica",label:"Estudantes em laboratório técnico"},
+ {name:"Desenvolvimento de Sistemas",description:"Criação de aplicações e soluções digitais.",image:"cps-photo-informatica",label:"Ambiente de informática"},
+ {name:"Administração",description:"Planejamento, organização e gestão de negócios.",image:"cps-photo-admin",label:"Ambiente de administração"},
+];
+export default function HomePage(){
+  const [courseStart,setCourseStart]=useState(0);
+  const visibleCourses=[0,1,2].map(offset=>featuredCourses[(courseStart+offset)%featuredCourses.length]);
+  return <section className="cps-home">
+    <div className="cps-home-courses">
+      <div className="cps-home-title"><h1>Cursos</h1><p>Encontre o curso ideal para o seu futuro.</p></div>
+      <button className="cps-course-arrow cps-course-arrow-prev" type="button" onClick={()=>setCourseStart(index=>(index-1+featuredCourses.length)%featuredCourses.length)} aria-label="Cursos anteriores">←</button>
+      <div className="cps-home-course-track" aria-live="polite">
+        {visibleCourses.map(course=><article key={course.name}><div className={`cps-course-photo ${course.image}`} role="img" aria-label={course.label}></div><small>TÉCNICO EM</small><h2>{course.name}</h2><p>{course.description}</p></article>)}
+      </div>
+      <button className="cps-course-arrow cps-course-arrow-next" type="button" onClick={()=>setCourseStart(index=>(index+1)%featuredCourses.length)} aria-label="Próximos cursos">→</button>
+      <Link className="cps-home-enroll" to="/acesso-rapido">INSCREVER-SE</Link>
+    </div>
+    <aside className="cps-home-feature">
+      <div className="cps-feature-banner"><span>24/06　Terça-feira</span><strong>Conheça o desafio<br/>de Inovação Global</strong></div>
+      <small>EVENTO · DESTAQUE DO PROTÓTIPO</small>
+      <h2>INOVA ETEC 2026</h2>
+      <p>Inovação que conecta ideias, tecnologia e futuro.</p>
+      <Link to="/eventos">ACESSAR</Link>
+      <p className="cps-demo-note">Conteúdo demonstrativo do protótipo; consulte a agenda oficial.</p>
+    </aside>
+    <div className="cps-mobile-home-intro">
+      <span className="cps-open-label">Inscrições abertas</span>
+      <h1>Seu futuro técnico começa na Etec Itaquera</h1>
+      <p>Cursos técnicos gratuitos para transformar seu caminho profissional.</p>
+      <div><Link to="/acesso-rapido">Inscrever-se</Link><Link to="/cursos">Ver cursos</Link></div><small className="cps-mobile-demo-note">Chamada reproduzida do protótipo; confirme o período de inscrição nos canais oficiais.</small>
+    </div>
+    <section className="cps-mobile-course-section">
+      <div className="cps-mobile-section-title"><h2>Cursos</h2><Link to="/cursos">Ver todos →</Link></div>
+      <div className="cps-mobile-course-grid">
+        <article><div className="cps-course-photo cps-photo-informatica"></div><small>Técnico em</small><h3>Desenvolvimento de Sistemas</h3><Link to="/cursos">Saiba mais →</Link></article>
+        <article><div className="cps-course-photo cps-photo-admin"></div><small>Técnico em</small><h3>Administração</h3><Link to="/cursos">Saiba mais →</Link></article>
+      </div>
+    </section>
+    <Link className="cps-mobile-next-event" to="/eventos"><small>AGENDA · EVENTOS EM ATUALIZAÇÃO</small><strong>Feira de Tecnologia e Carreiras</strong><span>Ver agenda →</span></Link>
+  </section>;
+}
