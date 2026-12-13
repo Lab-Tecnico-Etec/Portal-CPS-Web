@@ -1,9 +1,10 @@
 import {useEffect,useMemo,useState} from "react";
 import {Link} from "react-router-dom";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://localhost:8000/api/v1" : "");
 
 async function loadPublishedCourses(signal) {
+  if (!API_BASE_URL) throw new Error("O catálogo será disponibilizado quando a API do Portal CPS estiver configurada.");
   const items = [];
   let page = 1;
   let totalPages = 1;
