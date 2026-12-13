@@ -1,6 +1,6 @@
 import {NavLink,Outlet,Link,useLocation} from "react-router-dom";
 
-const links=[["/","Home"],["/cursos","Cursos"],["/acesso-rapido","Vestibulinho"],["/eventos","Eventos"],["/servicos","Serviços"],["/conta","Contato"]];
+const links=[["/","Home"],["/cursos","Cursos"],["/acesso-rapido","Vestibulinho"],["/eventos","Eventos"],["/servicos","Serviços"]];
 const mobileLinks=[["/","Home","⌂"],["/cursos","Cursos","▦"],["/eventos","Eventos","▣"],["/conta","Conta","●"]];
 
 export default function SiteLayout(){
@@ -15,6 +15,7 @@ export default function SiteLayout(){
       {quick&&<strong className="quick-header-title">Acesso rápido</strong>}
       <nav className="main-nav cps-desktop-nav" aria-label="Navegação principal">
         {links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"}>{label}</NavLink>)}
+        <a href="#contato">Contato</a>
       </nav>
       <button className="cps-menu-button" type="button" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     </header>
