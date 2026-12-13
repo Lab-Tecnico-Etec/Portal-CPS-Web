@@ -72,3 +72,9 @@ def test_registration_requires_strong_jwt_secret(client, monkeypatch):
         "password": "senha-segura-123",
     })
     assert response.status_code == 503
+
+
+def test_current_user_requires_bearer_token(client):
+    response = client.get("/api/v1/auth/me")
+    assert response.status_code == 401
+    assert response.headers.get("www-authenticate") == "Bearer"
