@@ -2,10 +2,10 @@ import {Link,useParams} from "react-router-dom";
 
 const courses={
  "desenvolvimento-de-sistemas":["Desenvolvimento de Sistemas","Técnico em Informática"],
- "administração":["Administração","Técnico em Administração"],
- "eletrotécnica":["Eletrotécnica","Técnico em Eletrotécnica"],
- "logística":["Logística","Técnico em Logística"],
- "mecânica":["Mecânica","Técnico em Mecânica"],
+ "administracao":["Administração","Técnico em Administração"],
+ "eletrotecnica":["Eletrotécnica","Técnico em Eletrotécnica"],
+ "logistica":["Logística","Técnico em Logística"],
+ "mecanica":["Mecânica","Técnico em Mecânica"],
 };
 export default function CourseDetailPage(){
  const {slug}=useParams();const course=courses[slug];
