@@ -1,4 +1,4 @@
-import {Link} from "react-router-dom";
+import {useState} from "react";\nimport {Link} from "react-router-dom";
 
 const events=[
  ["24 MAI","Mostra de Robótica","Tecnologia e inovação em ação.","robot"],
@@ -16,8 +16,8 @@ export default function EventsPage(){
   <div className="cps-events-grid">{events.map(([date,title,description,image])=><article key={title}>
    <div className={`cps-event-image cps-event-${image}`}></div><div className="cps-event-copy"><span>{date}</span><h2>{title}</h2><p>{description}</p><Link to="/eventos">Saiba mais</Link></div>
   </article>)}</div>
-  <div className="cps-events-mobile-list">{events.slice(0,4).map(([date,title,description,image])=><article key={title}><div className={`cps-event-image cps-event-${image}`}></div><div><span>{date}</span><h2>{title}</h2><p>{description}</p><Link to="/eventos">Saiba mais →</Link></div></article>)}</div>
+  <div className="cps-events-mobile-list">{events.slice(0,showAll?events.length:4).map(([date,title,description,image])=><article key={title}><div className={`cps-event-image cps-event-${image}`}></div><div><span>{date}</span><h2>{title}</h2><p>{description}</p><Link to="/eventos">Saiba mais →</Link></div></article>)}</div>
   <p className="cps-demo-note">As datas e atividades exibidas são conteúdo demonstrativo do protótipo, não uma agenda oficial confirmada.</p>
-  <Link className="cps-events-all" to="/eventos">Ver todos os eventos</Link>
+  <button className="cps-events-all" type="button" aria-expanded={showAll} onClick={()=>setShowAll(value=>!value)}>{showAll?"Ver menos":"Ver todos os eventos"}</button>
  </section>;
 }
