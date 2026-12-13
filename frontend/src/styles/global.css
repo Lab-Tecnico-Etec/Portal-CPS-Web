@@ -147,7 +147,7 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
  .cps-mobile-next-event small{font-size:9px;color:var(--cps-yellow)}
  .cps-mobile-next-event strong{font-size:12px}
  .cps-mobile-next-event span{font-size:10px;color:#f5bd3f}
- .cps-header-quick .cps-brand img{display:none}
+
  .quick-header-title{display:none}
  .cps-quick-page{display:flex;flex-direction:column;min-height:calc(100vh - 152px);padding:15px 5% 95px}
  .cps-quick-sidebar,.cps-quick-content{display:none}
