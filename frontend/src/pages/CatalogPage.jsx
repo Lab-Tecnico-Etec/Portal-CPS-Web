@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
 import {Link} from "react-router-dom";
 
-const slugify = value => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slugify = value => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const courses=[
  ["Desenvolvimento de Sistemas","Ensino Médio com Habilitação Profissional de Técnico em Informática","Tecnologia"],
