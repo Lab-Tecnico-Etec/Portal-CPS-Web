@@ -259,3 +259,12 @@ button,input{font:inherit}
 .placeholder-page .placeholder-note{max-width:680px;margin-top:34px;padding:22px;border:1px solid #e5ddd5;background:var(--cps-bg)}
 .placeholder-page .placeholder-note p{color:#687284}
 @media(max-width:900px){.cps-header-quick{height:82px;min-height:82px}.cps-quick-page{min-height:calc(100vh - 152px)}.placeholder-page{min-height:calc(100vh - 152px);padding:28px 5% 95px}}
+
+.site-header.cps-header.cps-header-quick{height:118px;min-height:118px}
+.cps-catalog-search::before{content:"⌕";flex:0 0 auto;color:#172a43;font:400 34px/1 Arial,sans-serif}
+.cps-service-detail{min-height:calc(100vh - 98px);max-width:860px;margin:0 auto;padding:64px 24px;background:#fff;color:var(--cps-navy)}
+.cps-service-eyebrow{font-size:12px;font-weight:700;color:var(--cps-red);letter-spacing:.04em}
+.cps-service-detail h1{font:700 clamp(30px,4vw,48px)/1.1 Rubik,Arial,sans-serif;margin:12px 0 20px}
+.cps-service-detail>p:not(.cps-service-eyebrow){font-size:16px;line-height:1.7;color:#687284;max-width:700px}
+.cps-service-detail>a{display:inline-flex;margin-top:22px;padding:13px 22px;border-radius:24px;background:var(--cps-red);color:#fff;font-weight:700}
+@media(max-width:900px){.site-header.cps-header.cps-header-quick{height:82px;min-height:82px}.cps-service-detail{min-height:calc(100vh - 152px);padding:28px 5% 95px}}
