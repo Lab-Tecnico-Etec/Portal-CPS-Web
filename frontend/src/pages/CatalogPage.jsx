@@ -2,7 +2,7 @@ import {useEffect,useMemo,useState} from "react";
 import {Link} from "react-router-dom";
 import {apiGet} from "../services/api.js";
 
-const normalizeText = value => (value || "").normalize("NFD").replace(/\\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR").trim();
+const normalizeText = value => (value || "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR").trim();
 const slugify = value => normalizeText(value).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export default function CatalogPage(){
