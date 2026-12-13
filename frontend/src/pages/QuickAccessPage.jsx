@@ -6,7 +6,7 @@ const desktopServices=[
  ["Manual do candidato","▧","/acesso-rapido/manual-do-candidato"],
  ["Provas e gabaritos","▤","/acesso-rapido/provas-e-gabaritos"],
  ["Perguntas frequentes","?","/acesso-rapido/perguntas-frequentes"],
- ["Fale Conosco!","♧","#contato"],
+ ["Fale Conosco!","♧","/acesso-rapido/fale-conosco"],
  ["Sobre a ETEC Itaquera","▥","/acesso-rapido/sobre-a-etec-itaquera"],
  ["Unidades e Cursos","◇","/cursos"],
 ];
