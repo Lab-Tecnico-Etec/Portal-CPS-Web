@@ -1,7 +1,7 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {Link} from "react-router-dom";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://localhost:8000/api/v1" : "");
 
 export default function AuthPage() {
   const [mode,setMode] = useState("login");
@@ -13,10 +13,40 @@ export default function AuthPage() {
   const [loading,setLoading] = useState(false);
   const [error,setError] = useState("");
   const [success,setSuccess] = useState("");
-  const [user,setUser] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("portalCpsUser") || "null"); }
-    catch { return null; }
-  });
+  const [user,setUser] = useState(null);
+  const [loadingSession,setLoadingSession] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    const token = localStorage.getItem("portalCpsToken");
+    if (!token) {
+      setLoadingSession(false);
+      return () => { active = false; };
+    }
+    if (!API_BASE_URL) {
+      setError("O serviço de contas ainda não foi configurado neste ambiente.");
+      setLoadingSession(false);
+      return () => { active = false; };
+    }
+    fetch(API_BASE_URL + "/auth/me", { headers: { Authorization: `Bearer ${token}` } })
+      .then(async response => {
+        if (response.status === 401) {
+          localStorage.removeItem("portalCpsToken");
+          localStorage.removeItem("portalCpsUser");
+          if (active) setUser(null);
+          return;
+        }
+        if (!response.ok) throw new Error("Não foi possível validar sua sessão.");
+        const currentUser = await response.json();
+        localStorage.setItem("portalCpsUser", JSON.stringify(currentUser));
+        if (active) setUser(currentUser);
+      })
+      .catch(() => {
+        if (active) setError("Não foi possível validar sua sessão. Verifique a conexão com o Portal CPS.");
+      })
+      .finally(() => { if (active) setLoadingSession(false); });
+    return () => { active = false; };
+  }, []);
 
   async function submit(event) {
     event.preventDefault();
@@ -26,10 +56,16 @@ export default function AuthPage() {
       setError("As senhas não coincidem.");
       return;
     }
+    if (!API_BASE_URL) {
+      setError("O serviço de contas não está configurado para este ambiente.");
+      return;
+    }
     setLoading(true);
     try {
       const endpoint = mode === "register" ? "/auth/register" : "/auth/login";
-      const payload = mode === "register" ? {name,email,password} : {email,password};
+      const payload = mode === "register"
+        ? {name: name.trim().replace(/\\s+/g, " "), email: email.trim().toLowerCase(), password}
+        : {email: email.trim().toLowerCase(), password};
       const response = await fetch(API_BASE_URL + endpoint, {
         method:"POST",
         headers:{"Content-Type":"application/json"},
@@ -60,6 +96,8 @@ export default function AuthPage() {
     setSuccess("Você saiu da sua conta.");
     setError("");
   }
+
+  if (loadingSession) return <section className="account-page"><div className="account-panel" role="status"><p className="account-intro">Validando sua sessão...</p></div></section>;
 
   if (user) return <section className="account-page">
     <div className="account-panel">
