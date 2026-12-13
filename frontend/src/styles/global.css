@@ -98,7 +98,7 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
 .cps-event-copy a,.cps-events-mobile-list a{font-size:11px;color:#a32028;text-decoration:underline}
 .cps-events-mobile-list,.cps-events-all{display:none}
 .cps-events-page>.cps-demo-note{color:#f3d8d8;margin-top:18px}
-.account-page{min-height:calc(100vh - 98px);padding:0;background:var(--cps-red);display:grid;grid-template-columns:43% 57%;place-items:stretch;position:relative;overflow:hidden}
+.account-page{min-height:100vh;padding:0;background:var(--cps-red);display:grid;grid-template-columns:43% 57%;place-items:stretch;position:relative;overflow:hidden}
 .account-panel{width:auto;max-width:none;align-self:center;justify-self:center;margin:6% 8%;padding:54px 64px;background:#f8f8f8;border:0;border-radius:22px;z-index:2;box-shadow:none}
 .account-kicker{display:none}
 .account-panel h1{font:800 36px/1.2 'Baloo 2',Rubik,sans-serif;color:#273344;margin:0 0 16px}
@@ -195,7 +195,7 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
  .cps-events-mobile-list a{font-size:9px;text-decoration:none;font-weight:700}
  .cps-events-page>.cps-demo-note{font-size:9px;color:#737e8d}
  .cps-events-all{display:grid;place-items:center;height:37px;border:1.5px solid var(--cps-red);border-radius:24px;color:var(--cps-red);font-size:10px;font-weight:700;margin-top:14px}
- .account-page{display:block;min-height:calc(100vh - 152px);padding:24px 4% 115px;background:var(--cps-bg);overflow:visible}
+ .account-page{display:block;min-height:100vh;padding:24px 4%;background:var(--cps-bg);overflow:visible}
  .account-page:before,.account-page:after{display:none}
  .account-panel{width:100%;max-width:480px;margin:0 auto;padding:18px 17px 20px;border:1px solid #e9e0d8;border-radius:18px;background:#fff}
  .account-kicker{display:none}
