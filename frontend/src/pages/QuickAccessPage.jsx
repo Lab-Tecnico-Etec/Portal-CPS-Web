@@ -5,7 +5,9 @@ const services=[
   ["Área do Candidato","O acesso será vinculado ao serviço oficial correspondente."],
   ["Dúvidas Frequentes","As orientações serão publicadas após revisão institucional."],
   ["Calendário e programação","As datas serão exibidas após confirmação oficial."],
+  ["Unidades e cursos","Consulte o catálogo e as informações das unidades."],
   ["Provas e gabaritos","Os documentos serão vinculados às publicações oficiais."],
+  ["Manual do candidato","O material será disponibilizado após validação institucional."],
   ["Manual do Candidato","O material será disponibilizado quando validado."],
 ];
 
