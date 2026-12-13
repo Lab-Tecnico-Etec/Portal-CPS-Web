@@ -10,6 +10,7 @@ const services={
  "duvidas-frequentes":"Dúvidas frequentes",
  "segunda-via-do-boleto":"2ª Via do Boleto",
  "sobre-a-etec-itaquera":"Sobre a ETEC Itaquera",
+ "fale-conosco":"Fale Conosco",
 };
 
 export default function QuickServicePage(){
