@@ -17,6 +17,9 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
 .cps-footer p{margin:0;color:#6d7785;font-size:12px}
 .cps-home{max-width:1920px;margin:auto;min-height:calc(100vh - 98px);padding:34px 4.7% 50px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(390px,1fr);gap:4.4%;background:#fff}
 .cps-home-courses{min-width:0;padding-top:20px;display:flex;flex-direction:column}
+.cps-course-arrow{position:absolute;top:286px;color:#111;font:400 46px/1 Arial,sans-serif;text-decoration:none;z-index:2}
+.cps-course-arrow-prev{left:-43px}
+.cps-course-arrow-next{right:-42px}
 .cps-home-title h1{font-size:54px;line-height:1.1;margin:0 0 20px;font-weight:700;color:#092448}
 .cps-home-title p{font-size:18px;color:#818892;margin:0 0 34px;font-weight:600}
 .cps-home-course-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -40,6 +43,7 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
 .cps-home-feature>a{display:block;text-align:center;margin:54px 0 0;color:#7e2026;font-weight:700;font-size:17px}
 .cps-demo-note{font-size:10px;color:#747e8b;line-height:1.5;margin:18px 0 0}
 .cps-mobile-home-intro,.cps-mobile-course-section,.cps-mobile-next-event{display:none}
+@media(max-width:900px){.cps-course-arrow{display:none}}
 .cps-header-quick{height:82px;min-height:82px;justify-content:flex-start}
 .quick-header-title{font-size:22px;margin-left:40px}
 .cps-main-quick{background:#f1f1f1}
