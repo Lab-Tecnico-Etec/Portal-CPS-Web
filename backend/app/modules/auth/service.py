@@ -12,8 +12,8 @@ password_hash = PasswordHash.recommended()
 DUMMY_HASH = password_hash.hash("not-a-real-password")
 
 def _secret() -> str:
-    if not settings.jwt_secret_key:
-        raise HTTPException(status_code=503, detail="Autenticação indisponível: JWT_SECRET_KEY não configurada.")
+    if not settings.jwt_secret_key or len(settings.jwt_secret_key) < 32:
+        raise HTTPException(status_code=503, detail="Autenticação indisponível: configure JWT_SECRET_KEY com pelo menos 32 caracteres aleatórios.")
     return settings.jwt_secret_key
 
 def create_user(db: Session, *, name: str, email: str, password: str) -> User:
