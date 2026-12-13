@@ -1,3 +1,4 @@
+import {useState} from "react";
 import {NavLink,Outlet,Link,useLocation} from "react-router-dom";
 
 const links=[["/","Home"],["/cursos","Cursos"],["/acesso-rapido","Vestibulinho"],["/eventos","Eventos"],["/servicos","Serviços"]];
@@ -5,6 +6,7 @@ const mobileLinks=[["/","Home","⌂"],["/cursos","Cursos","▦"],["/eventos","Ev
 
 export default function SiteLayout(){
   const location=useLocation();
+  const [menuOpen,setMenuOpen]=useState(false);
   const quick=location.pathname==="/acesso-rapido"||location.pathname==="/servicos";
   return <>
     <header className={`site-header cps-header ${quick?"cps-header-quick":""}`}>
@@ -17,8 +19,9 @@ export default function SiteLayout(){
         {links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"}>{label}</NavLink>)}
         <a href="#contato">Contato</a>
       </nav>
-      <button className="cps-menu-button" type="button" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <button className="cps-menu-button" type="button" aria-label={menuOpen?"Fechar menu":"Abrir menu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(open=>!open)}><span></span><span></span><span></span></button>
     </header>
+    {menuOpen&&<nav className="cps-mobile-menu" aria-label="Menu principal">{[["/","Home"],["/cursos","Cursos"],["/acesso-rapido","Vestibulinho"],["/eventos","Eventos"],["/servicos","Serviços"],["/conta","Conta"]].map(([to,label])=><Link key={to} to={to} onClick={()=>setMenuOpen(false)}>{label}</Link>)}</nav>}
     <main className={quick?"cps-main-quick":""}><Outlet/></main>
     <nav className="cps-mobile-nav" aria-label="Navegação inferior">
       {mobileLinks.map(([to,label,icon])=><NavLink key={to} to={to} end={to==="/"}><span aria-hidden="true">{icon}</span><small>{label}</small></NavLink>)}
