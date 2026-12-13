@@ -1,10 +1,5 @@
 import {Link} from "react-router-dom";
 
-const courses=[
-  {name:"Mecatrônica",type:"TÉCNICO EM",description:"Tecnologia, automação e inovação para transformar o futuro.",image:""},
-  {name:"Informática",type:"TÉCNICO EM",description:"Desenvolva soluções digitais e construa o amanhã.",image:""},
-  {name:"Mecânica",type:"TÉCNICO EM",description:"Precisão, tecnologia e prática para a indústria.",image:""},
-];
 export default function HomePage(){
   return <section className="cps-home">
     <div className="cps-home-courses">
@@ -35,7 +30,7 @@ export default function HomePage(){
     <section className="cps-mobile-course-section">
       <div className="cps-mobile-section-title"><h2>Cursos</h2><Link to="/cursos">Ver todos →</Link></div>
       <div className="cps-mobile-course-grid">
-        <article><div className="cps-course-photo cps-photo-mecanica"></div><small>Técnico em</small><h3>Desenvolvimento de Sistemas</h3><Link to="/cursos">Saiba mais →</Link></article>
+        <article><div className="cps-course-photo cps-photo-informatica"></div><small>Técnico em</small><h3>Desenvolvimento de Sistemas</h3><Link to="/cursos">Saiba mais →</Link></article>
         <article><div className="cps-course-photo cps-photo-admin"></div><small>Técnico em</small><h3>Administração</h3><Link to="/cursos">Saiba mais →</Link></article>
       </div>
     </section>
