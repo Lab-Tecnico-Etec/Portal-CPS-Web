@@ -1,4 +1,42 @@
 import {Link} from "react-router-dom";
-import SectionHeading from "../components/SectionHeading.jsx";
-import {highlights,projects} from "../data/portalData.js";
-export default function HomePage(){return <><section className="hero"><div className="hero-copy"><p className="eyebrow light">EDUCAÇÃO · TECNOLOGIA · FUTURO</p><h1>O conhecimento<br/><em>transforma</em> realidades.</h1><p className="hero-description">Um espaço para descobrir cursos, acompanhar iniciativas e conhecer projetos que movimentam a educação técnica.</p><div className="hero-actions"><Link className="button button-light" to="/cursos">Explorar cursos ↗</Link><a className="button button-outline" href="#showcase">Conhecer projetos</a></div></div>{/* Formas geométricas são uma direção visual inicial para revisão do time de Design. */}<div className="hero-art" aria-hidden="true"><div className="art-ring"/><div className="art-block"/><div className="art-disc"/><span className="art-index">IDEIAS<br/>EM REDE<br/>— 2026</span></div><div className="hero-bottom">01 / UMA REDE DE POSSIBILIDADES</div></section><section className="intro-section section-wrap"><div className="intro-label">■ UM ECOSSISTEMA EM MOVIMENTO</div><div className="intro-content"><h2>Talentos, projetos e oportunidades conectados em um só lugar.</h2><p>O Portal CPS nasce como uma proposta de vitrine e descoberta: valorizar a diversidade de conhecimentos, dar visibilidade às iniciativas e aproximar quem aprende, ensina, pesquisa e transforma.</p></div></section><section className="section-wrap"><SectionHeading eyebrow="NOSSA PROPOSTA" title="Mais do que um portal." description="Uma experiência para explorar o que a rede produz e compartilha."/><div className="highlight-grid">{highlights.map(item=><article className="highlight-card" key={item.number}><span className="card-number">{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section><section className="showcase-section" id="showcase"><div className="section-wrap"><SectionHeading eyebrow="SHOWCASE · PROJETOS" title="Ideias que ganham forma." description="Amostra demonstrativa de projetos que poderão compor a vitrine colaborativa."/><div className="project-grid">{projects.map((p,i)=><article className={"project-card project-"+(i+1)} key={p.title}><div className="project-visual"><span>{String(i+1).padStart(2,"0")}</span><div className="project-shape"/></div><small>{p.category} · {p.tag}</small><h3>{p.title}</h3><p>{p.description}</p></article>)}</div></div></section><section className="quick-access section-wrap" id="acesso-rapido"><div><p className="eyebrow">COMECE POR AQUI</p><h2>Explore a rede<br/>do seu jeito.</h2></div><div className="quick-links"><Link to="/cursos">01　Cursos　↗</Link><Link to="/unidades">02　Unidades　↗</Link><Link to="/eventos">03　Eventos　↗</Link><Link to="/noticias">04　Notícias　↗</Link></div></section></>}
+
+const featuredCourses=[
+  ["Desenvolvimento de Sistemas","Técnico em Informática"],
+  ["Administração","Técnico em Administração"],
+  ["Eletrotécnica","Técnico em Eletrotécnica"],
+  ["Logística","Técnico em Logística"],
+  ["Mecânica","Técnico em Mecânica"],
+];
+
+export default function HomePage(){
+  return <>
+    <section className="hero cps-home-hero">
+      <div className="hero-copy">
+        <p className="eyebrow light">INSCRIÇÕES ABERTAS</p>
+        <h1>Seu futuro técnico começa na Etec Itaquera</h1>
+        <p className="hero-description">Cursos técnicos gratuitos para transformar seu caminho profissional.</p>
+        <div className="hero-actions">
+          <Link className="button button-light" to="/acesso-rapido">Inscrever-se</Link>
+          <Link className="button button-outline" to="/cursos">Ver cursos</Link>
+        </div>
+      </div>
+    </section>
+    <section className="section-wrap cps-courses-preview">
+      <div className="cps-section-heading"><div><p className="eyebrow">CURSOS</p><h2>Encontre o curso ideal para o seu futuro.</h2></div><Link to="/cursos">Ver todos →</Link></div>
+      <div className="cps-featured-courses">
+        {featuredCourses.map(([title,subtitle],index)=><article className="cps-featured-course" key={title}>
+          <span className="course-index">{String(index+1).padStart(2,"0")}</span>
+          <p>{subtitle}</p><h3>{title}</h3><Link to="/cursos">Saiba mais →</Link>
+        </article>)}
+      </div>
+    </section>
+    <section className="section-wrap cps-next-event">
+      <div><p className="eyebrow">PRÓXIMO EVENTO</p><h2>Feira de Tecnologia e Carreiras</h2><p>Conheça iniciativas, projetos e oportunidades da comunidade escolar.</p><Link to="/eventos">Ver eventos →</Link></div>
+      <div className="cps-event-date"><strong>12</strong><span>NOV</span></div>
+    </section>
+    <section className="quick-access section-wrap" id="acesso-rapido">
+      <div><p className="eyebrow">ACESSO RÁPIDO</p><h2>Tudo o que você precisa, em um só clique.</h2></div>
+      <div className="quick-links"><Link to="/acesso-rapido">Vestibulinho　→</Link><Link to="/cursos">Unidades e Cursos　→</Link><Link to="/eventos">Calendário　→</Link><Link to="/conta">Área da Conta　→</Link></div>
+    </section>
+  </>;
+}
