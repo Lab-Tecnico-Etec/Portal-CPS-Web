@@ -2,6 +2,7 @@ import {Route,Routes} from "react-router-dom";
 import SiteLayout from "./components/SiteLayout.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import CatalogPage from "./pages/CatalogPage.jsx";
+import CourseDetailPage from "./pages/CourseDetailPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
 import QuickAccessPage from "./pages/QuickAccessPage.jsx";
 import EventsPage from "./pages/EventsPage.jsx";
@@ -11,6 +12,7 @@ export default function App(){
   return <Routes><Route element={<SiteLayout/>}>
     <Route index element={<HomePage/>}/>
     <Route path="/cursos" element={<CatalogPage/>}/>
+    <Route path="/cursos/:slug" element={<CourseDetailPage/>}/>
     <Route path="/conta" element={<AuthPage/>}/>
     <Route path="/acesso-rapido" element={<QuickAccessPage/>}/>
     <Route path="/eventos" element={<EventsPage/>}/>
