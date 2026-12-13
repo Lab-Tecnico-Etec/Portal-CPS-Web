@@ -1,62 +1,60 @@
-# Comparação visual — exportação Canva recebida
+# Revisão de design e código — Portal CPS
 
-## Fontes
-- `Alta fidelidade.pdf`: cinco páginas desktop, cada uma em 1440 × 810 px.
-- `Alta-fidelidade-mobile.pdf`: cinco páginas mobile, cada uma em 600 × 750 px.
-- Arquivos recebidos em `Alta fidelidade(1).zip` e extraídos para inspeção; o ZIP contém somente os dois PDFs.
+**Data:** 13/12/2026  
+**Branch:** `feature/canva-fidelity-auth`  
+**PR:** #23 — permanece draft e sem merge.
 
-## Mapeamento das telas
-1. Desktop página 1 / mobile página 1: Home.
-2. Desktop página 2 / mobile página 2: Login / conta.
-3. Desktop página 3 / mobile página 3: Acesso rápido.
-4. Desktop página 4 / mobile página 4: Busca e catálogo de cursos.
-5. Desktop página 5 / mobile página 5: Próximos eventos.
+## Referências visuais
+- `Alta fidelidade.pdf`: cinco telas desktop (1440 × 810).
+- `Alta-fidelidade-mobile.pdf`: cinco telas mobile (600 × 750).
+- Telas: Home, Conta, Acesso rápido, Catálogo de cursos e Próximos eventos.
+- Identidade: vermelho CPS `#8B1C25`, vermelho de Acesso rápido `#A22E2F`, azul `#132F5B`, amarelo `#F4B12B`, fundo mobile `#F5F2EF`.
+- Tipografia identificada: Open Sans Bold na Home desktop; Rubik/Baloo nas páginas desktop; Arimo no mobile.
 
-## Elementos visuais observados
-- Barra superior institucional vermelha, com logotipo CPS branco e navegação horizontal no desktop.
-- No mobile, cabeçalho vermelho com CPS e menu, além da navegação inferior fixa Home, Cursos, Eventos e Conta.
-- Vermelho dominante amostrado nas telas desktop: `#8B1C25`; a tela Acesso rápido usa vermelho mais claro próximo de `#A22E2F`.
-- Azul-marinho da navegação lateral: `#132F5B`.
-- Amarelo de destaque/CTA: aproximadamente `#F4B12B`.
-- Fundo mobile: aproximadamente `#F5F2EF`; cartões brancos com bordas discretas.
-- Fontes incorporadas identificadas nos PDFs: Open Sans Bold na Home desktop; Rubik e Baloo nas telas desktop de conta, acesso rápido, cursos e eventos; Arimo nas cinco telas mobile.
-- A tela de conta desktop usa painel de formulário à esquerda e fotografia de auditório à direita; a versão mobile usa formulário branco sobre fundo claro.
-- Acesso rápido desktop usa barra lateral azul e grade de oito cartões; mobile usa grade de duas colunas.
-- Catálogo desktop usa fundo vermelho, título branco, busca branca e lista de cinco cursos; mobile usa fundo claro, filtros em chips e cartões de curso.
-- Eventos desktop usa grade de quatro colunas; mobile apresenta quatro cartões em lista vertical.
+## Defeitos corrigidos nesta revisão
 
-## Conteúdo identificado
-### Home
-- “Seu futuro técnico começa na Etec Itaquera”
-- “Cursos técnicos gratuitos para transformar seu caminho profissional.”
-- CTAs “Inscrever-se” e “Ver cursos”.
-- Cursos apresentados: Desenvolvimento de Sistemas, Administração, Eletrotécnica, Logística e Mecânica; a Home desktop também mostra Mecatrônica, Informática e Mecânica.
-- Destaque do protótipo: “INOVA ETEC 2026”.
+### Design e layout
+- Removido o segundo sistema de estilos legado que redefinia a raiz visual com Manrope, cores e componentes de outro projeto. Foram removidos cerca de 13,3 KB de CSS conflitante.
+- Mantido um único conjunto de tokens e regras globais CPS.
+- Acesso rápido: largura da barra lateral corrigida de 100 px para 240 px; cabeçalho desktop ajustado para 118 px; cartões ajustados para 184 px. A versão mobile mantém cabeçalho compacto.
+- Catálogo: fundo vermelho voltou a ocupar toda a largura; conteúdo centralizado em largura compatível com a prancha; cartões aumentados e hierarquia do destaque corrigida.
+- Catálogo: título, placeholder e rótulo do botão alinhados ao protótipo.
+- Conta: cabeçalho, navegação inferior e rodapé globais removidos dessa tela, que passa a ocupar a viewport inteira como na referência.
+- Logo oficial CPS voltou a aparecer no cabeçalho mobile.
+- Tipografia Open Sans aplicada ao título da Home desktop e Arimo ao conjunto mobile.
+- Cores e estilos de página não são mais sobrescritos por regras do tema antigo.
 
-### Conta
-- “Entre na sua conta”, “Informe seus dados para continuar.”, “Usuário”, “Digite seu usuário”, “Senha”, “Digite sua senha”, “LOGAR”, “Esqueceu a senha?” e “Cadastre-se”.
+### Navegação e comportamento
+- Menu hamburger mobile mantém abertura e fechamento reais.
+- Eventos mobile: botão “Ver todos os eventos” expande/recolhe a lista em vez de navegar para a própria página.
+- Links de Acesso rápido que antes recarregavam a própria tela agora abrem uma página de destino explícita, informando quando o endereço oficial ainda não foi integrado. Os links para Cursos e Eventos continuam levando às respectivas páginas.
+- Rótulos “Saiba mais” dos eventos deixaram de ser links falsos para a própria página.
+- Catálogo: filtros incluem todas as áreas existentes; busca considera nome, descrição e área; botão “Todos os cursos” limpa a busca e os filtros; estado vazio foi adicionado.
+- Cursos e descrições reordenados conforme a prancha desktop do protótipo.
+- Home: removido array não utilizado e corrigida a associação de classe da imagem do card mobile; descrições de imagens ganharam semântica acessível.
+- Conta: rótulos visuais do protótipo restaurados (“Usuário” e “Digite seu usuário”); o campo continua validando e enviando e-mail porque o contrato atual da API usa e-mail.
 
-### Acesso rápido
-- Inscrições abertas; Calendário do Vestibulinho; Manual do candidato; Provas e gabaritos; Perguntas frequentes; Fale Conosco; Sobre a Etec Itaquera; Unidades e Cursos.
-- A versão mobile apresenta ainda Área do Candidato, 2ª Via do Boleto e Programação e Calendário.
+### Backend e autenticação
+- Modelo de usuário: default booleano passou a usar `true()`, compatível com PostgreSQL e SQLite e alinhado à migração Alembic.
+- Autenticação: OpenAPI passou a declarar HTTP Bearer, coerente com o endpoint de login JSON (em vez de anunciar OAuth2 password form).
+- Token ausente agora responde 401 com `WWW-Authenticate: Bearer`.
+- Tempo de vida JWT rejeita valores zero ou negativos.
+- Adicionado teste para ausência de credenciais Bearer.
 
-### Eventos
-- Mostra de Robótica; Feira de Profissões; Palestra: Carreiras Tech; Workshop de Programação; Sustentabilidade na Prática; Encontro com Egressos; Semana de Tecnologia; Maratona de Inovação.
+## Pendências reais — não declarar alta fidelidade concluída
+- O repositório ainda não contém arquivos de imagem (PNG/JPG/SVG/WebP). As fotografias e artes originais dos PDFs não foram integradas como assets permanentes.
+- Por isso, cards da Home, banner INOVA ETEC, foto do auditório da Conta e miniaturas dos Eventos continuam usando fundos temporários em CSS. São gaps visuais relevantes.
+- O logo CPS ainda é carregado de uma URL externa, não de um asset versionado localmente.
+- A página de Conta usa e-mail como identificador na API, enquanto a prancha chama o campo de “Usuário”; o rótulo foi preservado por fidelidade, mas a semântica é e-mail.
+- Os destinos oficiais de inscrição, manual, provas, boleto, FAQ, sobre e contato ainda precisam ser fornecidos/validados. A interface agora informa isso em vez de simular uma integração.
+- Catálogo e eventos do frontend continuam com dados demonstrativos locais; não estão conectados aos endpoints públicos da API.
+- A recuperação de senha por e-mail, sessão via cookie HttpOnly, limitação de tentativas e configuração de API de produção continuam fora do MVP atual.
+- Ainda falta validar visualmente o site publicado com capturas reais em desktop e mobile, lado a lado com os PDFs.
 
-## Implementação atual nesta branch
-- Refeita a estrutura de navegação desktop/mobile e as cinco páginas para seguir a hierarquia e a composição dos PDFs.
-- Reaplicados vermelho, azul-marinho, amarelo, fundo claro e as famílias tipográficas identificadas.
-- Corrigido o rótulo de login para “Usuário”.
-- Adicionada navegação inferior mobile.
-- Mantida a distinção entre os oito serviços de Acesso rápido, o catálogo e os eventos.
+## Verificações
+- A CI já concluiu com sucesso para o commit `552224bf6c8ae92d2d7c2d0392d77b2d1d4aada8`: build do frontend, testes backend e migrações.
+- Correções posteriores de autenticação estão aguardando a execução da CI no HEAD atual; não considerar essas alterações verificadas até a nova execução terminar.
+- O preview do GitHub Pages foi publicado com sucesso para o commit `552224bf6c8ae92d2d7c2d0392d77b2d1d4aada8`. A ferramenta de navegação não conseguiu abrir a URL, portanto a renderização visual no browser ainda precisa de confirmação humana.
 
-## Pendências visuais que não devem ser mascaradas
-- As fotografias e artes incorporadas nos PDFs (cards de cursos, banner de inovação, foto do auditório e miniaturas dos eventos) ainda precisam ser adicionadas como arquivos de imagem permanentes ao repositório. Os PDFs foram inspecionados e as imagens foram extraídas localmente, mas a integração binária ao repositório não foi concluída nesta etapa.
-- A fotografia do lado direito da tela desktop de login está substituída temporariamente por fundo cromático; isso não atende à referência.
-- O menu hamburger mobile ainda é somente visual e precisa abrir/fechar a navegação.
-- A busca e os filtros do catálogo usam dados demonstrativos locais; ainda não estão integrados à oferta oficial da unidade.
-- Os eventos exibidos são demonstrativos e não devem ser tratados como agenda atual confirmada.
-- As imagens de cards ainda são fundos cromáticos temporários; não declarar fidelidade visual final.
-
-## Regra de publicação
-A fidelidade visual só pode ser aprovada depois que as imagens originais forem incorporadas, o menu mobile funcionar, e capturas reais das cinco telas em desktop e mobile forem comparadas lado a lado com os PDFs. A PR permanece em revisão; não mesclar na `main` antes da aprovação.
+## Critério de aceite
+A PR só deve sair de draft depois que: (1) assets originais forem integrados; (2) os destinos externos forem validados; (3) o preview for inspecionado em desktop e mobile; (4) a CI passar no HEAD final; e (5) as diferenças restantes forem aprovadas. Não fazer merge em `main` sem autorização explícita.
