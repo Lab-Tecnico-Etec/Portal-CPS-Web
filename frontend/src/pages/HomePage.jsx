@@ -9,11 +9,13 @@ export default function HomePage(){
   return <section className="cps-home">
     <div className="cps-home-courses">
       <div className="cps-home-title"><h1>Cursos</h1><p>Encontre o curso ideal para o seu futuro.</p></div>
+      <Link className="cps-course-arrow cps-course-arrow-prev" to="/cursos" aria-label="Ver cursos anteriores">←</Link>
       <div className="cps-home-course-track">
         <article><div className="cps-course-photo cps-photo-robot" aria-label="Projeto de robótica"></div><small>TÉCNICO EM</small><h2>Mecatrônica</h2><p>Tecnologia, automação e inovação para transformar o futuro.</p></article>
         <article><div className="cps-course-photo cps-photo-informatica" aria-label="Estudante em ambiente de informática"></div><small>TÉCNICO EM</small><h2>Informática</h2><p>Desenvolva soluções digitais e construa o amanhã.</p></article>
         <article><div className="cps-course-photo cps-photo-mecanica" aria-label="Estudantes em laboratório técnico"></div><small>TÉCNICO EM</small><h2>Mecânica</h2><p>Precisão, tecnologia e prática para a indústria.</p></article>
       </div>
+      <Link className="cps-course-arrow cps-course-arrow-next" to="/cursos" aria-label="Ver mais cursos">→</Link>
       <Link className="cps-home-enroll" to="/acesso-rapido">INSCREVER-SE</Link>
     </div>
     <aside className="cps-home-feature">
