@@ -1,6 +1,6 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://localhost:8000/api/v1" : "");
 
-export function getApiBaseUrl() { return API_BASE_URL.replace(/\\/$/, ""); }
+export function getApiBaseUrl() { return API_BASE_URL.replace(/\/$/, ""); }
 
 export async function apiGet(path, {signal} = {}) {
   if (!API_BASE_URL) throw new Error("API não configurada. Defina VITE_API_BASE_URL no ambiente de publicação.");
