@@ -77,7 +77,7 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
 .cps-events-heading p{margin:0 0 22px;font-size:15px}
 .cps-events-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .cps-events-grid article{background:#fff;color:#132b4c;border-radius:13px;overflow:hidden;min-width:0}
-.cps-event-image{height:175px;background-color:#ddd;background-position:center;background-size:cover}
+.cps-event-image{height:155px;background-color:#ddd;background-position:center;background-size:cover}
 .cps-event-robot{background-image:linear-gradient(135deg,#b7c1b5,#e4d7bd)}
 .cps-event-fair{background-image:linear-gradient(135deg,#d8cbb6,#889ba1)}
 .cps-event-talk{background-image:linear-gradient(135deg,#273f4d,#98a8ad)}
@@ -86,9 +86,10 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
 .cps-event-alumni{background-image:linear-gradient(135deg,#d4c6b9,#7b929f)}
 .cps-event-week{background-image:linear-gradient(135deg,#d4d1b6,#9a9c70)}
 .cps-event-innovation{background-image:linear-gradient(135deg,#172b8a,#b42c8a)}
-.cps-event-copy{padding:0 12px 14px}
+.cps-event-copy{position:relative;padding:14px 20px 14px}
 .cps-event-copy>span,.cps-events-mobile-list article span{display:inline-block;background:var(--cps-yellow);color:#172a43;padding:5px 9px;font-size:11px;font-weight:700}
-.cps-event-copy h2{font-size:16px;margin:7px 0 5px}
+.cps-events-grid .cps-event-copy>span{position:absolute;left:20px;top:-30px}
+.cps-event-copy h2{font-size:18px;margin:5px 0 12px}
 .cps-event-copy p{font-size:11px;color:#818894;margin:0 0 8px}
 .cps-event-copy a,.cps-events-mobile-list a{font-size:11px;color:#a32028;text-decoration:underline}
 .cps-events-mobile-list,.cps-events-all{display:none}
@@ -184,7 +185,7 @@ body{background:var(--cps-bg);color:var(--cps-text);min-width:320px}
  .cps-events-mobile-list article{display:flex;gap:10px;padding:7px;background:#fff;border:1px solid #e9e0d8;border-radius:13px;min-height:82px}
  .cps-events-mobile-list .cps-event-image{width:68px;height:68px;flex:0 0 68px;border-radius:10px}
  .cps-events-mobile-list article>div:last-child{min-width:0}
- .cps-events-mobile-list article span{font-size:8px;padding:3px 7px;border-radius:10px}
+ .cps-events-mobile-list article span{position:static;font-size:8px;padding:3px 7px;border-radius:10px}
  .cps-events-mobile-list h2{font-size:11px;margin:3px 0 2px}
  .cps-events-mobile-list p{font-size:9px;color:#7e8791;margin:0 0 4px}
  .cps-events-mobile-list a{font-size:9px;text-decoration:none;font-weight:700}
