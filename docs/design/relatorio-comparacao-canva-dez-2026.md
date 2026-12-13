@@ -39,7 +39,8 @@
 - Autenticação: OpenAPI passou a declarar HTTP Bearer, coerente com o endpoint de login JSON (em vez de anunciar OAuth2 password form).
 - Token ausente agora responde 401 com `WWW-Authenticate: Bearer`.
 - Tempo de vida JWT rejeita valores zero ou negativos.
-- Adicionado teste para ausência de credenciais Bearer.\n- Removidos dados/componentes frontend não utilizados que mantinham conteúdo demonstrativo legado; documentação de módulos backend atualizada para refletir o código real.
+- Adicionado teste para ausência de credenciais Bearer.
+- Removidos dados/componentes frontend não utilizados que mantinham conteúdo demonstrativo legado; documentação de módulos backend atualizada para refletir o código real.
 
 ## Pendências reais — não declarar alta fidelidade concluída
 - O repositório ainda não contém arquivos de imagem (PNG/JPG/SVG/WebP). As fotografias e artes originais dos PDFs não foram integradas como assets permanentes.
