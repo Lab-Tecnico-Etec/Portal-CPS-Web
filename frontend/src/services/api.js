@@ -27,7 +27,9 @@ export async function apiRequest(path, { signal, ...options } = {}) {
       : Array.isArray(detail)
         ? detail.map(item => item.msg).filter(Boolean).join(" ")
         : `Falha na comunicação com a API (HTTP ${response.status}).`;
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
 
   return body;
