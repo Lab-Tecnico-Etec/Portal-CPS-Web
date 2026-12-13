@@ -62,3 +62,13 @@ def test_login_rejects_oversized_password(client):
         "password": "x" * 129,
     })
     assert response.status_code == 422
+
+
+def test_registration_requires_strong_jwt_secret(client, monkeypatch):
+    monkeypatch.setattr(settings, "jwt_secret_key", "short-secret")
+    response = client.post("/api/v1/auth/register", json={
+        "name": "Pessoa Teste",
+        "email": "pessoa@example.com",
+        "password": "senha-segura-123",
+    })
+    assert response.status_code == 503
