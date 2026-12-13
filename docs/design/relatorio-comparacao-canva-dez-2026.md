@@ -32,7 +32,7 @@
 - Catálogo: filtros incluem todas as áreas existentes; busca considera nome, descrição e área; botão “Todos os cursos” limpa a busca e os filtros; estado vazio foi adicionado.
 - Cursos e descrições reordenados conforme a prancha desktop do protótipo.
 - Home: removido array não utilizado; setas passaram a controlar um carrossel real de cursos (mantendo os três primeiros cartões do protótipo no estado inicial); corrigida a associação de imagem mobile e adicionada semântica acessível.
-- Conta: rótulos visuais do protótipo restaurados (“Usuário” e “Digite seu usuário”); o campo continua validando e enviando e-mail porque o contrato atual da API usa e-mail.
+- Conta: o campo está identificado corretamente como “E-mail” e “Digite seu e-mail”, coerente com o contrato atual da API.
 
 ### Backend e autenticação
 - Modelo de usuário: default booleano passou a usar `true()`, compatível com PostgreSQL e SQLite e alinhado à migração Alembic.
@@ -54,8 +54,14 @@
 
 ## Verificações
 - A CI já concluiu com sucesso para o commit `552224bf6c8ae92d2d7c2d0392d77b2d1d4aada8`: build do frontend, testes backend e migrações.
-- Correções posteriores de autenticação estão aguardando a execução da CI no HEAD atual; não considerar essas alterações verificadas até a nova execução terminar.
+- No commit `1d17bb5ce353f587db140f9aeba5dd43533f4510`, a CI concluiu com sucesso: build do frontend e testes backend. A revisão seguinte adicionou busca de cursos sem distinção de acentos e aguarda CI própria.
 - O preview do GitHub Pages foi publicado com sucesso para o commit `552224bf6c8ae92d2d7c2d0392d77b2d1d4aada8`. A ferramenta de navegação não conseguiu abrir a URL, portanto a renderização visual no browser ainda precisa de confirmação humana.
+
+## Correções complementares após a revisão inicial
+- A busca do catálogo agora normaliza acentos e caixa, então “eletrotecnica” encontra “Eletrotécnica”; o rótulo acessível do campo foi corrigido para “Buscar curso”.
+- O slug dos cursos usa normalização Unicode, evitando divergências em nomes acentuados.
+- O logotipo CPS tem regra explícita de exibição no cabeçalho mobile.
+- A Conta identifica o campo como e-mail, alinhando interface e payload da API.
 
 ## Critério de aceite
 A PR só deve sair de draft depois que: (1) assets originais forem integrados; (2) os destinos externos forem validados; (3) o preview for inspecionado em desktop e mobile; (4) a CI passar no HEAD final; e (5) as diferenças restantes forem aprovadas. Não fazer merge em `main` sem autorização explícita.
