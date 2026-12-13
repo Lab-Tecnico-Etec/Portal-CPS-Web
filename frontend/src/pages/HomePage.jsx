@@ -28,7 +28,7 @@ export default function HomePage(){
       <span className="cps-open-label">Inscrições abertas</span>
       <h1>Seu futuro técnico começa na Etec Itaquera</h1>
       <p>Cursos técnicos gratuitos para transformar seu caminho profissional.</p>
-      <div><Link to="/acesso-rapido">Inscrever-se</Link><Link to="/cursos">Ver cursos</Link></div>
+      <div><Link to="/acesso-rapido">Inscrever-se</Link><Link to="/cursos">Ver cursos</Link></div><small className="cps-mobile-demo-note">Chamada reproduzida do protótipo; confirme o período de inscrição nos canais oficiais.</small>
     </div>
     <section className="cps-mobile-course-section">
       <div className="cps-mobile-section-title"><h2>Cursos</h2><Link to="/cursos">Ver todos →</Link></div>
