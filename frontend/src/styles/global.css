@@ -76,3 +76,5 @@
 .cps-course-results a{font-size:22px;font-weight:700}
 .cps-catalog-page .catalog-tools input{background:#fff;border:1px solid var(--line)}
 .cps-catalog-page .catalog-tools label{background:transparent}
+
+@media(max-width:600px){.main-nav a:nth-child(3),.main-nav a:nth-child(5),.main-nav a:nth-child(7){display:none}.header-action{padding:10px 12px}}
