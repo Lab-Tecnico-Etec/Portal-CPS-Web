@@ -1,3 +1,20 @@
-import {NavLink,Outlet} from "react-router-dom";
-const links=[["/","Início"],["/cursos","Cursos"],["/unidades","Unidades"],["/eventos","Eventos"],["/noticias","Notícias"],["/servicos","Serviços"]];
-export default function SiteLayout(){return <><div className="prototype-notice">Protótipo acadêmico independente · Conteúdo demonstrativo, não oficial</div><header className="site-header"><a className="brand" href="/" aria-label="Portal CPS, início"><span className="brand-mark">C</span><span><strong>PORTAL CPS</strong><small>CONHECIMENTO EM REDE</small></span></a><nav className="main-nav" aria-label="Navegação principal">{links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"}>{label}</NavLink>)}</nav><a className="header-action" href="#acesso-rapido">Acesso rápido ↗</a></header><main><Outlet/></main><footer className="site-footer"><strong>PORTAL CPS</strong><p>Um conceito independente para aproximar conhecimento, pessoas e projetos.</p><small>Protótipo em desenvolvimento · Dados ilustrativos</small></footer></>}
+import {NavLink,Outlet,Link} from "react-router-dom";
+
+const links=[["/","Home"],["/cursos","Cursos"],["/eventos","Eventos"],["/servicos","Serviços"],["/conta","Conta"]];
+
+export default function SiteLayout(){
+  return <>
+    <header className="site-header">
+      <Link className="brand" to="/" aria-label="CPS, início"><strong>CPS</strong></Link>
+      <nav className="main-nav" aria-label="Navegação principal">
+        {links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"}>{label}</NavLink>)}
+      </nav>
+      <Link className="header-action" to="/conta">Entrar / Cadastrar</Link>
+    </header>
+    <main><Outlet/></main>
+    <footer className="site-footer">
+      <strong>CENTRO PAULA SOUZA · ETEC ITAQUERA</strong>
+      <p>Educação, tecnologia e oportunidades.</p>
+    </footer>
+  </>;
+}
