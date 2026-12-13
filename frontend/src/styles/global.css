@@ -67,3 +67,12 @@
  .cps-section-heading{align-items:start;flex-direction:column}
 }
 @media(max-width:460px){.cps-featured-courses{grid-template-columns:1fr}.cps-next-event{grid-template-columns:1fr}.cps-event-date{justify-self:start}}
+
+.cps-course-results{border-top:1px solid var(--line)}
+.cps-course-results article{display:grid;grid-template-columns:52px 1fr 32px;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.cps-course-results article>span{font:12px var(--mono);color:var(--orange)}
+.cps-course-results h2{font-size:17px;margin:0 0 6px}
+.cps-course-results p{font-size:12px;line-height:1.6;color:#626760;margin:0}
+.cps-course-results a{font-size:22px;font-weight:700}
+.cps-catalog-page .catalog-tools input{background:#fff;border:1px solid var(--line)}
+.cps-catalog-page .catalog-tools label{background:transparent}
