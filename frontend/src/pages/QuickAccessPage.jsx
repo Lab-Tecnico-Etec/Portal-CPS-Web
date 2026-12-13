@@ -1,13 +1,13 @@
 import {Link} from "react-router-dom";
 
 const services=[
- ["Inscrições abertas","Inscrição no Vestibulinho","▤"],
- ["Calendário do Vestibulinho","Programação e calendário","▦"],
+ ["Inscrições abertas","Iniciar Inscrição","▤"],
+ ["Área do Candidato","Área do Candidato","♟"],
  ["Manual do candidato","Manual do candidato","▧"],
  ["Provas e gabaritos","Provas e gabaritos","▤"],
- ["Perguntas frequentes","Dúvidas frequentes","?"],
- ["Fale Conosco!","Fale Conosco","♧"],
- ["Sobre a ETEC Itaquera","Sobre a unidade","▥"],
+ ["Dúvidas Frequentes","Dúvidas Frequentes","▤"],
+ ["2ª Via do Boleto","2ª Via do Boleto","▧"],
+ ["Programação e Calendário","Programação e Calendário","▦"],
  ["Unidades e Cursos","Unidades e cursos","◇"],
 ];
 export default function QuickAccessPage(){
