@@ -1,22 +1,25 @@
 # Organização dos módulos de negócio
 
-Cada domínio deve evoluir de forma independente, mantendo responsabilidades claras:
+Os módulos atuais mantêm a separação entre HTTP, regras de consulta e acesso a dados:
 
 ```
 <dominio>/
   router.py       # endpoints HTTP e dependências
-  schemas.py      # contratos de entrada e saída (Pydantic)
-  service.py      # regras de negócio e validações
-  repository.py   # acesso a dados; sem regras HTTP
-  models.py       # modelos ORM quando o banco for adotado
+  service.py      # orquestração e regras do domínio
+  repository.py   # consultas SQLAlchemy; sem regras HTTP
+  schemas.py      # contratos Pydantic específicos, quando necessário
   tests/          # testes unitários e de integração do domínio
 ```
 
-## Domínios previstos
+## Estado atual
 
-- `courses`: catálogo e filtros de cursos.
-- `units`: unidades, municípios e regiões.
-- `events`: agenda e inscrições.
-- `projects`: Showcase, submissão, revisão e publicação.
+- `courses`: listagem e detalhe de cursos publicados.
+- `units`: listagem e detalhe de unidades publicadas.
+- `events`: listagem e detalhe de eventos publicados.
+- `auth`: cadastro, login, consulta de sessão e emissão de JWT.
+- `health`: endpoint leve para monitoramento.
+- `projects`: diretório reservado; ainda sem endpoints, serviços ou persistência.
 
-Não criar modelos ORM ou migrations antes de fechar o modelo de dados e escolher PostgreSQL/SQLAlchemy/Alembic. Toda escrita futura deve validar autorização no backend; esconder botões no frontend não é controle de acesso.
+Os modelos SQLAlchemy e as migrações iniciais de Cursos, Unidades, Eventos e Usuários já existem. A CI testa as consultas com SQLite em memória e aplica as migrações nesse banco; isso não substitui testes de integração em PostgreSQL real.
+
+Toda escrita futura deve validar autorização no backend; esconder botões no frontend não é controle de acesso. Não publicar conteúdo institucional sem fonte, revisão e autorização.
