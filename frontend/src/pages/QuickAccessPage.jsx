@@ -1,28 +1,26 @@
 import {Link} from "react-router-dom";
 
 const services=[
-  ["Inscrição no Vestibulinho","O endereço oficial será disponibilizado após validação."],
-  ["Área do Candidato","O acesso será vinculado ao serviço oficial correspondente."],
-  ["Dúvidas Frequentes","As orientações serão publicadas após revisão institucional."],
-  ["Calendário e programação","As datas serão exibidas após confirmação oficial."],
-  ["Unidades e cursos","Consulte o catálogo e as informações das unidades."],
-  ["Provas e gabaritos","Os documentos serão vinculados às publicações oficiais."],
-  ["Manual do candidato","O material será disponibilizado após validação institucional."],
-  ["Manual do Candidato","O material será disponibilizado quando validado."],
+ ["Inscrições abertas","Inscrição no Vestibulinho","▤"],
+ ["Calendário do Vestibulinho","Programação e calendário","▦"],
+ ["Manual do candidato","Manual do candidato","▧"],
+ ["Provas e gabaritos","Provas e gabaritos","▤"],
+ ["Perguntas frequentes","Dúvidas frequentes","?"],
+ ["Fale Conosco!","Fale Conosco","♧"],
+ ["Sobre a ETEC Itaquera","Sobre a unidade","▥"],
+ ["Unidades e Cursos","Unidades e cursos","◇"],
 ];
-
 export default function QuickAccessPage(){
-  return <section className="catalog-page section-wrap">
-    <p className="eyebrow">VESTIBULINHO · SERVIÇOS</p>
-    <h1>Acesso<br/><em>rápido.</em></h1>
-    <p className="page-lead">Reúna em um só lugar os principais serviços e orientações para os candidatos.</p>
-    <div className="quick-links cps-service-list">
-      {services.map(([title,description],index)=><article key={title}>
-        <span>{String(index+1).padStart(2,"0")}</span>
-        <div><h2>{title}</h2><p>{description}</p></div>
-      </article>)}
-    </div>
-    <p className="account-help">Os links externos serão ativados somente após conferência dos endereços oficiais. Este protótipo não coleta inscrições nem pagamentos.</p>
-    <Link className="account-back" to="/">Voltar para Home</Link>
-  </section>;
+ return <section className="cps-quick-page">
+  <aside className="cps-quick-sidebar">
+   <Link to="/">⌂　home</Link><Link className="active" to="/acesso-rapido">♧　VESTIBULINHO</Link><Link to="/eventos">▦　Calendário</Link>
+  </aside>
+  <div className="cps-quick-content">
+   <h1>Acesso rápido</h1><p>Tudo o que você precisa, em um só clique.</p>
+   <div className="cps-quick-grid">{services.map(([title,alt,icon],i)=><Link to={i===1?"/eventos":i===7?"/cursos":"/acesso-rapido"} key={title}><span>{icon}</span><strong>{title}</strong></Link>)}</div>
+  </div>
+  <div className="cps-quick-mobile-intro"><h1>Acesso rápido</h1><i></i><p>Tudo o que você precisa, em um só clique.</p></div>
+  <div className="cps-quick-mobile-banner"><div><strong>Inscrições abertas</strong><small>Garanta sua vaga.</small></div><Link to="/acesso-rapido">Inscrever-se</Link></div>
+  <div className="cps-quick-mobile-grid">{services.map(([title,alt,icon],i)=><Link to={i===1?"/eventos":i===7?"/cursos":"/acesso-rapido"} key={title}><span>{icon}</span><strong>{alt}</strong></Link>)}</div>
+ </section>;
 }
