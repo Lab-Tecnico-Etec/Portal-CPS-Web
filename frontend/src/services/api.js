@@ -1,17 +1,38 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://localhost:8000/api/v1" : "");
 
-export function getApiBaseUrl() { return API_BASE_URL.replace(/\/$/, ""); }
+export function getApiBaseUrl() {
+  return API_BASE_URL.replace(/\/$/, "");
+}
 
-export async function apiGet(path, {signal} = {}) {
-  if (!API_BASE_URL) throw new Error("API não configurada. Defina VITE_API_BASE_URL no ambiente de publicação.");
+export async function apiRequest(path, { signal, ...options } = {}) {
+  if (!API_BASE_URL) {
+    throw new Error("API não configurada. Defina VITE_API_BASE_URL no ambiente de publicação.");
+  }
+
   const response = await fetch(`${getApiBaseUrl()}${path}`, {
-    method: "GET",
-    headers: { Accept: "application/json" },
+    ...options,
+    headers: {
+      Accept: "application/json",
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+      ...options.headers,
+    },
     signal,
   });
+  const body = await response.json().catch(() => ({}));
+
   if (!response.ok) {
-    const body = await response.json().catch(() => ({}));
-    throw new Error(typeof body.detail === "string" ? body.detail : `Falha ao consultar a API (HTTP ${response.status}).`);
+    const detail = body.detail;
+    const message = typeof detail === "string"
+      ? detail
+      : Array.isArray(detail)
+        ? detail.map(item => item.msg).filter(Boolean).join(" ")
+        : `Falha na comunicação com a API (HTTP ${response.status}).`;
+    throw new Error(message);
   }
-  return response.json();
+
+  return body;
+}
+
+export function apiGet(path, { signal } = {}) {
+  return apiRequest(path, { method: "GET", signal });
 }
