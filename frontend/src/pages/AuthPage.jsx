@@ -122,10 +122,9 @@ export default function AuthPage() {
       </div>
       <form className="account-form" onSubmit={submit}>
         {mode === "register" && <label>Nome completo<input autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Digite seu nome completo" minLength={2} maxLength={160} required/></label>}
-        <label>E-mail<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Digite seu e-mail" maxLength={254} required/></label>
+        <label>Usuário<input type="email" autoComplete="username" aria-label="E-mail de acesso" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Digite seu usuário" maxLength={254} required/></label>
         <label>Senha<span className="password-control"><input type={showPassword ? "text" : "password"} autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Digite sua senha" minLength={8} maxLength={128} required/><button type="button" onClick={()=>setShowPassword(v=>!v)}>{showPassword ? "Ocultar" : "Mostrar"}</button></span></label>
         {mode === "register" && <label>Confirmar senha<input type={showPassword ? "text" : "password"} autoComplete="new-password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Digite a senha novamente" minLength={8} maxLength={128} required/></label>}
-        {mode === "login" && <p className="account-help">Esqueceu a senha? A recuperação de acesso será habilitada após a configuração do serviço de e-mail.</p>}
         {error && <p className="account-feedback error" role="alert">{error}</p>}
         {success && <p className="account-feedback success" role="status">{success}</p>}
         <button className="account-submit" type="submit" disabled={loading}>{loading ? "Aguarde..." : mode === "login" ? "LOGAR" : "CADASTRAR"}</button>
